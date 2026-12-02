@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-02T12:47:00.698495",
+  "total_articles": 271,
+  "by_category": {
+    "General": 211,
+    "AI & Tech": 31,
+    "Business & Policy": 14,
+    "EV & Auto": 5,
+    "Hardware & Chips": 7,
+    "Gadgets": 3
+  },
+  "top_sources": {
+    "Forbes": 23,
+    "Prnewswire": 22,
+    "Co": 19,
+    "Fool": 10,
+    "Dev": 7,
+    "Realclearpolitics": 7,
+    "Blockonomi": 6,
+    "CNBC": 6,
+    "Givemesport": 6,
+    "Cityam": 5,
+    "Ilfattoquotidiano": 5,
+    "Seekingalpha": 5,
+    "Coinpedia": 5,
+    "Collider": 5,
+    "Footballinsider247": 5
+  }
+}

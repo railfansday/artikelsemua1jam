@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hibernate Envers Is Only Half the Story</title>
+    <meta name="description" content="Adding auditing to a Spring Boot application with Hibernate Envers can be surprisingly straightforward. Annotate your entities with @Audited. Configure you">
+    <meta name="keywords" content="hibernate, envers, only, half, story">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/hibernate-envers-is-only-half-the-story-350.html">
+    <meta property="og:title" content="Hibernate Envers Is Only Half the Story">
+    <meta property="og:description" content="Adding auditing to a Spring Boot application with Hibernate Envers can be surprisingly straightforward. Annotate your entities with @Audited. Configure you">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8w08vzt6gyx4d7decqya.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/hibernate-envers-is-only-half-the-story-350.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Hibernate Envers Is Only Half the Story", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8w08vzt6gyx4d7decqya.png"], "datePublished": "2026-12-03T01:09:52", "dateModified": "2026-12-03T01:20:52.210924", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/hibernate-envers-is-only-half-the-story-350.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Hibernate Envers Is Only Half the Story", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/hibernate-envers-is-only-half-the-story-350.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Hibernate Envers Is Only Half the Story?", "acceptedAnswer": {"@type": "Answer", "text": "Adding auditing to a Spring Boot application with Hibernate Envers can be surprisingly straightforward."}}, {"@type": "Question", "name": "What are the key details about Hibernate Envers Is Only Half the Story?", "acceptedAnswer": {"@type": "Answer", "text": "The real test often comes much later, when someone from production support asks:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T01:09:52">
+    <meta property="article:modified_time" content="2026-12-03T01:20:52.210924">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hibernate Envers Is Only Half the Story">
+    <meta name="twitter:description" content="Adding auditing to a Spring Boot application with Hibernate Envers can be surprisingly straightforward. Annotate your entities with @Audited. Configure you">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8w08vzt6gyx4d7decqya.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Hibernate Envers Is Only Half the Story</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 10 min read (2046 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Hibernate Envers Is Only Half the Story%20https://railfansday.github.io/artikelsemua1jam/artikel/hibernate-envers-is-only-half-the-story-350.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Hibernate Envers Is Only Half the Story&url=https://railfansday.github.io/artikelsemua1jam/artikel/hibernate-envers-is-only-half-the-story-350.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Adding auditing to a Spring Boot application with Hibernate Envers can be surprisingly straightforward.</li><li style='margin-bottom:6px;'>The real test often comes much later, when someone from production support asks:.</li><li style='margin-bottom:6px;'>Who changed this account, what exactly changed, and why?</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-350"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-350"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-350"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Hibernate Envers Is Only Half the Story" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8w08vzt6gyx4d7decqya.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-350">Adding auditing to a Spring Boot application with Hibernate Envers can be surprisingly straightforward.</p>
+<p>Annotate your entities with @Audited.</p>
+<p>Configure your database schema.</p>
+<p>Hibernate starts maintaining historical revisions.</p>
+<p>The real test often comes much later, when someone from production support asks:.</p>
+<p>Who changed this account, what exactly changed, and why?</p>
+<p>You know the historical data exists.</p>
+<p>You know Hibernate Envers has been recording revisions.</p>
+<p>Yet answering that question might still require a developer to inspect audit tables, retrieve historical entity snapshots, compare property values, and correlate the results with application logs.</p>
+<p>The information exists, but it isn't necessarily accessible in a useful form.</p>
+<p>This reveals an key distinction:.</p>
+<p>Recording history and making history useful are two different engineering problems.</p>
+<p>Hibernate Envers provides an excellent foundation for the first.</p>
+<p>Building a production-ready auditing capability requires us to address the second.</p>
+<p>Maintaining historical entity state manually is deceptively difficult.</p>
+<p>Every operation that modifies business data would need to preserve historical information consistently.</p>
+<p>That includes REST APIs, scheduled jobs, message consumers, and administrative operations.</p>
+<p>Hibernate Envers integrates auditing into Hibernate's persistence lifecycle.</p>
+<p>With Envers properly configured, changes to audited entity state can produce historical revisions without requiring developers to manually insert audit records throughout the application.</p>
+<p>Envers provides several key capabilities:.</p>
+<p>More importantly, audited entity changes and their corresponding audit records normally participate in the same database transaction.</p>
+<p>If the transaction rolls back, the associated audit records roll back as well.</p>
+<p>This is one of the reasons transactional entity auditing provides different guarantees from ordinary application logging.</p>
+<p>Envers solves a difficult persistence problem that most applications should not attempt to reinvent.</p>
+<p>Imagine that an account has accumulated the following revisions.</p>
+<p>The historical data has been preserved.</p>
+<p>But what a support engineer usually wants to see is something like this:.</p>
+<p>Both representations describe the same underlying history.</p>
+<p>However, the second representation communicates the changes directly.</p>
+<p>Instead of requiring someone to compare entire entity snapshots, it presents the meaningful differences between revisions.</p>
+<p>An entity with five properties might be easy to compare manually.</p>
+<p>An entity with fifty properties, embedded objects, and associations is a different problem.</p>
+<p>According to recent reports, an audit table is a storage representation. A change history is a consumption representation.</p>
+<p>Production applications often need both.</p>
+<p>Hibernate Envers provides the AuditReader API for querying historical entity state.</p>
+<p>Retrieving the revision numbers associated with an entity is straightforward:.</p>
+<p>We can also retrieve an entity as it existed at a particular revision:.</p>
+<p>These are useful building blocks.</p>
+<p>For more advanced requirements, we can use the audit query API:.</p>
+<p>With these arguments, the query includes deletion revisions and returns results containing historical entity data, revision metadata, and revision type.</p>
+<p>However, retrieving historical revisions does not automatically produce a complete application-level audit history.</p>
+<p>Consider the requirements of a typical administrative interface:.</p>
+<p>Envers provides the historical persistence and query mechanisms.</p>
+<p>The application still needs to determine how that information should be interpreted and presented.</p>
+<p>This is not a deficiency in Envers.</p>
+<p>It is a separation of responsibilities.</p>
+<p>Hibernate Envers supports property-level modification flags.</p>
+<p>With the appropriate audit schema, Envers can record whether an audited property was modified in a particular revision.</p>
+<p>We can then query revisions in which a specific property changed:.</p>
+<p>This is particularly useful when investigating changes to important properties without retrieving every revision.</p>
+<p>However, consider what the application needs to display:.</p>
+<p>A modification flag identifies that a property was modified.</p>
+<p>It does not, by itself, provide this old-value/new-value representation.</p>
+<p>To produce that information, we need the relevant historical values and appropriate comparison rules.</p>
+<p>Consider the following illustrative Java record:.</p>
+<p>A basic account comparison might look like this:.</p>
+<p>This example is intentionally simple.</p>
+<p>A reusable implementation would need to address:.</p>
+<p>Even apparently simple comparisons can introduce subtle problems.</p>
+<p>Should this be presented as a meaningful business change?</p>
+<p>For a monetary amount, probably not.</p>
+<p>For a domain where scale itself carries meaning, the answer might be different.</p>
+<p>A generic comparison mechanism needs a way to accommodate these semantics.</p>
+<p>Detecting a persistence-level modification and interpreting a meaningful business change are not necessarily the same operation.</p>
+<p>Historical property values alone are often insufficient during production investigations.</p>
+<p>Suppose an audit record tells us:.</p>
+<p>Was it an administrator, a scheduled job, or a message consumer?</p>
+<p>Hibernate Envers supports custom revision entities.</p>
+<p>A revision listener can populate the metadata:.</p>
+<p>Here, AuditContext represents an illustrative application-defined context mechanism. It is not a built-in Hibernate Envers API.</p>
+<p>The application is responsible for establishing and propagating that context reliably.</p>
+<p>Not every database modification originates from an authenticated HTTP request.</p>
+<p>An auditing implementation should not assume that a Spring Security principal is always available.</p>
+<p>Context propagation becomes especially vital when processing asynchronous operations.</p>
+<p>There is another key consideration.</p>
+<p>A single Envers revision can contain modifications to multiple audited entities within a transaction.</p>
+<p>Revision metadata is therefore shared across those changes.</p>
+<p>An actor or correlation identifier may naturally belong at the revision level.</p>
+<p>But an entity-specific business reason might need to be recorded separately.</p>
+<p>A single revision-level reason would not necessarily describe both changes accurately.</p>
+<p>The metadata model needs to reflect the actual semantics of the transaction.</p>
+<p>The application defines the meaning.</p>
+<p>One architectural mistake is exposing historical JPA entities directly to application consumers.</p>
+<p>Imagine a frontend receiving historical snapshots and being responsible for:.</p>
+<p>The frontend becomes coupled to the persistence model.</p>
+<p>Instead, consider defining a dedicated audit contract:.</p>
+<p>An application could expose the following representation:.</p>
+<p>This is an illustrative application-level contract, not the native output of Hibernate Envers.</p>
+<p>The consumer no longer needs to understand the structure of the audit tables.</p>
+<p>It receives a representation designed around the questions it needs to answer.</p>
+<p id="sec-mid-350">This separation also allows the application to centralize:.</p>
+<p>The persistence model can evolve without unnecessarily changing the audit consumption contract.</p>
+<p>Historical queries need to be designed for correctness as well as performance.</p>
+<p>Imagine an account with the following entity revisions, ordered from newest to oldest:.</p>
+<p>Suppose the requested page size is two.</p>
+<p>To calculate the changes associated with revision 123, we compare:.</p>
+<p>But to calculate the changes associated with revision 115, we need:.</p>
+<p>Revision 108 is outside the requested page.</p>
+<p>If we compare only the snapshots contained within the page, the oldest modification on that page may have incomplete change information.</p>
+<p>One possible solution, for an unfiltered entity-revision query, is to retrieve one additional historical revision:.</p>
+<p>The additional revision can serve as comparison context for the oldest returned modification.</p>
+<p>It should not be included as an extra entry in the response.</p>
+<p>However, this approach has limitations.</p>
+<p>If the query filters revisions by a particular property, actor, or revision type, adjacent query results may not represent consecutive entity revisions.</p>
+<p>A query filtered by status changes might return only revisions 123 and 108.</p>
+<p>Comparing those two complete snapshots could incorrectly attribute the credit-limit change to revision 123.</p>
+<p>The comparison must use the actual preceding entity revision, not simply the preceding filtered result.</p>
+<p>Deletion and creation revisions also require explicit handling.</p>
+<p>Recent findings suggest that additionally, Envers revision numbers are global within their revision model. They are not necessarily consecutive for an individual entity.</p>
+<p>Never assume that the previous entity revision is simply:.</p>
+<p>This is the kind of correctness problem that emerges when moving from historical persistence to historical interpretation.</p>
+<p>A frequently modified entity may accumulate thousands of revisions.</p>
+<p>Retrieving every historical snapshot and comparing every property for each request is unlikely to scale well.</p>
+<p>Hibernate Envers provides different audit strategies with different trade-offs.</p>
+<p>The default strategy records historical revisions without updating the preceding audit row to establish an end revision.</p>
+<p>Historical state queries may require subqueries to determine which revision was valid at a particular point.</p>
+<p>The validity strategy maintains additional information describing the revision range during which a historical record was valid.</p>
+<p>This can simplify certain historical queries, at the cost of additional work when persisting revisions.</p>
+<p>Neither strategy is universally better.</p>
+<p>The appropriate choice depends on the application's read patterns, write volume, database characteristics, and retention requirements.</p>
+<p>Regardless of the strategy, application-level audit consumption should consider:.</p>
+<p>Historical queries deserve the same engineering attention as ordinary application queries.</p>
+<p>Enabling Envers does not automatically provide a complete record of every database modification.</p>
+<p>For example, the following bulk patch bypasses the ordinary entity lifecycle:.</p>
+<p>Bulk JPQL updates generally do not produce the normal Envers entity audit revisions.</p>
+<p>Other potentially unaudited write paths include:.</p>
+<p>These limitations matter when defining the guarantees of an audit system.</p>
+<p>If multiple applications modify the same database, relying exclusively on Hibernate's persistence lifecycle may not provide complete coverage.</p>
+<p>Similarly, audit tables are not automatically tamper-proof.</p>
+<p>A database user with sufficient privileges may still be able to modify or delete historical records.</p>
+<p>Stronger compliance requirements may require additional controls, such as restricted privileges, independent audit storage, or integrity verification.</p>
+<p>There is also a distinction between committed entity changes and attempted actions.</p>
+<p>A failed authorization attempt might be key from a security perspective even though no entity modification was committed.</p>
+<p>That belongs to a security or activity auditing mechanism, not necessarily an entity revision history.</p>
+<p>Define what your audit system guarantees before deciding how to implement it.</p>
+<p>These requirements suggest a useful architectural separation:.</p>
+<p>Each layer has a different responsibility.</p>
+<p>Preserves historical entity state and revision metadata through the persistence lifecycle.</p>
+<p>Retrieves historical records and transforms them into meaningful representations of change.</p>
+<p>Exposes historical information to authorized applications, administrative interfaces, and support tools.</p>
+<p>Keeping these responsibilities separate prevents consumers from becoming unnecessarily coupled to the audit persistence model.</p>
+<p>It also creates opportunities to reuse common auditing infrastructure across applications.</p>
+<p>After years of building and supporting enterprise Java applications, I've encountered a recurring pattern.</p>
+<p>Applications accumulate historical data, but investigating that history still requires significant developer involvement.</p>
+<p>Hibernate Envers might already be configured.</p>
+<p>Audit tables might contain years of revisions.</p>
+<p>The information needed to understand an incident might already exist.</p>
+<p>Yet developers still need to build application-level infrastructure for retrieving, interpreting, and consuming that information.</p>
+<p>Similar requirements appear across different projects.</p>
+<p>This recurring problem motivated me to build NERV Audit, an open-source auditing library for Spring Boot applications built on Hibernate Envers.</p>
+<p>The intention is not to replace Envers.</p>
+<p>Envers already provides a mature foundation for historical persistence.</p>
+<p>The intention is to make historical information easier to query, inspect, and consume, reducing repetitive application-level auditing infrastructure.</p>
+<p>Domain-specific decisions still belong to the application.</p>
+<p>A reusable auditing library should support those decisions rather than attempt to make them universally.</p>
+<p>This is the architectural philosophy behind NERV Audit:.</p>
+<p>Build on reliable persistence mechanisms, then make the resulting information useful to the application.</p>
+<p>When designing an auditing capability, I find it useful to start with the questions that someone might ask during a production investigation.</p>
+<p>These questions help establish requirements beyond simply enabling auditing.</p>
+<p>They also help avoid unnecessary complexity.</p>
+<p>Not every application needs a comprehensive audit history interface.</p>
+<p>Not every entity needs property-level change tracking.</p>
+<p>Not every historical value should be exposed.</p>
+<p>The goal is not to capture and expose everything.</p>
+<p>The goal is to preserve and provide the information that matters.</p>
+<p>Hibernate Envers solves one of the most crucial problems in entity auditing: preserving historical state through Hibernate's persistence lifecycle.</p>
+<p>For applications with simple historical requirements, its native capabilities may already be sufficient.</p>
+<p>But as operational requirements grow, additional questions emerge.</p>
+<p>How do we present meaningful property-level changes?</p>
+<p>How do we capture useful context?</p>
+<p>How do we make historical information accessible without exposing persistence internals or sensitive data?</p>
+<p>These are not merely persistence questions.</p>
+<p>They are application architecture questions.</p>
+<p>And this is why I believe production-ready auditing should be considered an application capability rather than simply a database feature.</p>
+<p>Hibernate Envers helps us preserve the past.</p>
+<p>A well-designed auditing capability helps us understand it.</p>
+<p>This is Article #3 in my NERV Audit series, exploring the engineering decisions behind production-ready auditing in Java and Spring Boot applications.</p>
+<p>NERV Audit is part of the open-source NERV ecosystem, a collection of libraries focused on practical engineering challenges in enterprise Java applications.</p>
+<p>If you're using Hibernate Envers in production, how do you expose historical changes to your application consumers?</p>
+<p>Do you work directly with historical snapshots, build a reusable field-level comparison layer, or maintain a separate application-level audit model?</p>
+<p id="sec-end-350">I'd be interested to hear how other teams have approached this problem.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="spousal-social-security-pays-up-to-half-the-higher-earners-claim--340.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Spousal Social Security Pays Up to Half – The Higher Earner’s Claim Age Matters Most</a></li><li><a href="latest-update-chameleons-have-long-coiled-optic-nerves-that-allow-128.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Chameleons have long, coiled optic nerves that allow their eyes to move independently in half circles</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/czetsuya/hibernate-envers-is-only-half-the-story-4gbe" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="strata-insurance-underwriting-agency-secures-private-equity-backi-351.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #351. Strata insurance underwriting agency secures private eq</a></div>
+        <div><a href="how-dialogue-dead-reckoning-helps-physical-ai-choose-its-next-que-349.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #349. How Dialogue Dead Reckoning Helps Physical AI Choose It &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="spousal-social-security-pays-up-to-half-the-higher-earners-claim--340.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #340. Spousal Social Security Pays Up to Half – The Higher Earner’s Claim Age Matters Most
+        </a>
+        
+        <a href="jimmy-fallon-has-an-interesting-solution-to-the-people-are-only-w-314.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #314. Jimmy Fallon Has An Interesting Solution To The 'People Are Only Watching The Tonight Show' Via Clips Problem
+        </a>
+        
+        <a href="breaking-shaw-insists-man-utd-will-win-games-comfortably-but-only-285.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #285. Breaking: Shaw insists Man Utd will win games ‘comfortably’, but only if mindset changes
+        </a>
+        
+        <a href="industry-news-change-of-striker-but-same-story-as-lack-of-killer--278.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #278. Industry News: Change of striker but same story as lack of killer instinct hurts Arsenal
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="former-vancouver-mayor-larry-campbell-out-as-provincial-adviser-o-384.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #384. Former Vancouver Mayor Larry Campbell out as provincial adviser on the DTES</a></li><li style="margin-bottom:5px;"><a href="dan-fumano-on-empty-homes-tax-vancouver-councils-cope-and-green-f-383.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #383. Dan Fumano: On empty homes tax, Vancouver council&#x27;s COPE and Green factions at odds</a></li><li style="margin-bottom:5px;"><a href="cbc-journalist-files-human-rights-complaint-over-broadcasters-han-382.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #382. CBC journalist files human rights complaint over broadcaster&#x27;s handling of contentious social media posts</a></li><li style="margin-bottom:5px;"><a href="army-reservist-charged-in-crypto-exec-abduction-stolen-ammo-case--381.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #381. Army reservist charged in crypto exec abduction, stolen ammo case now accused of fraud</a></li><li style="margin-bottom:5px;"><a href="breaking-suspect-in-decades-old-us-sexual-assault-cases-previousl-380.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #380. Breaking: Suspect in decades-old U.S. sexual assault cases previously sentenced in P.E.I. for fraud</a></li><li style="margin-bottom:5px;"><a href="nuscale-power-corporation-smr-class-action-lawsuit-seeks-recovery-379.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #379. NuScale Power Corporation (SMR) Class Action Lawsuit Seeks Recovery for Investors; January 11, 2027 Deadline- Contact Kessler Topaz Meltzer &amp; Check, LLP</a></li><li style="margin-bottom:5px;"><a href="usdjpy-on-intervention-watch-as-katayama-and-bessent-set-for-talk-378.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #378. USD/JPY on intervention watch as Katayama and Bessent set for talks today</a></li><li style="margin-bottom:5px;"><a href="clinical-data-for-immviras-mvr-t3011-in-bladder-cancer-selected-a-377.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #377. Clinical Data for ImmVira&#x27;s MVR-T3011 in Bladder Cancer Selected as a Late-Breaking Abstract and Presented Orally at the 27th SUO Annual Meeting</a></li><li style="margin-bottom:5px;"><a href="latest-update-tom-brady-alex-morgan-ted-leonsis-and-constance-sch-376.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #376. Latest Update: Tom Brady, Alex Morgan, Ted Leonsis, and Constance Schwartz-Morini honored at March of Dimes&#x27; 43rd Annual New York Sports Luncheon</a></li><li style="margin-bottom:5px;"><a href="is-the-vanguard-vas-etf-worth-buying-when-cba-and-bhp-command-suc-375.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #375. Is the Vanguard VAS ETF worth buying when CBA and BHP command such large weights?</a></li><li style="margin-bottom:5px;"><a href="japan-services-pmi-hits-six-month-low-as-business-confidence-take-374.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #374. Japan services PMI hits six-month low as business confidence takes another hit</a></li><li style="margin-bottom:5px;"><a href="should-i-buy-the-shares-of-takeover-target-northern-star-373.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #373. Should I buy the shares of takeover target Northern Star?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

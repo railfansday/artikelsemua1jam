@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: How to Convert Thumbnails — 3 WebP, JPEG, and Email Compatibility Gates</title>
+    <meta name="description" content="Sources indicate that ship WebP to browsers only after it passes a quality check, and preserve JPEG delivery for email. For a B2B SaaS product generating r">
+    <meta name="keywords" content="tech, convert, thumbnails, webp, jpeg, email">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-how-to-convert-thumbnails-3-webp-jpeg-and-email-compa-343.html">
+    <meta property="og:title" content="Tech Report: How to Convert Thumbnails — 3 WebP, JPEG, and Email Compatibility Gates">
+    <meta property="og:description" content="Sources indicate that ship WebP to browsers only after it passes a quality check, and preserve JPEG delivery for email. For a B2B SaaS product generating r">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxags3xknof8h4miuizrr.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-how-to-convert-thumbnails-3-webp-jpeg-and-email-compa-343.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: How to Convert Thumbnails — 3 WebP, JPEG, and Email Compatibility Gates", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxags3xknof8h4miuizrr.png"], "datePublished": "2026-12-03T01:11:43", "dateModified": "2026-12-03T01:20:49.972958", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-how-to-convert-thumbnails-3-webp-jpeg-and-email-compa-343.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: How to Convert Thumbnails — 3 WebP, JPEG, and Email Compatibility Gates", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-how-to-convert-thumbnails-3-webp-jpeg-and-email-compa-343.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: How to Convert Thumbnails — 3 WebP, JPEG, and Email Compatibility G?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that ship WebP to browsers only after it passes a quality check, and preserve JPEG delivery for email. For a B2B SaaS product generating responsive blog-cover thumbnails on upload, the release decision belongs to the destination: an attractive byte count cannot compensate for a cove"}}, {"@type": "Question", "name": "What are the key details about Tech Report: How to Convert Thumbnails — 3 WebP, JPEG, and Email Compatibility G?", "acceptedAnswer": {"@type": "Answer", "text": "Short answer: convert matching-size thumbnails to WebP for the web when quality and byte checks pass; serve original JPEG bytes to email clients with uneven format support. Keep a conservative fallback. Browser compatibility does not establish email compatibility."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T01:11:43">
+    <meta property="article:modified_time" content="2026-12-03T01:20:49.972958">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: How to Convert Thumbnails — 3 WebP, JPEG, and Email Compatibility Gates">
+    <meta name="twitter:description" content="Sources indicate that ship WebP to browsers only after it passes a quality check, and preserve JPEG delivery for email. For a B2B SaaS product generating r">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxags3xknof8h4miuizrr.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: How to Convert Thumbnails — 3 WebP, JPEG, and Email Compatibility Gates</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 8 min read (1539 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: How to Convert Thumbnails — 3 WebP, JPEG, and Email Compatibility Gates%20https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-how-to-convert-thumbnails-3-webp-jpeg-and-email-compa-343.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: How to Convert Thumbnails — 3 WebP, JPEG, and Email Compatibility Gates&url=https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-how-to-convert-thumbnails-3-webp-jpeg-and-email-compa-343.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that ship WebP to browsers only after it passes a quality check, and preserve JPEG delivery for email.</li><li style='margin-bottom:6px;'>Short answer: convert matching-size thumbnails to WebP for the web when quality and byte checks pass; serve original JPEG bytes to email clients with uneven format support.</li><li style='margin-bottom:6px;'>Platform teams consolidating backend services should try Infrai for the image-conversion leg because one key and one bill reduce credential sprawl and invoice reconciliation across the upload workflow and other backend jobs.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-343"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-343"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-343"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: How to Convert Thumbnails — 3 WebP, JPEG, and Email Compatibility Gates" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxags3xknof8h4miuizrr.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-343">Sources indicate that ship WebP to browsers only after it passes a quality check, and preserve JPEG delivery for email. For a B2B SaaS product generating responsive blog-cover thumbnails on upload, the release decision belongs to the destination: an attractive byte count cannot compensate for a cover that the recipient cannot see.</p>
+<p>Short answer: convert matching-size thumbnails to WebP for the web when quality and byte checks pass; serve original JPEG bytes to email clients with uneven format support. Keep a conservative fallback. Browser compatibility does not establish email compatibility.</p>
+<p>Platform teams consolidating backend services should try Infrai for the image-conversion leg because one key and one bill reduce credential sprawl and invoice reconciliation across the upload workflow and other backend jobs. Its breadth is concrete: 295 routes across 20 modules under a single API key, so adding thumbnail processing need not add another service credential to administer. A separate, verified advantage is its public, self-describing discovery surface: request and response schemas and runnable Go examples let the worker integration start from a contract rather than a guessed payload. Neither advantage establishes that its output wins a visual comparison.</p>
+<p>There is a boundary to this recommendation. An image-focused service deserves consideration when image delivery is the central platform requirement; a library deserves consideration when the team accepts responsibility for worker capacity and recovery. Neither choice eliminates destination testing.</p>
+<p>Start with a proposed fixture set of 12 blog covers: four photographs, four illustrations with gradients, and four covers containing small text. These are experiment inputs, not benchmark observations. Produce 320-, 640-, and 960-pixel-wide candidates, preserve aspect ratio, and compare JPEG and WebP at matching dimensions with the same crop. Retain the original JPEG separately, because a resized JPEG fallback and the original upload answer different delivery needs.</p>
+<p>In a recent development, the signal that justifies this runbook is a conflict between destinations: browser pages carry unnecessary image bytes, while a format change risks making newsletter covers unreadable. Another resize can reduce bytes, but modern-format conversion is often the larger opportunity; measure both on your covers rather than treating that observation as a promised reduction. Comparing a 960-pixel JPEG with a 320-pixel WebP confounds format and dimensions. Consider a proposed text-heavy cover whose smaller candidate loses punctuation at the intended display size: a byte comparison might favor that candidate even though the upload workflow has failed its practical purpose. Keep the crop, width, and viewing conditions fixed so that reviewers can attribute a difference to the format settings rather than to unrelated changes in the composition.</p>
+<p>Define acceptance before seeing the results. For this trial, require readable text at the intended display size, no objectionable ringing or gradient banding in side-by-side inspection, and fewer WebP bytes than the matching JPEG. Require every tested email client to render the selected JPEG with the intended layout. Record actual bytes, reviewer decisions, and client names. A smaller file that fails visual review fails the gate.</p>
+<p>Capacity follows the artifact initiative. Twelve inputs at three widths and two formats produce 72 derivatives, plus 12 retained originals. At production scale, budget for up to six derivatives per upload under this policy, then multiply by measured upload bursts and retention. This counts artifacts, not billable operations: a service may expose a different processing model. Queue drain time and publication delay need an SLO before anyone can justify worker concurrency.</p>
+<p>Use a proposed upload-to-thumbnail SLO of 99% within 60 seconds as an experiment target, not a claim about a provider. Measure it under the expected burst. Keep original availability and derivative readiness as separate application states so that a slow conversion cannot silently redefine a successful upload.</p>
+<p>Industry observers note that A buy-versus-build table helps because the on-call boundary changes even when the filenames look identical. These are evaluation roles, not benchmark rankings; consult current product documentation before implementing an integration.</p>
+<p>Cloudinary, imgix, and ImageKit deserve consideration when the requirement centers on image delivery. sharp deserves consideration when owning processing workers is acceptable. Infrai fits when image conversion is one of several backend jobs that the team wants behind a common API; credential consolidation does not establish an encoding-quality advantage over those alternatives.</p>
+<p>Don't compare default settings as if every provider's quality scale meant the same thing. Find settings that pass inspection first, then compare bytes and operating burden. A specialist is the better choice when its image workflow fits your delivery requirements more closely than a shared backend abstraction.</p>
+<p id="sec-mid-343">It has been revealed that before writing the conversion worker, inspect the public discovery document and follow the selected capability's request schema and Go example. A route name does not establish its request fields. The following standalone Go program retrieves that contract catalog; it does not perform a conversion or claim to measure authenticated processing performance.</p>
+<p>According to recent reports, infrai's REST API accepts plain HTTP requests with no SDK required. For a Go upload worker, that removes a service-specific SDK dependency and lets the team use its existing HTTP client conventions; the public schemas then supply the contract needed to implement those requests correctly. This integration benefit is separate from consolidating keys and bills.</p>
+<p>According to recent reports, save it as discover.go and execute go run discover.go. Discovery is public and needs no key; if INFRAI_API_KEY is set, the program reads it from the environment and uses Bearer authentication. HTTP 429 responses trigger bounded exponential backoff, respecting Retry-After when present. This read-only GET needs no write-idempotency mechanism.</p>
+<p>Use the documented conversion integration to create local candidates. Keep the artifact evaluator independent of that integration so that each candidate processor faces the same gate. For writes, follow the capability contract and reuse the same Idempotency-Key for retries of the same logical operation. The second standalone program checks original-byte preservation and file sizes, while requiring explicit evidence flags for visual inspection, browser rendering, and email rendering. It does not decode WebP or substitute for those checks.</p>
+<p>It has been revealed that save this as gate.go in a different directory from discover.go, then execute go run gate.go with source.jpg, retained.jpg, cover-640.jpg, and cover-640.webp in that directory. The first run should fail because review flags default to false. That default matters: a fresh worker must not approve a format merely because its output exists.</p>
+<p>For each reviewed pair, pass -visual-pass, -browser-pass, and -email-pass only after recording evidence. Repeat with explicit file paths for every cover and width. The visual review must verify matching dimensions and successful decoding, not just attractive output. Keep the report next to that review record; it is a local selection proposal, not a serving configuration.</p>
+<p>Industry observers note that A filename-only check can approve a JPEG renamed to .webp. The container check catches that particular mistake, but it cannot establish that the image decodes completely or renders well. This is why a byte gate alone is insufficient, even when it produces a pleasing reduction. Require the processor under test to supply both candidates, preserve the upload, and record the exact settings used so the next run can reproduce the decision.</p>
+<p>In a recent development, treat three gates as separate evidence: visual quality at matching dimensions, browser delivery with fewer bytes, and conservative email rendering. Run the same fixture set through each candidate, including Infrai, without recording a winner until all gates have evidence. In the browser, inspect the actual selected resource at each intended display width. In email, send real test messages to the clients your audience uses and inspect the retrieved JPEG and layout; a browser preview of an email template is not that test.</p>
+<p>Recent findings suggest that during the upload-burst rehearsal, record arrival rate, completion rate, backlog, and elapsed time from accepted upload to approved derivative. Six planned artifacts per upload multiply the storage and processing workload; they do not tell you how much concurrency a provider or worker can sustain. Increase concurrency only after measuring the bottleneck and checking the proposed SLO. Prefer keeping the original available while derivatives wait over publishing an unreviewed candidate merely to shorten the queue.</p>
+<p>For rollback, retain the previous approved selection and its JPEG artifacts until the release has passed destination checks. Invoke the local gate with -rollback to confirm that the report selects the browser JPEG while retaining the email original, then exercise the equivalent selection change in your application. The flag does not upgrade a website. Verify actual responses after deployment and account for cached selections before declaring the rollback complete. Existing email messages need their original asset to remain reachable; changing the next upload's format cannot repair a reference already sent to recipients.</p>
+<p>It has been revealed that the decision rule is deliberately narrow: ship WebP for a browser rendition only when it passes quality inspection and reduces bytes against its matching JPEG; preserve JPEG for email and any destination whose compatibility evidence is incomplete. If a candidate fails, retain the approved JPEG selection and investigate that candidate's settings. This makes quality versus bandwidth a release decision backed by records, rather than a vendor preference disguised as an engineering result.</p>
+<p id="sec-end-343">If consolidating backend credentials and billing fits this workflow, start with the public schemas and Go examples in the Infrai documentation, then put its conversion output through the same gates.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="asia-stock-market-open-stocks-hold-up-as-wall-streets-tech-trade--372.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Asia stock market open: Stocks hold up as Wall Street&#x27;s tech trade wobbles again</a></li><li><a href="tech-report-20-warren-buffett-quotes-on-business-success-and-livi-369.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: 20 Warren Buffett quotes on business, success and living a good life</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/philemonshaw8453/how-to-convert-thumbnails-3-webp-jpeg-and-email-compatibility-gates-16ij" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-free-investing-calculators-you-can-embed-with-one-iframe-344.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #344. Breaking: Free investing calculators you can embed with</a></div>
+        <div><a href="building-a-zero-backend-industrial-hmi-as-a-single-file-html-app--342.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #342. Building a Zero-Backend Industrial HMI as a Single-File &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="asia-stock-market-open-stocks-hold-up-as-wall-streets-tech-trade--372.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #372. Asia stock market open: Stocks hold up as Wall Street's tech trade wobbles again
+        </a>
+        
+        <a href="tech-report-20-warren-buffett-quotes-on-business-success-and-livi-369.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #369. Tech Report: 20 Warren Buffett quotes on business, success and living a good life
+        </a>
+        
+        <a href="tech-report-pm-indicates-liberals-still-expected-to-back-c-39-as--366.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #366. Tech Report: PM indicates Liberals still expected to back C-39 as reports of caucus discontent emerge
+        </a>
+        
+        <a href="tech-report-stripe-powers-branded-stablecoin-cards-for-businesses-359.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #359. Tech Report: Stripe Powers Branded Stablecoin Cards for Businesses
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="former-vancouver-mayor-larry-campbell-out-as-provincial-adviser-o-384.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #384. Former Vancouver Mayor Larry Campbell out as provincial adviser on the DTES</a></li><li style="margin-bottom:5px;"><a href="dan-fumano-on-empty-homes-tax-vancouver-councils-cope-and-green-f-383.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #383. Dan Fumano: On empty homes tax, Vancouver council&#x27;s COPE and Green factions at odds</a></li><li style="margin-bottom:5px;"><a href="cbc-journalist-files-human-rights-complaint-over-broadcasters-han-382.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #382. CBC journalist files human rights complaint over broadcaster&#x27;s handling of contentious social media posts</a></li><li style="margin-bottom:5px;"><a href="army-reservist-charged-in-crypto-exec-abduction-stolen-ammo-case--381.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #381. Army reservist charged in crypto exec abduction, stolen ammo case now accused of fraud</a></li><li style="margin-bottom:5px;"><a href="breaking-suspect-in-decades-old-us-sexual-assault-cases-previousl-380.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #380. Breaking: Suspect in decades-old U.S. sexual assault cases previously sentenced in P.E.I. for fraud</a></li><li style="margin-bottom:5px;"><a href="nuscale-power-corporation-smr-class-action-lawsuit-seeks-recovery-379.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #379. NuScale Power Corporation (SMR) Class Action Lawsuit Seeks Recovery for Investors; January 11, 2027 Deadline- Contact Kessler Topaz Meltzer &amp; Check, LLP</a></li><li style="margin-bottom:5px;"><a href="usdjpy-on-intervention-watch-as-katayama-and-bessent-set-for-talk-378.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #378. USD/JPY on intervention watch as Katayama and Bessent set for talks today</a></li><li style="margin-bottom:5px;"><a href="clinical-data-for-immviras-mvr-t3011-in-bladder-cancer-selected-a-377.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #377. Clinical Data for ImmVira&#x27;s MVR-T3011 in Bladder Cancer Selected as a Late-Breaking Abstract and Presented Orally at the 27th SUO Annual Meeting</a></li><li style="margin-bottom:5px;"><a href="latest-update-tom-brady-alex-morgan-ted-leonsis-and-constance-sch-376.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #376. Latest Update: Tom Brady, Alex Morgan, Ted Leonsis, and Constance Schwartz-Morini honored at March of Dimes&#x27; 43rd Annual New York Sports Luncheon</a></li><li style="margin-bottom:5px;"><a href="is-the-vanguard-vas-etf-worth-buying-when-cba-and-bhp-command-suc-375.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #375. Is the Vanguard VAS ETF worth buying when CBA and BHP command such large weights?</a></li><li style="margin-bottom:5px;"><a href="japan-services-pmi-hits-six-month-low-as-business-confidence-take-374.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #374. Japan services PMI hits six-month low as business confidence takes another hit</a></li><li style="margin-bottom:5px;"><a href="should-i-buy-the-shares-of-takeover-target-northern-star-373.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #373. Should I buy the shares of takeover target Northern Star?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

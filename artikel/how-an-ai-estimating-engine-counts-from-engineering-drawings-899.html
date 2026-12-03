@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How An AI Estimating Engine Counts From Engineering Drawings</title>
+    <meta name="description" content="Industrial contractors bid projects off drawing sets: piping and instrumentation diagrams, isometrics, single-line electrical diagrams, cable schedules, li">
+    <meta name="keywords" content="estimating, engine, counts, engineering, drawings">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/how-an-ai-estimating-engine-counts-from-engineering-drawings-899.html">
+    <meta property="og:title" content="How An AI Estimating Engine Counts From Engineering Drawings">
+    <meta property="og:description" content="Industrial contractors bid projects off drawing sets: piping and instrumentation diagrams, isometrics, single-line electrical diagrams, cable schedules, li">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbyd0lsrj58pmldkpcm49.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/how-an-ai-estimating-engine-counts-from-engineering-drawings-899.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How An AI Estimating Engine Counts From Engineering Drawings", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbyd0lsrj58pmldkpcm49.png"], "datePublished": "2026-12-03T19:14:00", "dateModified": "2026-12-03T19:25:14.890547", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/how-an-ai-estimating-engine-counts-from-engineering-drawings-899.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "How An AI Estimating Engine Counts From Engineering Drawings", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/how-an-ai-estimating-engine-counts-from-engineering-drawings-899.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How An AI Estimating Engine Counts From Engineering Drawings?", "acceptedAnswer": {"@type": "Answer", "text": "Industrial contractors bid projects off drawing sets: piping and instrumentation diagrams, isometrics, single-line electrical diagrams, cable schedules, line lists, rebar schedules. Before anyone prices a job, someone has to count everything those documents describe. Pipe by size and spec, fittings,"}}, {"@type": "Question", "name": "What are the key details about How An AI Estimating Engine Counts From Engineering Drawings?", "acceptedAnswer": {"@type": "Answer", "text": "I run TheTakeoff.AI, an estimating engine that automates that count. This post is the engineering view of the problem, because it is a harder and stranger document problem than most people expect."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-03T19:14:00">
+    <meta property="article:modified_time" content="2026-12-03T19:25:14.890547">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How An AI Estimating Engine Counts From Engineering Drawings">
+    <meta name="twitter:description" content="Industrial contractors bid projects off drawing sets: piping and instrumentation diagrams, isometrics, single-line electrical diagrams, cable schedules, li">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbyd0lsrj58pmldkpcm49.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How An AI Estimating Engine Counts From Engineering Drawings</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 5 min read (946 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How An AI Estimating Engine Counts From Engineering Drawings%20https://railfansday.github.io/artikelsemua1jam/artikel/how-an-ai-estimating-engine-counts-from-engineering-drawings-899.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How An AI Estimating Engine Counts From Engineering Drawings&url=https://railfansday.github.io/artikelsemua1jam/artikel/how-an-ai-estimating-engine-counts-from-engineering-drawings-899.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industrial contractors bid projects off drawing sets: piping and instrumentation diagrams, isometrics, single-line electrical diagrams, cable schedules, line lists, rebar schedules.</li><li style='margin-bottom:6px;'>I run TheTakeoff.AI, an estimating engine that automates that count.</li><li style='margin-bottom:6px;'>A bid package arrives as PDFs, and the first fork in the pipeline is vector versus scanned.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-899"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-899"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-899"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How An AI Estimating Engine Counts From Engineering Drawings" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbyd0lsrj58pmldkpcm49.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-899">Industrial contractors bid projects off drawing sets: piping and instrumentation diagrams, isometrics, single-line electrical diagrams, cable schedules, line lists, rebar schedules. Before anyone prices a job, someone has to count everything those documents describe. Pipe by size and spec, fittings, valves, welds, conduit runs, devices, rebar. That count is called the takeoff, and done by hand it takes 25.5 hours on a typical industrial bid worth $1M to $5M. That figure comes from a poll of 661 estimators completed in November 2026, and it is 39% of the whole bid.</p>
+<p>I run TheTakeoff.AI, an estimating engine that automates that count. This post is the engineering view of the problem, because it is a harder and stranger document problem than most people expect.</p>
+<p>A bid package arrives as PDFs, and the first fork in the pipeline is vector versus scanned.</p>
+<p>It has been revealed that vector PDFs carry actual line geometry and text objects, so you can pull linework with coordinates and read tags as text. That sounds solved until you meet real drawings. Layers are named inconsistently across engineering firms. Title blocks sit in model space or paper space. Scales differ per sheet, sometimes per region of a sheet. Revisions cloud old geometry without removing it, so the same line can exist three times, and only the latest one counts.</p>
+<p>Scanned packages are printed, marked up, photographed and faxed into PDFs, effectively. OCR on a dense engineering sheet is nothing like OCR on a document page. Text sits among linework, stamps and title blocks, at rotations, in fonts that were microfilmed in 1987. Recognizing a tag number is table stakes. Recognizing which tag belongs to which line, on a sheet where forty lines cross, is the actual problem.</p>
+<p>So the ingestion layer is a hybrid: geometric parsing for vector sheets, detection plus OCR for scanned ones, and a reconciliation step that treats every sheet as evidence rather than truth.</p>
+<p>Here is the domain rule that shapes everything. One physical pipe is described in three documents. The P&amp;ID shows its valves and instruments. The isometric drawing shows every fitting and weld on the line. The line list gives size, spec and service. An estimator lines all three up before counting a single foot, and compares them again wherever they disagree.</p>
+<p>So the engine cannot just count symbols on sheets. It has to build entities: this line, as described by all three documents, and a flag wherever the documents conflict. A disagreement between an isometric and a line list is not an error to average out. It is a finding to surface to the estimator, who resolves it with the designer.</p>
+<p id="sec-mid-899">That is why a piping takeoff runs 18.8 hours of counting and 9.4 hours of checking by hand. The checking is the product. Any engine that only counts has automated the wrong half.</p>
+<p>Then there is material nobody draws. Seals, glands, fittings, supports and gaskets appear on no sheet. They get derived from the specification, the area classification, joint counts and spacing rules. For an estimator this is experience. For an engine it is a rules layer over the extracted entities, and it is where a lot of the value hides, because a count that stops at drawn symbols misses a chunk of the buy list.</p>
+<p>The output side is a material takeoff, a labor takeoff with man-hours priced at the prevailing wage for the job's location, and a priced bill of materials. On federal jobs in the United States that means Davis-Bacon wage tables, which turn labor hours into a location-dependent pricing problem on top of the counting one.</p>
+<p>The part I would flag to anyone building in this space: the deliverable is not trusted unless every number points back to its source. Click any quantity in the output and it has to show the sheet it came from, with the spec section and the price basis on the same row, and say how it was arrived at: counted, scheduled, measured or derived.</p>
+<p>It has been revealed that estimators verify instead of trust, because they sign bids with their names on them. A black box count does not enter that workflow no matter how accurate it claims to be. Traceability is what turns the output from a number into a checkable artifact, and it constrains the architecture from day one. You cannot bolt it on after, because it requires keeping the provenance of every extraction through the whole pipeline.</p>
+<p>In a recent development, the engine is trained on more than 1 million drawing sets, including more than 1.2 million electrical and instrumentation sheets. It delivers 95% accuracy, with every quantity marked on the drawing it came from. Estimators using it finish projects in 2 to 3 hours that used to take 30 to 40, and 157+ electrical estimators report the 90% time saving from their own use. The hours data comes from the report on how long a takeoff takes in each trade (https://www.thetakeoff.ai/how-long-does-a-takeoff-take), and the scope is on the platform pages (https://www.thetakeoff.ai).</p>
+<p>Document parsing is a data problem wearing a computer vision costume. The hard parts are entity resolution across conflicting documents, provenance through the pipeline, and the rules layer for undrawn material. The model is the easy bit.</p>
+<p id="sec-end-899">The market is real. The Bureau of Labor Statistics counts about 221,400 cost estimators in the United States, projects a 4% decline by 2034, and expects roughly three in four estimator seats to need refilling over the decade. Data center construction keeps adding packages to price. The counting is becoming the cheap part of the bid, and the checking, which was always the real work, stays with the person who signs it.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="google-openai-and-microsoft-now-report-ai-visibility-and-each-one-563.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Google, OpenAI, And Microsoft Now Report AI Visibility, And Each One Counts Something Different via @sejournal, @DuaneForrester</a></li><li><a href="tech-report-winter-permits-begin-for-angels-landing-in-zion-natio-857.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Winter permits begin for Angels Landing in Zion National Park with day-before drawings still open</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/sayansen/how-an-ai-estimating-engine-counts-from-engineering-drawings-3n2o" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-cloudflare-accelerates-full-shift-to-post-quantum-e-900.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #900. Industry News: Cloudflare accelerates full shift to pos</a></div>
+        <div><a href="todays-android-app-deals-and-freebies-artika-elemental-dungeon-st-898.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #898. Today’s Android app deals and freebies: Artika, Element &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-winter-permits-begin-for-angels-landing-in-zion-natio-857.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #857. Tech Report: Winter permits begin for Angels Landing in Zion National Park with day-before drawings still open
+        </a>
+        
+        <a href="google-openai-and-microsoft-now-report-ai-visibility-and-each-one-563.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #563. Google, OpenAI, And Microsoft Now Report AI Visibility, And Each One Counts Something Different via @sejournal, @DuaneForrester
+        </a>
+        
+        <a href="betfury-partners-with-engine-to-add-seven-new-game-studios-223.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #223. BetFury Partners With Engine to Add Seven New Game Studios
+        </a>
+        
+        <a href="betfury-partners-with-engine-to-add-seven-fresh-game-studios-106.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #106. BetFury Partners With Engine to Add Seven Fresh Game Studios
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="quebec-ombudsman-flags-shortcomings-in-health-care-prisons-and-st-966.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #966. Quebec ombudsman flags shortcomings in health care, prisons and student services</a></li><li style="margin-bottom:5px;"><a href="latest-update-opposition-parties-say-they-cannot-support-scottish-965.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #965. Latest Update: Opposition parties say they cannot support Scottish budget in current form</a></li><li style="margin-bottom:5px;"><a href="canada-on-track-to-cut-emissions-but-wont-reach-climate-goals-car-964.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #964. Canada ‘on track’ to cut emissions but won’t reach climate goals: Carney</a></li><li style="margin-bottom:5px;"><a href="5-world-records-including-14-year-old-mark-fall-thursday-at-short-963.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #963. 5 world records, including 14-year-old mark, fall Thursday at short-course swim worlds</a></li><li style="margin-bottom:5px;"><a href="huang-admits-suspected-spy-applied-for-job-at-nvidia-962.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #962. Huang admits suspected spy applied for job at Nvidia</a></li><li style="margin-bottom:5px;"><a href="penticton-trial-explores-psilocybin-as-a-potential-treatment-for--961.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #961. Penticton trial explores psilocybin as a potential treatment for PTSD</a></li><li style="margin-bottom:5px;"><a href="latest-update-ottawas-push-to-restrict-betting-ads-ramps-up-press-960.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #960. Latest Update: Ottawa’s push to restrict betting ads ramps up pressure on Ontario</a></li><li style="margin-bottom:5px;"><a href="the-edmonton-oilers-are-winning-why-are-so-many-seats-empty-959.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #959. The Edmonton Oilers are winning. Why are so many seats empty?</a></li><li style="margin-bottom:5px;"><a href="alberta-government-opposed-to-quebecors-proposed-takeover-of-telu-958.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #958. Alberta government opposed to Quebecor’s proposed takeover of Telus</a></li><li style="margin-bottom:5px;"><a href="spain-marks-the-end-of-a-cycle-and-it-was-not-the-economy-957.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #957. Spain Marks the End of a Cycle, and It Was Not the Economy</a></li><li style="margin-bottom:5px;"><a href="beyond-the-semantic-model-composable-metrics-for-ai-agents-956.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #956. Beyond the semantic model: composable metrics for AI agents</a></li><li style="margin-bottom:5px;"><a href="breaking-litigation-tracker-legal-challenges-to-trump-administrat-955.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #955. Breaking: Litigation Tracker: Legal Challenges to Trump Administration Actions</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

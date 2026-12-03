@@ -25,6 +25,8 @@ jobs:
           BLOGGER_POST_EMAIL: ${{ secrets.BLOGGER_POST_EMAIL }}
           SMTP_EMAIL: ${{ secrets.SMTP_EMAIL }}
           SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
         run: |
           python - << 'EOF'
           import json
@@ -37,11 +39,16 @@ jobs:
           import urllib.request
 
           FEED_URL = "https://raw.githubusercontent.com/railfansday/artikelsemua1jam/main/feed.json"
-          BLOGGER_POST_EMAIL = os.environ["BLOGGER_POST_EMAIL"].strip()
-          SMTP_EMAIL = os.environ["SMTP_EMAIL"].strip()
-          SMTP_APP_PASSWORD = os.environ["SMTP_APP_PASSWORD"].replace(" ", "").strip()
+          BLOGGER_POST_EMAIL = (os.getenv("BLOGGER_POST_EMAIL") or "").strip()
+          SMTP_EMAIL = (os.getenv("SMTP_EMAIL") or "").strip()
+          SMTP_APP_PASSWORD = (os.getenv("SMTP_APP_PASSWORD") or "").replace(" ", "").strip()
+          SMTP_HOST = (os.getenv("SMTP_HOST") or "smtp.gmail.com").strip()
+          SMTP_PORT = int((os.getenv("SMTP_PORT") or "465").strip())
           STATE_FILE = "sent_blogger_ids.json"
           MAX_POSTS_PER_RUN = 5
+
+          if not BLOGGER_POST_EMAIL or not SMTP_EMAIL or not SMTP_APP_PASSWORD:
+              raise RuntimeError("BLOGGER_POST_EMAIL, SMTP_EMAIL, atau SMTP_APP_PASSWORD kosong di Secrets.")
 
           def load_sent_ids():
               if not os.path.exists(STATE_FILE):
@@ -70,9 +77,18 @@ jobs:
               msg.attach(MIMEText(f"<div>{html_body}</div>", "html", "utf-8"))
 
               context = ssl.create_default_context()
-              with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=context, timeout=25) as server:
-                  server.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
-                  server.sendmail(SMTP_EMAIL, [BLOGGER_POST_EMAIL], msg.as_string())
+              if SMTP_PORT == 465:
+                  with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, context=context, timeout=25) as server:
+                      server.ehlo()
+                      server.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
+                      server.sendmail(SMTP_EMAIL, [BLOGGER_POST_EMAIL], msg.as_string())
+              else:
+                  with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=25) as server:
+                      server.ehlo()
+                      server.starttls(context=context)
+                      server.ehlo()
+                      server.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
+                      server.sendmail(SMTP_EMAIL, [BLOGGER_POST_EMAIL], msg.as_string())
 
           sent_ids = load_sent_ids()
           items = fetch_feed(FEED_URL)

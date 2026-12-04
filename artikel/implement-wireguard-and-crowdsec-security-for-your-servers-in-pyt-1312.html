@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implement Wireguard and Crowdsec security for your servers in Python</title>
+    <meta name="description" content="Industry observers note that wireGuard is an encrypted network tunnel with cryptographically authenticated peers. CrowdSec is a log-driven security engine:">
+    <meta name="keywords" content="implement, wireguard, crowdsec, security, servers, python">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/implement-wireguard-and-crowdsec-security-for-your-servers-in-pyt-1312.html">
+    <meta property="og:title" content="Implement Wireguard and Crowdsec security for your servers in Python">
+    <meta property="og:description" content="Industry observers note that wireGuard is an encrypted network tunnel with cryptographically authenticated peers. CrowdSec is a log-driven security engine:">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqoe7uddbtdqrsz8xwm8i.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/implement-wireguard-and-crowdsec-security-for-your-servers-in-pyt-1312.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Implement Wireguard and Crowdsec security for your servers in Python", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqoe7uddbtdqrsz8xwm8i.png"], "datePublished": "2026-12-04T12:06:31", "dateModified": "2026-12-04T12:16:14.867738", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/implement-wireguard-and-crowdsec-security-for-your-servers-in-pyt-1312.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Implement Wireguard and Crowdsec security for your servers in Python", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/implement-wireguard-and-crowdsec-security-for-your-servers-in-pyt-1312.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Implement Wireguard and Crowdsec security for your servers in Python?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that wireGuard is an encrypted network tunnel with cryptographically authenticated peers. CrowdSec is a log-driven security engine: it detects abusive behavior, submits alerts to a Local API (LAPI), and produces decisions that remediation components, traditionally called boun"}}, {"@type": "Question", "name": "What are the key details about Implement Wireguard and Crowdsec security for your servers in Python?", "acceptedAnswer": {"@type": "Answer", "text": "These tools solve different problems. WireGuard makes a service private and protects traffic in transit; it does not recognize an authenticated user's abusive HTTP requests or repeated SSH login failures. CrowdSec detects those patterns in service logs and shares decisions across a fleet; it does no"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T12:06:31">
+    <meta property="article:modified_time" content="2026-12-04T12:16:14.867738">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Implement Wireguard and Crowdsec security for your servers in Python">
+    <meta name="twitter:description" content="Industry observers note that wireGuard is an encrypted network tunnel with cryptographically authenticated peers. CrowdSec is a log-driven security engine:">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqoe7uddbtdqrsz8xwm8i.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Implement Wireguard and Crowdsec security for your servers in Python</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 13 min read (2636 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Implement Wireguard and Crowdsec security for your servers in Python%20https://railfansday.github.io/artikelsemua1jam/artikel/implement-wireguard-and-crowdsec-security-for-your-servers-in-pyt-1312.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Implement Wireguard and Crowdsec security for your servers in Python&url=https://railfansday.github.io/artikelsemua1jam/artikel/implement-wireguard-and-crowdsec-security-for-your-servers-in-pyt-1312.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that wireGuard is an encrypted network tunnel with cryptographically authenticated peers.</li><li style='margin-bottom:6px;'>These tools solve different problems.</li><li style='margin-bottom:6px;'>Sources indicate that install Python 3.13 or newer and Docker or Podman.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1312"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1312"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1312"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Implement Wireguard and Crowdsec security for your servers in Python" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqoe7uddbtdqrsz8xwm8i.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1312">Industry observers note that wireGuard is an encrypted network tunnel with cryptographically authenticated peers. CrowdSec is a log-driven security engine: it detects abusive behavior, submits alerts to a Local API (LAPI), and produces decisions that remediation components, traditionally called bouncers, enforce. Reemote is a pure-Python configuration-management library that lets us assemble these systems using SSH, typed facts, operations, and ordinary Python control flow.</p>
+<p>These tools solve different problems. WireGuard makes a service private and protects traffic in transit; it does not recognize an authenticated user's abusive HTTP requests or repeated SSH login failures. CrowdSec detects those patterns in service logs and shares decisions across a fleet; it does not encrypt the network. Here, WireGuard carries private LAPI traffic between Ubuntu servers while CrowdSec watches SSH. A bouncer is an additional enforcement layer, not a complete baseline firewall.</p>
+<p>Sources indicate that install Python 3.13 or newer and Docker or Podman. The connector requires you to name the CLI explicitly; there is no default.</p>
+<p>It has been revealed that save this as hello.py. It is the canonical example configured for Podman. The offline pytest suite simulates the connector, and the example was also verified live with Podman. Change both docker_cmd values to "docker" if that is your local CLI.</p>
+<p>Sources indicate that run it with python hello.py. The dry run connects to both containers and reads real state, but sends no mutating deploy commands inside them. The connector may still create, commit, and remove its temporary containers. The apply then advances through the two operations in lockstep: both hosts finish writing the greeting before either starts recording its name.</p>
+<p>Verified output from Podman is shown below. The dry-run blueprint is host-major, while the apply log is step-major: both Write a greeting entries appear before either Record the host name entry.</p>
+<p>An image identifier creates a throwaway container for each host. On close, Reemote commits it to a fresh image and removes the container. That makes every run start fresh; idempotence is demonstrated later against an existing container instead.</p>
+<p>Unlike the throwaway-container quickstart, the following examples target persistent Ubuntu hosts over SSH. They reuse host state, so reruns demonstrate convergence; applying them changes real networking and security services.</p>
+<p>It has been revealed that use fresh, dedicated Ubuntu 24.04 or newer machines with systemd, a WireGuard-capable kernel, working public-key SSH, verified host keys, and passwordless sudo for your deployment account. No target-side Python interpreter is required. Keep console access and an SSH route outside this tunnel throughout bootstrap.</p>
+<p>Save this inventory as crowdsec-inventory.json in your checkout. Replace the documentation addresses, SSH user, key path, and hub endpoint. Choose unused RFC1918 tunnel addresses that do not overlap your existing networks. This is a two-host starting point; additional spokes need unique names and /32 addresses.</p>
+<p>The scripts load inventory only in main(), select group=crowdsec, and reject non-Ubuntu or non-SSH entries in that group. They require exactly one hub and at least one spoke. Custom fields such as crowdsec_role belong at the top level of each inventory entry; Reemote exposes them through host.extra. The scripts do not alter the repository's inventory. Without --inventory, they read the repository's inventory.json; the explicit path below prevents accidental targeting. See hosts and the SSH connector for inventory and host-key verification.</p>
+<p>Before applying, configure your existing host firewall and cloud security groups:.</p>
+<p>This tunnel routes only individual peer addresses. It is not a default route, exit VPN, or routed LAN gateway: no NAT, IP forwarding, 0.0.0.0/0, or spoke-to-spoke forwarding is configured.</p>
+<p>Recent findings suggest that clone the repository, use a revision containing the corrected WireGuard library, and install it on your controller with uv pip install -e .. The scripts are under examples/articles/crowdsec/. This index identifies this article's examples.</p>
+<p>The shared crowdsec_article_common.py contains inventory validation, the runner, and the detection configuration shared by hub and spokes.</p>
+<p>According to recent reports, every mutating script previews by default and requires --apply. Unlike the canonical run() example, these scripts use wave-based deploys: a checkpoint can inspect actual changes, and an action can validate the resulting configuration before a restart. A dry wave run stops at the first barrier. It does not preview later waves or execute enrollment, validation, or secret preflight actions. Read the complete script before applying. Preview still connects over SSH to read state; it is not an offline command. The drivers, operations, and guide explain these contracts.</p>
+<p>This counterpart writes the same greeting and host-name files as the canonical example, without sudo. A second apply should report no changes. It proves the SSH inventory before we modify networking.</p>
+<p>The WireGuard module groups its capabilities around installation and identity, persistent interface/peer configuration, runtime peer reconciliation, service lifecycle, and observation. We use the persistent configuration path because addresses and routes belong to wg-quick; a peer-only live sync is not a substitute for applying address or route changes.</p>
+<p>The CrowdSec module covers detection content and acquisitions, machine and bouncer registrations, decision lifecycle, Hub maintenance, and inventory/health facts. Registration is not installation of a remote agent or bouncer. Its machine operation writes credentials on the host running cscli, and its bouncer operation needs a caller-supplied key. This article uses native target-side agent registration so no machine password needs to be uploaded or returned to the controller.</p>
+<p>It has been revealed that supporting APT, files, systemd, actions, and handlers handle the surrounding operating-system work. There is no interpreter hidden behind the Python: an operation yields commands and transfers, while facts decide whether work is needed.</p>
+<p>In a recent development, follow CrowdSec's official Linux repository instructions to obtain and independently verify its current public repository-signing key. Save the reviewed ASCII-armored key as crowdsec-repo.asc on the controller. Inspect its full fingerprint with gpg --show-keys --with-fingerprint crowdsec-repo.asc and compare it with your approved vendor trust record. Do not treat downloading a key over HTTPS as independent fingerprint verification.</p>
+<p>The bootstrap example installs repository prerequisites, a scoped .asc keyring, the official any repository with signed-by, crowdsec and wireguard-tools, then calls wireguard.ensure_keypair. Modern Ubuntu APT accepts armored .asc keyrings directly, so the installed public key can be compared byte-for-byte on reruns. Check apt-cache policy crowdsec on the targets: other repositories or Ubuntu Pro priorities can override the vendor candidate. Resolve that policy explicitly instead of assuming the newest vendor package wins. Use a current CrowdSec release supporting the documented .yaml.local overrides.</p>
+<p>In a recent development, apply only after reviewing the plan. The bootstrap does not install a bouncer. Native package installation can start a local CrowdSec service; its initial LAPI listens on loopback. The later hub/agent scripts establish the intended fleet roles.</p>
+<p>It has been revealed that wireGuard identities live in /etc/wireguard/wg-crowdsec.key as root-owned mode 0600. Existing valid identities are preserved, insecure metadata is repaired, and an invalid key causes an error rather than silent rotation. Back up keys through your existing protected backup system, not by printing them in deployment logs.</p>
+<p>Recent findings suggest that the tunnel script gathers only public keys through authenticated SSH, checks their shape and uniqueness, and constructs immutable WireguardPeerConfig values. On the hub, each peer gets only its own /32 in AllowedIPs. Each spoke gets only the hub /32, its public UDP endpoint, and a 25-second keepalive for NAT mappings.</p>
+<p>It has been revealed that wireguard.configure_interface uploads a secret-free template. The corrected library reads and validates the private key on the target, inserts a real inline PrivateKey, and atomically installs the final root-owned 0600 configuration. A filename is not a valid PrivateKey value. Reconciliation masks the inline key on the target and detects drift against the key file. Do not use the raw WireguardConfig fact for public diagnostics: it contains the private key.</p>
+<p id="sec-mid-1312">A checkpoint reports whether the configuration changed. Only changed hosts request a restart; stopped services are started and disabled units enabled even when the file is already correct. A restart briefly interrupts this tunnel, which is why its SSH control connection must not depend on it. The Requires= drop-ins can also stop dependent CrowdSec/bouncer services when the tunnel stops. After a tunnel change, finish the hub and agent steps below, and rerun the optional bouncer step if you enabled enforcement. Public-key discovery requires a completed bootstrap, even for a tunnel preview.</p>
+<p>According to recent reports, the hub script writes non-secret .yaml.local overrides instead of replacing package defaults. LAPI listens on 10.77.0.1:8080, not a wildcard address. A URL-only local_api_credentials.yaml.local points the hub's own log processor at that address while retaining its package-generated login and password. CrowdSec supports this credentials override as well as the main configuration override.</p>
+<p>Industry observers note that detection deliberately owns a separate acquisition file and directory. The configured acquisition_path is /etc/crowdsec/reemote-acquis.yaml; acquisition_dir is /etc/crowdsec/reemote-acquis.d. This SSH-only lab does not also ingest the package's auto-detected /var/log/auth.log, avoiding duplicate processing. It consequently stops consuming other package-discovered inputs: on an existing production deployment, merge your required sources into this design before applying. These examples own config.yaml.local and the named article files, so do not point them at unrelated overrides you need to preserve.</p>
+<p>It has been revealed that the source reads the journal with _SYSTEMD_UNIT=ssh.service and labels it syslog. Confirm that filter actually returns SSH events on your Ubuntu image. Install only collections that match acquired logs; the example adds Linux and SSH collections without removing unrelated installed collections. The singular collection() operation is additive; collections() reconciles an exact complete set.</p>
+<p>A systemd drop-in orders CrowdSec after wg-quick@wg-crowdsec. The script runs crowdsec -t before starting/restarting the service, then checks cscli lapi status. A failing action stops the workflow. Validation occurs after writing files, so failure leaves those files for inspection; it is not a transactional rollback of the entire deployment. After correcting a failed run, validate on the affected host with sudo crowdsec -t, then explicitly restart with sudo systemctl restart crowdsec and check sudo cscli lapi status. A file already written by a failed run may compare unchanged on retry, so that retry alone does not guarantee a restart.</p>
+<p>After the hub is running, the agent script performs three ordered phases:.</p>
+<p>Industry observers note that native registration and validation are explicit Shell actions, because the public operations do not expose this remote, target-generated enrollment flow. All compound shell syntax stays inside sh -c, including when sudo is used. Action output is not printed; failures report the step and exit status, leaving detailed diagnostics on the target.</p>
+<p>Industry observers note that this is enrollment, not automatic credential rotation or disaster recovery. If a hub database is lost, a registration succeeds but credential publication fails, or stored credentials no longer authenticate, investigate and reconcile that particular machine deliberately. The script fails rather than using --force and silently replacing an identity. A peer with control of a trusted host is still trusted by this model; the IP check does not protect against compromise of that host.</p>
+<p>After reviewing individual previews and configuring the network rules, run these commands in order from the repository root. This sequence establishes detection and shared decisions, not firewall enforcement:.</p>
+<p>Sources indicate that the inspection script reports peer handshake timestamps, collection names, hub registrations, and a decision count, never raw credential files. A missing handshake is not proof of health; check firewall rules, endpoint reachability, clock synchronization, journal ingestion, and LAPI authentication. Facts are gathered concurrently across hosts, one fact type at a time. Hosts are closed even when a read fails.</p>
+<p>Without a bouncer, CrowdSec detects but does not block. The optional example installs the nftables firewall bouncer in its packaged managed mode. Review compatibility with UFW, firewalld, existing nftables rules, container forwarding, IPv6, and your management allowlists first. Do not install competing iptables and nftables bouncer packages together. Keep an out-of-band console available.</p>
+<p>It has been revealed that bouncer API keys are separate from machine passwords. Provision them before running the example:.</p>
+<p>The credential-delivery step is intentionally external, not an implemented secret-store integration. The existing general file uploader and CrowdSec registration uploader do not offer the corrected WireGuard installer's complete private-spool safeguards. Passing mode="0600" alone is not a claim that every intermediate copy is private. No article-specific secret uploader is hidden here.</p>
+<p>The preview stops before the secret preflight. During apply, all hosts must pass preflight before package installation proceeds. Installation may start the bouncer and immediately enforce decisions. The script also installs tunnel startup ordering and enables the service. After an externally provisioned key or configuration rotation, rerun with --apply --ack-firewall --reload-secrets; that explicit restart is intentionally not a zero-change operation.</p>
+<p>Verify actual bouncer pulls on the hub with cscli bouncers list and cscli metrics show bouncers, inspect the target service journal, and inspect the nftables rules/sets. A registered name or an active service alone does not prove that enforcement is working.</p>
+<p>Use a documentation-only address, never the operator's public IP, SSH source, or WireGuard peer address:.</p>
+<p>According to recent reports, the operation adds a two-minute ban for 192.0.2.123 only on the hub. Inspect the bouncer's set to verify distribution, then remove the decision. Repeating add while the same decision is present is a no-op; after expiry it creates a new decision. It is a presence operation, not a lease renewal. Removal is scoped to the ban type. This test checks decision delivery, not the SSH parser; separately confirm real log acquisition and parser metrics without brute-forcing a production server.</p>
+<p>Once the initial workflow succeeds, repeat this steady-state sequence:.</p>
+<p>With unchanged input and a fresh APT cache, operations converge to zero changes. Read-only validation actions still execute. APT refreshes after the one-hour cache interval are expected maintenance, not configuration drift. Agent credentials and WireGuard keys do not rotate, and collection management does not remove unrelated content. The opt-in bouncer deployment also converges when its provisioned configuration is unchanged and --reload-secrets is absent.</p>
+<p>In a recent development, hub updates/upgrades, expired test decisions, explicit restarts, credential rotation, and adding/removing peers have different change semantics and are not part of that no-change claim. Removing a spoke from inventory removes its peer from the hub's desired WireGuard configuration on the next tunnel apply, but does not decommission its remote service, machine registration, or bouncer key. Revoke those deliberately on the hub and stop the retired host.</p>
+<p>The offline pytest suite executes the canonical code block and every real-host script with simulated hosts, then replays the documented multi-script workflow against persistent state. It also exercises shell rendering and registration/preflight failures with local stub tools. These are not live Ubuntu/WireGuard interoperability tests; they do not establish that a particular cloud firewall, kernel, journal source, package maintainer script, or bouncer is correctly deployed.</p>
+<p>For CrowdSec's engine/LAPI/remediation split, see the official introduction, technical documentation, LAPI configuration, configuration overrides, and firewall bouncer documentation. Lumadock's introduction and CrowdSec Fundamentals provide broader background.</p>
+<p>For tunnel concepts, start with WireGuard, Jason Eckert's introduction, Netmaker's overview, and the server/client walkthrough. Their wider routing examples require additional firewall and forwarding decisions beyond this management tunnel.</p>
+<p>In a recent development, do not enable routine WireGuard kernel debug logging just to feed CrowdSec. The authors of the CrowdSec WireGuard collection discourage that use. WireGuard itself is deliberately quiet to unauthenticated peers; CrowdSec usually protects SSH, proxies, and applications alongside it, not the WireGuard UDP port. A server exposing only WireGuard may gain little from adding log-based detection.</p>
+<p>We built a persistent Ubuntu fleet with target-local WireGuard identities, private /32 peer routes, a tunnel-bound CrowdSec LAPI, authenticated agent enrollment, SSH log acquisition, additive collections, change-driven services, secret-free inspection, and a reversible test decision. Optional nftables enforcement is runnable after explicitly provisioning separate bouncer credentials through a secret manager. Baseline firewall rules, cloud security groups, backups, key rotation, and production log-source selection remain explicit operator responsibilities.</p>
+<p id="sec-end-1312">It has been revealed that wireGuard supplies encrypted transport and authenticated network membership; CrowdSec supplies behavioral detection and shared decisions that bouncers enforce. Keeping those complementary roles clear makes the Python deployment understandable—and makes its limits as important as its successful run.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="anaconda-vulnerability-remediation-tests-python-security-fixes-in-213.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Anaconda Vulnerability Remediation tests Python security fixes in customer environments</a></li><li><a href="docker-senior-security-engineer-detection-and-response-1302.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Docker: Senior Security Engineer, Detection and Response</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/kimbofab/implement-wireguard-and-crowdsec-security-for-your-servers-in-python-j0j" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-circleci-expands-smarter-testing-to-reduce-cicd-cos-1313.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1313. Latest Update: CircleCI Expands Smarter Testing to Redu</a></div>
+        <div><a href="this-week-in-ai-dev-news-week-of-1204-1311.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1311. This Week in AI &amp; Dev News (Week of 12/04) &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="anaconda-vulnerability-remediation-tests-python-security-fixes-in-213.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #213. Anaconda Vulnerability Remediation tests Python security fixes in customer environments
+        </a>
+        
+        <a href="docker-senior-security-engineer-detection-and-response-1302.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1302. Docker: Senior Security Engineer, Detection and Response
+        </a>
+        
+        <a href="ais-cyber-security-crisis-weve-been-living-in-a-house-where-there-1286.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1286. AI’s cyber security crisis: “We’ve been living in a house where there are extremely deadly monsters living under every bed,” Cloudflare CEO warns
+        </a>
+        
+        <a href="product-showcase-avo-phone-security-checks-iphone-settings-and-fl-1178.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1178. Product showcase: AVO Phone Security checks iPhone settings and flags signs of a scam
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="inflation-to-surge-to-45-next-year-but-uk-growth-forecasts-improv-1407.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1407. Inflation to surge to 4.5% next year but UK growth forecasts improve – OECD</a></li><li style="margin-bottom:5px;"><a href="playoff-picture-comes-into-focus-at-grand-slam-of-curlings-goldli-1406.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1406. Playoff picture comes into focus at Grand Slam of Curling&#x27;s Goldline Open</a></li><li style="margin-bottom:5px;"><a href="breaking-ftse-100-reaches-11000-milestone-for-first-time-1405.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1405. Breaking: FTSE 100 reaches 11,000 milestone for first time</a></li><li style="margin-bottom:5px;"><a href="business-brief-digital-defence-1404.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1404. Business Brief: Digital defence</a></li><li style="margin-bottom:5px;"><a href="tech-report-where-you-catch-a-malicious-package-determines-what-i-1403.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1403. Tech Report: Where You Catch A Malicious Package Determines What It Costs You</a></li><li style="margin-bottom:5px;"><a href="latest-update-added-ai-features-should-be-governed-like-new-softw-1402.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1402. Latest Update: ​Added AI Features Should Be Governed Like New Software Products</a></li><li style="margin-bottom:5px;"><a href="should-americans-moving-abroad-keep-their-us-financial-advisor-1401.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1401. Should Americans Moving Abroad Keep Their U.S. Financial Advisor?</a></li><li style="margin-bottom:5px;"><a href="why-test-environments-are-part-of-your-attack-surface-1400.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1400. Why Test Environments Are Part Of Your Attack Surface</a></li><li style="margin-bottom:5px;"><a href="latest-update-a-communicators-guide-to-building-an-annual-event-s-1399.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1399. Latest Update: A Communicator’s Guide To Building An Annual Event Strategy</a></li><li style="margin-bottom:5px;"><a href="why-strong-governance-policies-dont-always-mean-good-governance-1398.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1398. ​Why Strong Governance Policies Don&#x27;t Always Mean Good Governance</a></li><li style="margin-bottom:5px;"><a href="what-the-midterm-elections-may-mean-for-real-estate-investors-1397.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1397. What The Midterm Elections May Mean For Real Estate Investors</a></li><li style="margin-bottom:5px;"><a href="why-fashion-brands-need-to-measure-the-meaning-behind-their-visib-1396.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1396. Why Fashion Brands Need To Measure The Meaning Behind Their Visibility</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Go's encoding/json/v2 Changes Six Defaults You Probably Rely On</title>
+    <meta name="description" content="Picture a short program that should make you pause. You marshal a slice of structs, one of which has a nil slice field. On v1 the output contains &quot;Nickname">
+    <meta name="keywords" content="industry, encoding, json, changes, defaults, probably">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-gos-encodingjsonv2-changes-six-defaults-you-probabl-1563.html">
+    <meta property="og:title" content="Industry News: Go's encoding/json/v2 Changes Six Defaults You Probably Rely On">
+    <meta property="og:description" content="Picture a short program that should make you pause. You marshal a slice of structs, one of which has a nil slice field. On v1 the output contains &quot;Nickname">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fmangodeveloper.com%2Fapi%2Fimages%2Farticle%2Fgo-1-27-encoding-json-v2-migration-defaults-jsonsplit-options%2Fhero-1-mw2vktnl.webp">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-gos-encodingjsonv2-changes-six-defaults-you-probabl-1563.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Go's encoding/json/v2 Changes Six Defaults You Probably Rely On", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fmangodeveloper.com%2Fapi%2Fimages%2Farticle%2Fgo-1-27-encoding-json-v2-migration-defaults-jsonsplit-options%2Fhero-1-mw2vktnl.webp"], "datePublished": "2026-12-04T13:00:00", "dateModified": "2026-12-04T13:09:52.714905", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-gos-encodingjsonv2-changes-six-defaults-you-probabl-1563.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: Go's encoding/json/v2 Changes Six Defaults You Probably Rely On", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-gos-encodingjsonv2-changes-six-defaults-you-probabl-1563.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: Go's encoding/json/v2 Changes Six Defaults You Probably Rely On?", "acceptedAnswer": {"@type": "Answer", "text": "Picture a short program that should make you pause. You marshal a slice of structs, one of which has a nil slice field. On v1 the output contains \"Nicknames\":null. Switch the import to encoding/json/v2 and it prints \"Nicknames\":[]. The code compiles either way, the tests you wrote for the happy path"}}, {"@type": "Question", "name": "What are the key details about Industry News: Go's encoding/json/v2 Changes Six Defaults You Probably Rely On?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that that example comes straight from Go's own migration guide, and it is the right mental model for the whole upgrade. The Go team published its long write-up of the new JSON API on November 4, announcing that encoding/json/v2 and encoding/json/jsontext are stable and genera"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T13:00:00">
+    <meta property="article:modified_time" content="2026-12-04T13:09:52.714905">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: Go's encoding/json/v2 Changes Six Defaults You Probably Rely On">
+    <meta name="twitter:description" content="Picture a short program that should make you pause. You marshal a slice of structs, one of which has a nil slice field. On v1 the output contains &quot;Nickname">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fmangodeveloper.com%2Fapi%2Fimages%2Farticle%2Fgo-1-27-encoding-json-v2-migration-defaults-jsonsplit-options%2Fhero-1-mw2vktnl.webp">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: Go's encoding/json/v2 Changes Six Defaults You Probably Rely On</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 6 min read (1204 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: Go's encoding/json/v2 Changes Six Defaults You Probably Rely On%20https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-gos-encodingjsonv2-changes-six-defaults-you-probabl-1563.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: Go's encoding/json/v2 Changes Six Defaults You Probably Rely On&url=https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-gos-encodingjsonv2-changes-six-defaults-you-probabl-1563.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Picture a short program that should make you pause.</li><li style='margin-bottom:6px;'>Recent findings suggest that that example comes straight from Go's own migration guide, and it is the right mental model for the whole upgrade.</li><li style='margin-bottom:6px;'>The guide opens with the line I wish more migration docs started with: you don't have to.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1563"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1563"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1563"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: Go's encoding/json/v2 Changes Six Defaults You Probably Rely On" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fmangodeveloper.com%2Fapi%2Fimages%2Farticle%2Fgo-1-27-encoding-json-v2-migration-defaults-jsonsplit-options%2Fhero-1-mw2vktnl.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1563">Picture a short program that should make you pause. You marshal a slice of structs, one of which has a nil slice field. On v1 the output contains "Nicknames":null. Switch the import to encoding/json/v2 and it prints "Nicknames":[]. The code compiles either way, the tests you wrote for the happy path still pass, and a downstream service that treats null and [] differently quietly starts misbehaving.</p>
+<p>Recent findings suggest that that example comes straight from Go's own migration guide, and it is the right mental model for the whole upgrade. The Go team published its long write-up of the new JSON API on November 4, announcing that encoding/json/v2 and encoding/json/jsontext are stable and generally available in Go 1.27. The API is the easy part. The behaviour is where you can get hurt. I haven't migrated a codebase myself, so what follows is my reading of the Go blog post and the migration guide, plus a plan for doing it without drama.</p>
+<p>The guide opens with the line I wish more migration docs started with: you don't have to. encoding/json will never go away, it is covered by the Go 1 compatibility promise, and applications using it will keep working indefinitely. The two packages are also compatible with each other. If a type implements the newly introduced MarshalJSONTo, callers going through the old json.Marshal still reach the custom marshaler, and the new struct tags work in v1 too.</p>
+<p>It has been revealed that there is a quieter detail underneath. In Go 1.27 the old package is implemented in terms of the new one. v1 is just v2 called with the full set of v1 compatibility options. That means you already run v2 code today, and it is the reason the migration can be gradual.</p>
+<p>The blog post and the guide agree on the list. I have put the v1 and v2 behaviours side by side, along with the option that flips each one back, so you can grep your code for the places each could bite.</p>
+<p>One thing the table makes obvious is that every row is a stricter or more explicit rule. None of them are bugs in v1 that Go quietly fixed. Each is a place where v1 guessed, and v2 makes you decide. Audit your code for the three rows most likely to touch real traffic: nil slices, case-sensitive keys and omitempty.</p>
+<p>In a recent development, the Go team's own argument for the duplicate-name rule is a security one. JSON with duplicate names has no universally agreed meaning, an implementation may take the last value, merge or error, and the post notes this has been exploited before, citing CVE-2017-12635. If your Go service and a gateway in front of it disagree about which "role" wins, an attacker gets to choose the one that suits them. Rejecting duplicates by default is the safe side of that argument.</p>
+<p>The case-insensitive matching has the same flavour. The post calls it a surprising default, a potential security vulnerability and a performance limitation. If a payload with "Admin": true and a struct field called admin used to line up, that behaviour is now opt-in through MatchCaseInsensitiveNames.</p>
+<p>Rows of servers in a Wikimedia Foundation data center.</p>
+<p>Image: Victorgrigas via Wikimedia Commons, CC BY-SA 3.0.</p>
+<p>Go programming language blue logo.</p>
+<p>Image: The Go Authors via Wikimedia Commons, Public domain.</p>
+<p>The guide lays out three approaches and tells you to match them to your risk tolerance.</p>
+<p>Recent findings suggest that all at once, if the consequences of a mistake are small. Change the import, run the tests, merge. If something differs, the error or the changed output usually points at the cause, and you set the matching compatibility option.</p>
+<p id="sec-mid-1563">Option by option, if you're cautious. Start by moving every call to v2 with DefaultOptionsV1. The guide calls this trivial and safe, and points out that it is exactly how encoding/json implements Marshal and Unmarshal. Later options override earlier ones, so you then switch off v1 behaviours one at a time:.</p>
+<p>b, err := json.Marshal(v, jsonv1.DefaultOptionsV1(), json.FormatNilSliceAsNull(false)).</p>
+<p>That call behaves like v1 except that nil slices become empty arrays. You can enable one change per commit and know precisely what each did. It is also a decent way to bisect when something breaks in staging.</p>
+<p>Recent findings suggest that production servers: use jsonsplit. This is a wrapper package, github.com/go-json-experiment/jsonsplit, that behaves like encoding/json by default but can be told to run v1, v2 or both. In CallBothButReturnV1 mode it marshals every value twice, reports any difference, and still hands v1's output to your caller, so production behaviour doesn't change. With AutoDetectOptions it even names the option responsible. In the guide's example the report claims the difference came from jsonv2.FormatNilSliceAsNull.</p>
+<p>The order the guide recommends for the jsonsplit route, trimmed to the steps that matter:.</p>
+<p>Industry observers note that there is a cost. Marshaling both ways roughly doubles marshaling work, and auto-detection adds more marshals. The guide's mitigation is SetMarshalCallRatio, which checks only a random subset of calls. For a high-traffic API I'd start at a low ratio and raise it.</p>
+<p>One more point from the guide that is easy to miss: a difference in output doesn't mean downstream behaviour is broken, only that there is a chance of breakage. Don't spend a week arguing about each null versus []. Preserve the v1 output first, finish the migration, then come back and decide which places can take the fresh behaviour.</p>
+<p>The reasons the Go team gives for migrating are mostly about ergonomics and speed:.</p>
+<p>The speedups for custom types need work on your side. Types that implement MarshalJSON and UnmarshalJSON only get the streaming benefits if they also implement MarshalJSONTo and UnmarshalJSONFrom. The post gives a Kubernetes example where recursive parsing of OpenAPI specs inside an UnmarshalJSON method hurt performance, and switching to UnmarshalJSONFrom improved it by orders of magnitude. If you have a hot custom type, that is where to look first. The Go team also claims it expects further optimizations in Go 1.28 for cases where v2 is presently slower.</p>
+<p>If you maintain a library, don't force v2 on your consumers. Since v1 and v2 interoperate, you can adopt the new interfaces at your own pace. If you run a service, make the DefaultOptionsV1 change first, because it is a no-op in behaviour and leaves you with call sites you can flip one option at a time.</p>
+<p>And before anything else, search your repository for omitempty, for tests that compare raw JSON strings, and for places that unmarshal data from partners with inconsistent key casing. Those three searches will find most of what v2 is going to disagree with you about.</p>
+<p>No. Go 1.27 already runs the old encoding/json on the v2 implementation with v1 options. You only import encoding/json/v2 when you want the upcoming defaults or the new API.</p>
+<p>Yes. Types with v1 MarshalJSON methods work under v2, and types with v2 MarshalJSONTo methods work under v1, so mixed codebases are supported by design.</p>
+<p>According to recent reports, no. The post says Unmarshal benchmarks show gains of up to 10x and Marshal is roughly at parity. Your result depends on your types and payloads, so measure with your own data.</p>
+<p id="sec-end-1563">Originally published on Mango Developer.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="brussels-found-a-back-door-to-defund-the-afds-party-and-six-emine-1658.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Brussels Found A Back Door To Defund The AfD&#x27;s Party... And Six &#x27;Eminent Persons&#x27; Just Opened It</a></li><li><a href="breaking-the-leaks-are-true-jojos-bizarre-adventure-is-taking-ano-1502.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: The leaks are true: JoJo&#x27;s Bizarre Adventure is taking another six-month break</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/mango7777/gos-encodingjsonv2-changes-six-defaults-you-probably-rely-on-g78" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="iroh-the-nsa-and-pqc-1564.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1564. iroh, the NSA and PQC</a></div>
+        <div><a href="how-to-fix-vites-failed-to-fetch-dynamically-imported-module-afte-1562.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1562. How to fix Vite’s “Failed to fetch dynamically imported &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="brussels-found-a-back-door-to-defund-the-afds-party-and-six-emine-1658.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1658. Brussels Found A Back Door To Defund The AfD's Party... And Six 'Eminent Persons' Just Opened It
+        </a>
+        
+        <a href="only-13-of-moms-rely-on-a-wearable-breast-pump-alone-upcoming-bab-1650.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1650. Only 1.3% of Moms Rely on a Wearable Breast Pump Alone, Upcoming BabyBuddha Survey Finds
+        </a>
+        
+        <a href="industry-news-sentinelone-s-stock-jumps-12-after-record-margin-an-1636.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1636. Industry News: SentinelOne (S) Stock Jumps 12% After Record Margin and $300M Buyback
+        </a>
+        
+        <a href="industry-news-xpo-sees-ltl-tonnage-growth-accelerate-in-november-1623.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1623. Industry News: XPO sees LTL tonnage growth accelerate in November
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="national-bank-updates-profitability-targets-after-beating-estimat-1667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1667. National Bank updates profitability targets after beating estimates, hikes dividend</a></li><li style="margin-bottom:5px;"><a href="if-an-ai-hack-targets-your-bank-account-will-cdic-or-insurance-pr-1666.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1666. If an AI hack targets your bank account, will CDIC or insurance protect you?</a></li><li style="margin-bottom:5px;"><a href="tech-report-phac-to-stop-funding-5-hiv-groups-despite-alarming-ra-1665.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1665. Tech Report: PHAC to stop funding 5 HIV groups despite alarming rates</a></li><li style="margin-bottom:5px;"><a href="cpkc-doubles-down-on-hydrogen-locomotives-with-manufacturing-grow-1664.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1664. CPKC doubles down on hydrogen locomotives with manufacturing growth in Alberta</a></li><li style="margin-bottom:5px;"><a href="why-more-outreach-doesnt-always-mean-more-sales-opportunities-1663.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1663. Why More Outreach Doesn&#x27;t Always Mean More Sales Opportunities</a></li><li style="margin-bottom:5px;"><a href="reclaiming-leverage-how-mid-market-firms-can-fight-back-against-i-1662.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1662. Reclaiming Leverage: How Mid-Market Firms Can Fight Back Against Inflationary Insurance Costs</a></li><li style="margin-bottom:5px;"><a href="ai-is-changing-college-applications-advisors-must-keep-students-a-1661.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1661. AI Is Changing College Applications: Advisors Must Keep Students At The Center</a></li><li style="margin-bottom:5px;"><a href="tech-report-the-ice-cream-cone-theory-why-most-companies-are-mark-1660.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1660. Tech Report: The Ice Cream Cone Theory: Why Most Companies Are Marketing To The Wrong Part Of The Funnel</a></li><li style="margin-bottom:5px;"><a href="your-customers-want-a-partner-why-do-they-keep-getting-a-salesper-1659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1659. Your Customers Want A Partner: Why Do They Keep Getting A Salesperson?</a></li><li style="margin-bottom:5px;"><a href="brussels-found-a-back-door-to-defund-the-afds-party-and-six-emine-1658.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1658. Brussels Found A Back Door To Defund The AfD&#x27;s Party... And Six &#x27;Eminent Persons&#x27; Just Opened It</a></li><li style="margin-bottom:5px;"><a href="latest-update-cleanup-on-aisle-nsa-leakers-walk-back-encryption-p-1657.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1657. Latest Update: Cleanup On Aisle NSA: Leakers Walk Back Encryption Panic After Bitcoin Bloodbath</a></li><li style="margin-bottom:5px;"><a href="tech-report-agentic-ai-in-retail-how-retailers-can-find-opportuni-1656.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1656. Tech Report: Agentic AI in retail: How retailers can find opportunity in uncertainty</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

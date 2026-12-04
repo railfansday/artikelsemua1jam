@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: An OS with no threads - The Actor Model</title>
+    <meta name="description" content="If you read my last post, you know that I’m making my own OS, DbgOS. If you haven’t read that, the short version is that I’m making an OS from scratch in R">
+    <meta name="keywords" content="tech, threads, actor, model">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-an-os-with-no-threads-the-actor-model-1566.html">
+    <meta property="og:title" content="Tech Report: An OS with no threads - The Actor Model">
+    <meta property="og:description" content="If you read my last post, you know that I’m making my own OS, DbgOS. If you haven’t read that, the short version is that I’m making an OS from scratch in R">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-an-os-with-no-threads-the-actor-model-1566.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: An OS with no threads - The Actor Model", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-03T08:30:00-08:00", "dateModified": "2026-12-04T13:09:53.247869", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-an-os-with-no-threads-the-actor-model-1566.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: An OS with no threads - The Actor Model", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-an-os-with-no-threads-the-actor-model-1566.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: An OS with no threads - The Actor Model?", "acceptedAnswer": {"@type": "Answer", "text": "If you read my last post, you know that I’m making my own OS, DbgOS. If you haven’t read that, the short version is that I’m making an OS from scratch in Rust so I can try different ideas in OS design and learn new things by making strange choices. This time I want to talk about the decisions around"}}, {"@type": "Question", "name": "What are the key details about Tech Report: An OS with no threads - The Actor Model?", "acceptedAnswer": {"@type": "Answer", "text": "I really like the idea of completely avoiding shared state. Message passing always felt like a much easier way to think about large scale systems. I can think about a single actor and the messages it sends and receives in isolation, without thinking about any other part of the system. A user types o"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-03T08:30:00-08:00">
+    <meta property="article:modified_time" content="2026-12-04T13:09:53.247869">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: An OS with no threads - The Actor Model">
+    <meta name="twitter:description" content="If you read my last post, you know that I’m making my own OS, DbgOS. If you haven’t read that, the short version is that I’m making an OS from scratch in R">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: An OS with no threads - The Actor Model</h1>
+        <div class="meta-line">🌐 Source: <strong>Timdbg</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 13 min read (2582 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: An OS with no threads - The Actor Model%20https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-an-os-with-no-threads-the-actor-model-1566.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: An OS with no threads - The Actor Model&url=https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-an-os-with-no-threads-the-actor-model-1566.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>If you read my last post, you know that I’m making my own OS, DbgOS.</li><li style='margin-bottom:6px;'>I really like the idea of completely avoiding shared state.</li><li style='margin-bottom:6px;'>Recent findings suggest that I won’t throw too much code at you, but I think it’s useful to start with a concrete example.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1566"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1566"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1566"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: An OS with no threads - The Actor Model" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1566">If you read my last post, you know that I’m making my own OS, DbgOS. If you haven’t read that, the short version is that I’m making an OS from scratch in Rust so I can try different ideas in OS design and learn new things by making strange choices. This time I want to talk about the decisions around how the OS deals with concurrency. Long the bane of our existence, concurrency bugs are hard to find, hard to analyze, and very easy to make. Over the past 50+ years, we’ve invented many schemes to completely avoid this class of bugs, and many of them revolve around eliminating shared state. One such model is the actor model, which originated in a 1973 paper by Carl Hewitt, Peter Bishop, and Richard Steiger. The unit of concurrency here is (unsurprisingly) an “actor”. Each actor operates independently, has its own mailbox, and can send messages to other actors, but cannot share data any other way. The actor model is often associated with Erlang, although the Erlang designers weren’t explicitly drawing on this paper as a reference. But it did show that large scale systems could work in an actor style of concurrency.</p>
+<p>I really like the idea of completely avoiding shared state. Message passing always felt like a much easier way to think about large scale systems. I can think about a single actor and the messages it sends and receives in isolation, without thinking about any other part of the system. A user types on the keyboard, and a keyboard actor sends a message to a window manager actor, which sends a message to a terminal window actor, which sends a message to an actor for a console app. An actor for a network card sends a message to the network stack actor, which sends a message to an http server actor. Each deals with its own slice of functionality, and we can reason about and test each actor in isolation. I started with the idea of “everything is an actor”, and followed that to see where it led. Ultimately, it led to a system with a powerful threadless concurrency model without locks, strong data partitioning, and the ability to hot swap any module without losing state. Before we can talk about how all of that follows from the use of the actor model, we should first talk a bit about how the actor model is used in this OS.</p>
+<p>Recent findings suggest that I won’t throw too much code at you, but I think it’s useful to start with a concrete example. In DbgOS, modules are ELF binaries with metadata describing the data types and actors in the module. The type metadata gives us a serialization format so every described type can be serialized and deserialized and can also be migrated to newer versions of the type using metadata (more on that later, because it gets us some very nice properties). These types have IDs, and get used as part of the definitions for actors. An actor is just a name, the Args type it uses for creation, the Msg type it uses for messages, and the type it uses for state. Luckily, none of the metadata needs to be written by hand because Rust has a great macro system for metaprogramming. All of the metadata is generated by a single module! macro.</p>
+<p>In a recent development, the module! macro here takes the module name and version, and a set of actor definitions. Every actor has a single Msg type it accepts in its “handle” function, and we can use a sum type (rust enum) to give us the ability of handling different types of messages. The #[derive(Schema)] on both of these types is what lets the module! macro generate the type metadata for the module.</p>
+<p>Recent findings suggest that when an actor is instantiated, it has an init function that gets called. After that, all execution comes from handling messages. The Cx&lt;&gt; type is the main way to interact with the rest of the system. It provides a way of finding and sending messages to other actors, creating latest actor instances, and a few primitives like setting a timer.</p>
+<p>There’s one last piece that makes this message communication a bit more useful. We need a way to send a request to another actor, and provide it a way to send back a response that can be connected to the original request. For that, we have a “reply slot”, represented as a ReplyTo in the code for actors. That gives us the primitives we need to build a state machine for requests. While an explicit state machine might be cumbersome, we can use this to execute a Rust future with the response, letting us write async/await style code where the compiler builds the state machine for us. Something like this becomes possible:.</p>
+<p>Beyond these definitions, we have a few more rules enforced by the OS:.</p>
+<p>Sources indicate that A handler always runs to completion in a bounded amount of time, so we can just wait for it to finish. We never need to save/restore an execution context. That means any CPU-intensive work has to be manually structured as async code that can be paused and resumed, essentially via cooperative multitasking. Not ideal, but realistically the places this is needed are small. So far in the OS the main places this has been needed are processing large files - decompression, image loading, and checksums. Fortunately, processing large chunks of memory like this are essentially the easiest things to break into chunks.</p>
+<p>I’ll note that technically we do have a form of preemption to handle interrupts, but these have small handlers in the kernel that always return directly to the code that was interrupted, and never execute code for another instance.</p>
+<p>Sources indicate that every handler runs to completion. Tasks execute in isolated contexts that don’t have access to the instance state. They can only send messages, and will send one back to their parent instance on completion. And since there’s no such thing as a “paused” execution context for a handler, any kind of re-entrancy is eliminated by construction.</p>
+<p>Sources indicate that this is enforced by a combination of the OS and compiler. As long as you don’t write unsafe rust code, it’s simply not possible for two instances to be operating on the same writable memory at once.</p>
+<p>As a follow up from the previous point: If we have no shared writable memory, there’s no need for a locking mechanism. As a result, they simply don’t exist for modules to use.</p>
+<p>Hopefully I’ve convinced you that this model has some really nice properties. But is it actually worth the effort of avoiding threads? To answer that, let’s take a small detour and talk about how threads work.</p>
+<p>It has been revealed that we usually think of threads as “a way to run two pieces of code at once”, and that’s true but threads are not the only way to run two pieces of code at once. Another way to look at it is that threads are “a way to suspend a piece of code running sequentially”. The ability to suspend a piece of code is what lets us run more threads than we have processors. We give each thread a slice of time and schedule them to share the CPUs, interrupting threads that run for too long (or are waiting on another operation), suspending them so we can schedule something else.</p>
+<p>And because we can suspend a piece of code often steers designs towards suspending execution any time code needs to wait for anything. Waiting for a TCP packet? Suspend the thread. Waiting for a subprocess to exit? Suspend the thread. Running a UI and waiting for an event from the GUI subsystem? Believe it or not, suspend the thread. While writing this post I went to check how many threads were running on my Windows desktop, and it was over 10,000 threads! Checking on my Linux server and it has 8500 threads running. Suspending a thread means saving a register context, stack pages, and any bookkeeping the OS needs for tracking the thread. An idle thread will take something like 30-70KB even while doing nothing, so this adds up. So a conservative estimate of 10,000 threads at 50KB is already 500MB. Who can afford that much memory with RAM prices these days?</p>
+<p id="sec-mid-1566">It’s not a purely academic problem. In 1999 Dan Kegel coined the term C10K to describe the problem of optimizing for 10,000 simultaneous connections. The design pattern that was often used was having one thread per active connection. With this pattern, a huge chunk of resources were spent on thread management rather than the actual I/O itself. This sort of problem is the reason modern systems use mechanisms like epoll, allowing a single thread (or a small number of threads) to manage I/O for 10,000 or more connections.</p>
+<p>It has been revealed that the overhead of a thread is also much of the motivation for user-space concurrency. Green threads (widely used in the go language) address the matter by making threads lighter weight threads. Switches between threads are cheap, and the overhead of a suspended green thread could be as low as 2KB. It’s a pretty effective solution, and offers a programming model that feels sequential and fairly easy to understand. Other languages address the issue by using stackless coroutines for I/O (like Rust async/await), which potentially can be slightly more efficient than green threads, but this sort of model has been criticized as having a more complex programming model.</p>
+<p>How does our threadless actor system compare here? From a memory perspective, it compares very favorably. An idle actor instance has no stack, and no register context to save. We need some kernel structures as bookkeeping for instances, but since this concept replaces both threads and processes, we don’t need bookkeeping for either of those. The major downside is the fact that we’ve essentially re-invented cooperative multitasking, and any cpu-intensive work has to be restructured so that it can yield and save its state manually, rather than automatically. This is sometimes called “manual stack management” or “stack ripping”. The cost of this sort of coding isn’t too bad with access to closures, and in particular this system uses Rust futures which simplifies the structure a fair bit. I would also argue that this cost is significantly reduced because much of that structure can be done automatically by an LLM. So yes, maybe it’s slightly more work to write code in this style, but if you don’t have to write it by hand, does it matter?</p>
+<p>That remarked, the real reason I went down this road was not memory benefits, but something else: the ability to hot-swap code at any time without losing state.</p>
+<p>According to recent reports, code hot-swap is not a latest idea. Erlang is the classic example, and would load a new version of a module while an old version was still active, and it provided mechanisms to convert any state as a migration. Visual Studio has an “Edit and Continue”/“Hot Reload” mechanism that works for both native and managed code, letting devs edit a function, recompile, and reload the new code without restarting the process. Both Windows and Linux support kernel hotpatching, allowing security updates to be applied without a reboot.</p>
+<p>We’ve got three main things to worry about when designing a hot swap system.</p>
+<p>According to recent reports, first: what’s the granularity of our swaps? The “edit and continue” system in VS can swap out functions or chunks of code. Erlang swaps out entire modules.</p>
+<p>It has been revealed that second: What’s a safe time to swap code? For a kernel hot-patch of a single function, the new function can be loaded and then an atomic write to the start of a function can redirect new callers. For larger granularity, the system needs a way to quiesce to a safe point so that code isn’t swapped out from underneath anyone, or load both versions at once and have a gradual transition.</p>
+<p>In a recent development, finally: The system needs to either prevent data layout from changing, or offer a way of migrating data structure. The “edit and continue” approach can’t always apply a swap if data layout changes. Erlang provides a mechanism for explicit migrations.</p>
+<p>In a recent development, in DbgOS, the granularity of a swap is a module, which is a set of actors. That leads directly to the strategy for finding a safe time for a code swap. Any instance of actor from the affected module is blocked from handling latest messages, and the OS just waits for currently running handlers in those instances to finish. The system enforces a bounded time for a handler to complete, and nothing in the handlers is allowed to block. So we get to that safe point in a bounded amount of time without blocking anything else in the system. We can’t deadlock, because there are no locks, and the strong data partitions means that as soon as the affected actors aren’t executing code, any of the data for those instances will be static. That leads to the final system, which is migration of data. Because every piece of data that persists out of a handler uses #[derive(Schema)], the OS has enough metadata that any data layout changes can be applied, and can use metadata about the nesting of structures to traverse an entire tree and apply migrations hierarchically.</p>
+<p>In a recent development, yes, it works! I can make a change to the UI actor (responsible for rendering widgets) and every app in the system will use the newly introduced version without restarting. I can change out a graphics driver, storage driver, or an application all without a reboot.</p>
+<p>The notes app in DbgOS before a hot swap.</p>
+<p>The notes app in DbgOS after a hot swap.</p>
+<p>It’s particularly useful in the context of using an LLM to write code. I give the coding agent the ability to push latest modules to the physical machine, and it has the ability to rapidly iterate without losing any of the state. If the app is in a particular state that demonstrates a bug, I can test a fix without losing that state.</p>
+<p>Industry observers note that after adopting this model for my OS, lots of ideas have been going through my head of what I can do with it. Suspending/restoring the state of an application becomes fairly easy. Migrating an app to another machine entirely seems possible. Extending the message passing mechanism across multiple machines for distributed applications seems plausible too.</p>
+<p id="sec-end-1566">The most valuable part of this project for me is in re-evaluating assumptions I had about how things can work outside of what we expect from a modern operating system. No individual idea in this article is novel in itself, but combining these ideas and working through the problems (and opportunities) of doing something different helps me see other problems with a wider perspective. Should every OS get rid of threads? Definitely not. But maybe there are some cases where we can apply the ideas we learn from trying something different. So go build your own OS, but make your own weird choices and see where it leads. I’m sure you’ll learn something newly introduced. If you do, let me know what you learn. You can find me on Bluesky or LinkedIn these days.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-fabric-acquires-plushcare-to-accelerate-its-physician-1653.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Fabric Acquires PlushCare to Accelerate Its Physician-Led, AI-Native Care Model</a></li><li><a href="tech-report-phac-to-stop-funding-5-hiv-groups-despite-alarming-ra-1665.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: PHAC to stop funding 5 HIV groups despite alarming rates</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.timdbg.com/posts/dbgos-actor-model/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-gps-drift-in-cities-is-real-heres-how-i-designed-vaul-1567.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1567. Tech Report: GPS Drift in Cities Is Real — Here&#x27;s How I</a></div>
+        <div><a href="subscription-in-1-star-app-store-reviews-what-15000-reviews-of-30-1565.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1565. Subscription in 1-star App Store reviews: what 15,000 r &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-fabric-acquires-plushcare-to-accelerate-its-physician-1653.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1653. Tech Report: Fabric Acquires PlushCare to Accelerate Its Physician-Led, AI-Native Care Model
+        </a>
+        
+        <a href="tech-report-phac-to-stop-funding-5-hiv-groups-despite-alarming-ra-1665.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1665. Tech Report: PHAC to stop funding 5 HIV groups despite alarming rates
+        </a>
+        
+        <a href="tech-report-the-ice-cream-cone-theory-why-most-companies-are-mark-1660.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1660. Tech Report: The Ice Cream Cone Theory: Why Most Companies Are Marketing To The Wrong Part Of The Funnel
+        </a>
+        
+        <a href="tech-report-agentic-ai-in-retail-how-retailers-can-find-opportuni-1656.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1656. Tech Report: Agentic AI in retail: How retailers can find opportunity in uncertainty
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="national-bank-updates-profitability-targets-after-beating-estimat-1667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1667. National Bank updates profitability targets after beating estimates, hikes dividend</a></li><li style="margin-bottom:5px;"><a href="if-an-ai-hack-targets-your-bank-account-will-cdic-or-insurance-pr-1666.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1666. If an AI hack targets your bank account, will CDIC or insurance protect you?</a></li><li style="margin-bottom:5px;"><a href="tech-report-phac-to-stop-funding-5-hiv-groups-despite-alarming-ra-1665.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1665. Tech Report: PHAC to stop funding 5 HIV groups despite alarming rates</a></li><li style="margin-bottom:5px;"><a href="cpkc-doubles-down-on-hydrogen-locomotives-with-manufacturing-grow-1664.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1664. CPKC doubles down on hydrogen locomotives with manufacturing growth in Alberta</a></li><li style="margin-bottom:5px;"><a href="why-more-outreach-doesnt-always-mean-more-sales-opportunities-1663.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1663. Why More Outreach Doesn&#x27;t Always Mean More Sales Opportunities</a></li><li style="margin-bottom:5px;"><a href="reclaiming-leverage-how-mid-market-firms-can-fight-back-against-i-1662.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1662. Reclaiming Leverage: How Mid-Market Firms Can Fight Back Against Inflationary Insurance Costs</a></li><li style="margin-bottom:5px;"><a href="ai-is-changing-college-applications-advisors-must-keep-students-a-1661.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1661. AI Is Changing College Applications: Advisors Must Keep Students At The Center</a></li><li style="margin-bottom:5px;"><a href="tech-report-the-ice-cream-cone-theory-why-most-companies-are-mark-1660.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1660. Tech Report: The Ice Cream Cone Theory: Why Most Companies Are Marketing To The Wrong Part Of The Funnel</a></li><li style="margin-bottom:5px;"><a href="your-customers-want-a-partner-why-do-they-keep-getting-a-salesper-1659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1659. Your Customers Want A Partner: Why Do They Keep Getting A Salesperson?</a></li><li style="margin-bottom:5px;"><a href="brussels-found-a-back-door-to-defund-the-afds-party-and-six-emine-1658.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1658. Brussels Found A Back Door To Defund The AfD&#x27;s Party... And Six &#x27;Eminent Persons&#x27; Just Opened It</a></li><li style="margin-bottom:5px;"><a href="latest-update-cleanup-on-aisle-nsa-leakers-walk-back-encryption-p-1657.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1657. Latest Update: Cleanup On Aisle NSA: Leakers Walk Back Encryption Panic After Bitcoin Bloodbath</a></li><li style="margin-bottom:5px;"><a href="tech-report-agentic-ai-in-retail-how-retailers-can-find-opportuni-1656.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1656. Tech Report: Agentic AI in retail: How retailers can find opportunity in uncertainty</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

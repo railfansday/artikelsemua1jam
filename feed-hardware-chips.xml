@@ -4,8 +4,26 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Fri, 04 Dec 2026 12:18:13 -0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 13:12:26 -0000</lastBuildDate>
     
+            <item>
+                <title>MiniMax M4 sposta la cache su SSD: serve meno memoria sulle GPU?</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/minimax-m4-sposta-la-cache-su-ssd-serve-meno-memoria-sulle-gpu-1590.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/minimax-m4-sposta-la-cache-su-ssd-serve-meno-memoria-sulle-gpu-1590.html</guid>
+                <description>MiniMax ha lanciato di recente il modello di intelligenza artificiale M4, progettato per recuperare dall’SSD parte dei dati usati durante la generazione. La scelta riguarda direttamente la memoria delle GPU, perché permette di conservare sullo storage i blocchi della cache fino a...</description>
+            </item>
+            <item>
+                <title>Industry News: Nvidia’s turmoil demonstrates the stakes of compliance leadership</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-nvidias-turmoil-demonstrates-the-stakes-of-complian-1511.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-nvidias-turmoil-demonstrates-the-stakes-of-complian-1511.html</guid>
+                <description>Good morning. Compliance is a familiar word in the C-suite, and Nvidia’s turmoil is underscoring its importance.“When a firm’s technology carries profound national security implications, compliance is not an option,” Sen. Tim Scott, chair of the Senate Banking Committee, said at ...</description>
+            </item>
+            <item>
+                <title>Apple and Nvidia Can't Make Their Chips Without This Foundry Manufacturer. Here's Why Its Stock Could Soar.</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/apple-and-nvidia-cant-make-their-chips-without-this-foundry-manuf-1466.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/apple-and-nvidia-cant-make-their-chips-without-this-foundry-manuf-1466.html</guid>
+                <description>By Patrick Sanders – Dec 4, 2026 at 7:35AM EST. 10 stocks we like better than Taiwan Semiconductor Manufacturing ›. Tech giants Apple (AAPL -1.17%) and Nvidia (NVDA -0.76%) are the two biggest companies in the world, but they have very different strategies for profiting from arti...</description>
+            </item>
             <item>
                 <title>Nvidia faces challenges despite Huang's return, from congressional scrutiny to lack of successor</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-faces-challenges-despite-huangs-return-from-congressional--1351.html</link>
@@ -77,24 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/a-timeline-of-six-big-nvidia-stock-swings-from-an-espionage-repor-522.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/a-timeline-of-six-big-nvidia-stock-swings-from-an-espionage-repor-522.html</guid>
                 <description>It has been revealed that nvidia's 2026 share swings tied to U.S. politics, an espionage report, Huang's resignation and AI worries, with prices and daily moves. In a recent development, nvidia $NVDA's board reinstated co-founder Jensen Huang as chief executive on Nov. 23, less t...</description>
-            </item>
-            <item>
-                <title>Here's How Many Shares of Nvidia You'd Need for $1,000 in Yearly Dividends (It's Far Fewer Than It Used to Be)</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/heres-how-many-shares-of-nvidia-youd-need-for-1000-in-yearly-divi-473.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/heres-how-many-shares-of-nvidia-youd-need-for-1000-in-yearly-divi-473.html</guid>
-                <description>By Matt Frankel, CFP® – Dec 3, 2026 at 10:11AM EST. 10 stocks we like better than Nvidia ›. Industry observers note that for years, collecting meaningful income from Nvidia (NVDA -1.89%) was nearly impossible. Its quarterly dividend was just $0.01 per share. That changed in May, ...</description>
-            </item>
-            <item>
-                <title>Industry News: Should You Buy Nvidia After Its Stock Price Fell 25% in a Month?</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-should-you-buy-nvidia-after-its-stock-price-fell-25-472.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-should-you-buy-nvidia-after-its-stock-price-fell-25-472.html</guid>
-                <description>By Sam Robson – Dec 3, 2026 at 10:15AM EST. 10 stocks we like better than Nvidia ›. Nvidia (NVDA -1.89%) stock has fallen over 25% in the past month. In that time, CEO Jensen Huang resigned and returned 11 days later, and lawmakers have since grilled the tech giant over its expor...</description>
-            </item>
-            <item>
-                <title>M7 chip release date: Here’s the rumored timing and first products</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/m7-chip-release-date-heres-the-rumored-timing-and-first-products-464.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/m7-chip-release-date-heres-the-rumored-timing-and-first-products-464.html</guid>
-                <description>In a recent development, apple just launched its first M6 products this fall, but reporting indicates the next-generation M7 chip will launch on an accelerated timeline. Here’s the expected M7 launch timing and first products. Apple’s M6 chip has only been available for a few mon...</description>
             </item>
 </channel>
 </rss>

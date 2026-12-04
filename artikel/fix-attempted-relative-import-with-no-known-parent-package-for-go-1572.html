@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fix 'attempted relative import with no known parent package' for good</title>
+    <meta name="description" content="According to recent reports, the repros below are real runs on Python 3.13.5 and pytest 9.2.0. The import counts come from ripgrep over clones of Django, F">
+    <meta name="keywords" content="attempted, relative, import, known, parent, package">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/fix-attempted-relative-import-with-no-known-parent-package-for-go-1572.html">
+    <meta property="og:title" content="Fix 'attempted relative import with no known parent package' for good">
+    <meta property="og:description" content="According to recent reports, the repros below are real runs on Python 3.13.5 and pytest 9.2.0. The import counts come from ripgrep over clones of Django, F">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Frepowise-gtm.vercel.app%2Fcovers%2Fdevto%2F29-attempted-relative-import-no-known-parent-package.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/fix-attempted-relative-import-with-no-known-parent-package-for-go-1572.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Fix 'attempted relative import with no known parent package' for good", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Frepowise-gtm.vercel.app%2Fcovers%2Fdevto%2F29-attempted-relative-import-no-known-parent-package.png"], "datePublished": "2026-12-04T13:00:00", "dateModified": "2026-12-04T13:09:54.962922", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/fix-attempted-relative-import-with-no-known-parent-package-for-go-1572.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Fix 'attempted relative import with no known parent package' for good", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/fix-attempted-relative-import-with-no-known-parent-package-for-go-1572.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Fix 'attempted relative import with no known parent package' for good?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, the repros below are real runs on Python 3.13.5 and pytest 9.2.0. The import counts come from ripgrep over clones of Django, FastAPI and Airflow, three Python repos from the set I index with repowise (a code analysis tool I build) for this series, November 2026."}}, {"@type": "Question", "name": "What are the key details about Fix 'attempted relative import with no known parent package' for good?", "acceptedAnswer": {"@type": "Answer", "text": "Here is the error in its most common form. A small package, a CLI module that imports a sibling with a relative import, and a run that looks perfectly reasonable:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T13:00:00">
+    <meta property="article:modified_time" content="2026-12-04T13:09:54.962922">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fix 'attempted relative import with no known parent package' for good">
+    <meta name="twitter:description" content="According to recent reports, the repros below are real runs on Python 3.13.5 and pytest 9.2.0. The import counts come from ripgrep over clones of Django, F">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Frepowise-gtm.vercel.app%2Fcovers%2Fdevto%2F29-attempted-relative-import-no-known-parent-package.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Fix 'attempted relative import with no known parent package' for good</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 8 min read (1558 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Fix 'attempted relative import with no known parent package' for good%20https://railfansday.github.io/artikelsemua1jam/artikel/fix-attempted-relative-import-with-no-known-parent-package-for-go-1572.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Fix 'attempted relative import with no known parent package' for good&url=https://railfansday.github.io/artikelsemua1jam/artikel/fix-attempted-relative-import-with-no-known-parent-package-for-go-1572.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, the repros below are real runs on Python 3.13.5 and pytest 9.2.0.</li><li style='margin-bottom:6px;'>Here is the error in its most common form.</li><li style='margin-bottom:6px;'>Sources indicate that __init__.py is there.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1572"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1572"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1572"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Fix 'attempted relative import with no known parent package' for good" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Frepowise-gtm.vercel.app%2Fcovers%2Fdevto%2F29-attempted-relative-import-no-known-parent-package.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1572">According to recent reports, the repros below are real runs on Python 3.13.5 and pytest 9.2.0. The import counts come from ripgrep over clones of Django, FastAPI and Airflow, three Python repos from the set I index with repowise (a code analysis tool I build) for this series, November 2026.</p>
+<p>Here is the error in its most common form. A small package, a CLI module that imports a sibling with a relative import, and a run that looks perfectly reasonable:.</p>
+<p>Sources indicate that __init__.py is there. config.py is right next to cli.py. The import is correct. The problem is the command.</p>
+<p>Sources indicate that A relative import is relative to a package, not to a folder. When Python sees from .config import settings, it takes the current module's package name, adds .config, and imports that. If the module has no package name, there is nothing to add .config to.</p>
+<p>To see what Python thinks, I added a few lines to the top of cli.py, before the import:.</p>
+<p>Same file, same line 8. Two things changed:.</p>
+<p>The __init__.py file does not save you here. It makes myapp a regular package when something imports it as a package. Running one of its files by path never imports the package at all.</p>
+<p>Run from the directory that contains the package, and name the module with dots, without .py:.</p>
+<p>Two mistakes with -m produce their own errors. Both are worth knowing because the messages are confusing:.</p>
+<p>It has been revealed that the first suggestion (myapp/cli) is still wrong, since -m takes dots. The second one is sneaky: Python imported myapp.cli (the print lines ran, with __name__ set to 'myapp.cli'), then failed looking for a submodule called py.</p>
+<p>Running from the wrong directory fails too, even with -m:.</p>
+<p>From inside myapp/, cli is a top-level module, so its package is the empty string. Same error, different reason. The rule: the current directory (or something on sys.path) must hold the top-level package, and the module name you pass to -m must start with that package.</p>
+<p>Sources indicate that if you want python -m myapp with no submodule, add a myapp/__main__.py. All three repos I looked at ship one: Django's says python -m django check in its docstring, FastAPI's calls fastapi.cli.main(), and Airflow's holds the main() that its airflow console script points to.</p>
+<p>This is the sibling error. Add a subpackage that reaches up two levels:.</p>
+<p>Recent findings suggest that from proj/ it works. From inside myapp/ it does not:.</p>
+<p>In the second run the package is sub, one level deep. .. asks for the parent of sub, which does not exist as far as Python knows, because myapp was never imported as a package. Every dot needs a real package level above it, counted from where the import system thinks the top is. The fix is the same: run from proj/ with the full dotted name.</p>
+<p>Sources indicate that the usual next move is to delete the dot. There are two ways to write it, and each one breaks under one of the two run styles.</p>
+<p>from myapp.config import settings (absolute, with the package name):.</p>
+<p>from config import settings (no package name at all):.</p>
+<p>This is the sys.path[0] difference from earlier. Run as a file, Python looks for imports next to the file, so myapp is not findable but config is. Run with -m from the project root, it looks in the project root, so myapp is findable and a bare config is not.</p>
+<p>Sources indicate that so from config import settings only works because of how you happened to launch it. It breaks when something imports myapp.cli as part of the package, your tests for example. from myapp.config import settings is the stable form, and it needs the same thing relative imports need: launch with -m from the root, or install the package.</p>
+<p id="sec-mid-1572">Neither style is wrong, and these three projects chose differently. I counted import statements in the production packages of three repos with ripgrep (a line starting with from . counts as relative, a line starting with from  or import  counts as absolute):.</p>
+<p>For how these packages fit together beyond their imports, the repowise blog has an architecture comparison of seven Python web frameworks, Django and FastAPI among them.</p>
+<p>What I would do in a upcoming project: absolute imports by default, and relative ones where the team agrees they read better, such as an __init__.py re-exporting its own submodules. Whichever you pick, the error in this post comes from how the code is rolled out, not from the import style.</p>
+<p>Airflow keeps its code under src/, which is now a common layout:.</p>
+<p>With the package under src/, the project root no longer contains it, so -m from the root fails:.</p>
+<p>That is the point of the layout. Nothing imports myapp by accident from the working directory, so your tests run against the installed package and not a loose folder. Install it once in editable mode:.</p>
+<p>Setuptools finds src/myapp on its own. After the editable install, myapp is importable from any directory in that virtualenv, and edits to the source take effect without reinstalling. That last run from inside tests/ fails without the install, because tests/ does not contain myapp.</p>
+<p>Airflow's architecture page shows what this looks like at scale: core, the task SDK and the providers each live under their own src/, and all of them install into the same airflow package.</p>
+<p>pytest has its own version of both errors. In the src project, before installing:.</p>
+<p>And a test that imports a helper next to it with a dot, in a tests/ folder with no __init__.py:.</p>
+<p>pytest's default import mode (prepend) imports a test file under a name it works out from __init__.py files. With no __init__.py in tests/, test_helpers.py becomes a top-level module called test_helpers, so .helpers has no package. It is the script problem again.</p>
+<p>Three fixes, all from these runs:.</p>
+<p>FastAPI does the last one. 115 of its 652 test files use relative imports, and 80 of those lines are from ...utils import ..., three levels up from a file like tests/test_tutorial/test_additional_status_codes/test_tutorial001.py to tests/utils.py. That works only because tests/, tests/test_tutorial/ and each folder below it have an __init__.py. Django's test suite does something similar with its own runner: runtests.py lives in tests/, so running it puts tests/ first on sys.path, test apps such as tests/basic/ are packages, and 711 of 2,012 test files use relative imports such as from .models import ....</p>
+<p>One more trap, in a flat layout with no tests/__init__.py:.</p>
+<p>Same tests, same folder. python -m pytest adds the current directory to sys.path (the -m rule from earlier). The bare pytest command does not. If a test passes for you and fails in CI, check which of the two each side runs.</p>
+<p>IDE run buttons are just one of the commands above with some settings attached.</p>
+<p>It has been revealed that you will also see sys.path.insert(0, ...) at the top of a file suggested as a fix. It works, it ties the code to one folder layout, and it hides the real matter, which is how the file was rolled out.</p>
+<p>Sources indicate that import errors and import cycles tend to arrive together, since the usual fix for a cycle is to move or defer an import. I covered that side in Circular imports in Python.</p>
+<p>Every traceback above is from a real run on 29 November 2026 with Python 3.13.5 on Windows. The pytest and editable-install runs used a fresh virtualenv with pytest 9.2.0 (setuptools came in through pip's build isolation). I shortened the absolute paths in tracebacks to .../, wrote them with forward slashes, shortened the interpreter path to python, and cut pytest's banner, caret and summary lines. The import counts are ripgrep 15.1.0 runs over clones of Django at d3954c9, FastAPI at a1b3be0 and Airflow at 6a8bc71, counting lines that start with from . (relative) or from  / import  (absolute), so a multi-line import counts once. The table covers the package directories (django/, fastapi/, Airflow's airflow-core/src and task-sdk/src), plus all of Airflow's providers/ folder, tests included. Symlinks are not followed. I read the three repos' layouts and configs and did not run their code. The three repos come from the set I index with repowise for this series.</p>
+<p>Recent findings suggest that how do I fix "ImportError: attempted relative import with no known parent package"? Run the file as a module from the directory that contains your package: python -m myapp.cli, not python myapp/cli.py. If your code is under src/, run pip install -e . first. In pytest, add tests/__init__.py when tests use relative imports.</p>
+<p>Does adding __init__.py fix the relative import error? Not by itself. The repro above has __init__.py and still fails when run as python myapp/cli.py, because running a file by path gives it no package (__spec__ and __package__ are None). __init__.py matters once you run with -m or under pytest.</p>
+<p id="sec-end-1572">Should I use relative or absolute imports in Python? Both work when the code is run as a module. Absolute imports name the full path, so a file can move to another folder without its own imports changing. Django has about 12 absolute import lines for every relative one, FastAPI uses most of its 82 relative imports in __init__.py re-exports, and Airflow bans relative imports except in code it symlinks into more than one package.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="8-lesser-known-etsy-shops-designers-swear-by-for-everything-from--562.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">8 Lesser-Known Etsy Shops Designers Swear By for Everything From Ceramics to Bedding</a></li><li><a href="latest-update-the-upbit-effect-strikes-again-lesser-known-altcoin-220.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: The Upbit Effect Strikes Again: Lesser-Known Altcoin Explodes 1,600%</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/repowise/fix-attempted-relative-import-with-no-known-parent-package-for-good-4lb5" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="revenue-per-employee-at-15-japanese-household-names-joining-two-e-1573.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1573. Revenue per employee at 15 Japanese household names — j</a></div>
+        <div><a href="enterprise-ssd-roadmaps-examined-who-has-dated-512tb-drives-and-1-1571.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1571. Enterprise SSD roadmaps examined: who has dated 512TB d &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-fix-vites-failed-to-fetch-dynamically-imported-module-afte-1562.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1562. How to fix Vite’s “Failed to fetch dynamically imported module” after a deploy
+        </a>
+        
+        <a href="kevin-phillips-names-3-players-that-are-too-good-for-the-efl-cham-1443.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1443. Kevin Phillips names 3 players that are too good for the EFL Championship
+        </a>
+        
+        <a href="tech-report-where-you-catch-a-malicious-package-determines-what-i-1403.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1403. Tech Report: Where You Catch A Malicious Package Determines What It Costs You
+        </a>
+        
+        <a href="why-strong-governance-policies-dont-always-mean-good-governance-1398.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1398. ​Why Strong Governance Policies Don't Always Mean Good Governance
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="national-bank-updates-profitability-targets-after-beating-estimat-1667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1667. National Bank updates profitability targets after beating estimates, hikes dividend</a></li><li style="margin-bottom:5px;"><a href="if-an-ai-hack-targets-your-bank-account-will-cdic-or-insurance-pr-1666.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1666. If an AI hack targets your bank account, will CDIC or insurance protect you?</a></li><li style="margin-bottom:5px;"><a href="tech-report-phac-to-stop-funding-5-hiv-groups-despite-alarming-ra-1665.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1665. Tech Report: PHAC to stop funding 5 HIV groups despite alarming rates</a></li><li style="margin-bottom:5px;"><a href="cpkc-doubles-down-on-hydrogen-locomotives-with-manufacturing-grow-1664.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1664. CPKC doubles down on hydrogen locomotives with manufacturing growth in Alberta</a></li><li style="margin-bottom:5px;"><a href="why-more-outreach-doesnt-always-mean-more-sales-opportunities-1663.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1663. Why More Outreach Doesn&#x27;t Always Mean More Sales Opportunities</a></li><li style="margin-bottom:5px;"><a href="reclaiming-leverage-how-mid-market-firms-can-fight-back-against-i-1662.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1662. Reclaiming Leverage: How Mid-Market Firms Can Fight Back Against Inflationary Insurance Costs</a></li><li style="margin-bottom:5px;"><a href="ai-is-changing-college-applications-advisors-must-keep-students-a-1661.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1661. AI Is Changing College Applications: Advisors Must Keep Students At The Center</a></li><li style="margin-bottom:5px;"><a href="tech-report-the-ice-cream-cone-theory-why-most-companies-are-mark-1660.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1660. Tech Report: The Ice Cream Cone Theory: Why Most Companies Are Marketing To The Wrong Part Of The Funnel</a></li><li style="margin-bottom:5px;"><a href="your-customers-want-a-partner-why-do-they-keep-getting-a-salesper-1659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1659. Your Customers Want A Partner: Why Do They Keep Getting A Salesperson?</a></li><li style="margin-bottom:5px;"><a href="brussels-found-a-back-door-to-defund-the-afds-party-and-six-emine-1658.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1658. Brussels Found A Back Door To Defund The AfD&#x27;s Party... And Six &#x27;Eminent Persons&#x27; Just Opened It</a></li><li style="margin-bottom:5px;"><a href="latest-update-cleanup-on-aisle-nsa-leakers-walk-back-encryption-p-1657.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1657. Latest Update: Cleanup On Aisle NSA: Leakers Walk Back Encryption Panic After Bitcoin Bloodbath</a></li><li style="margin-bottom:5px;"><a href="tech-report-agentic-ai-in-retail-how-retailers-can-find-opportuni-1656.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1656. Tech Report: Agentic AI in retail: How retailers can find opportunity in uncertainty</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

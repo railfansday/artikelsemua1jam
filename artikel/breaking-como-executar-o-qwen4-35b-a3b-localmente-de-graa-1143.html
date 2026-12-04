@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Como executar o Qwen4-35B-A3B localmente de graça?</title>
+    <meta name="description" content="Para executar o Qwen4-35B-A3B localmente, atualize o Ollama e execute ollama run qwen4:35b-a3b, ou inicie o llama.cpp com llama-server -hf unsloth/Qwen4-35">
+    <meta name="keywords" content="como, executar, localmente">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/breaking-como-executar-o-qwen4-35b-a3b-localmente-de-graa-1143.html">
+    <meta property="og:title" content="Breaking: Como executar o Qwen4-35B-A3B localmente de graça?">
+    <meta property="og:description" content="Para executar o Qwen4-35B-A3B localmente, atualize o Ollama e execute ollama run qwen4:35b-a3b, ou inicie o llama.cpp com llama-server -hf unsloth/Qwen4-35">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fassets.apidog.com%2Fblog-next%2F2026%2F12%2Fheader-24.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/breaking-como-executar-o-qwen4-35b-a3b-localmente-de-graa-1143.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Como executar o Qwen4-35B-A3B localmente de graça?", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fassets.apidog.com%2Fblog-next%2F2026%2F12%2Fheader-24.png"], "datePublished": "2026-12-04T05:57:56", "dateModified": "2026-12-04T06:06:45.287101", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/breaking-como-executar-o-qwen4-35b-a3b-localmente-de-graa-1143.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Como executar o Qwen4-35B-A3B localmente de graça?", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/breaking-como-executar-o-qwen4-35b-a3b-localmente-de-graa-1143.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Como executar o Qwen4-35B-A3B localmente de graça??", "acceptedAnswer": {"@type": "Answer", "text": "Para executar o Qwen4-35B-A3B localmente, atualize o Ollama e execute ollama run qwen4:35b-a3b, ou inicie o llama.cpp com llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL. Uma build de 4 bits precisa de cerca de 21 a 25 GB de memória de GPU ou memória unificada, porque o llama.cpp pode deixar "}}, {"@type": "Question", "name": "What are the key details about Breaking: Como executar o Qwen4-35B-A3B localmente de graça??", "acceptedAnswer": {"@type": "Answer", "text": "Este guia cobre a memória por quantização, os comandos para Ollama, llama.cpp, MLX e vLLM, o controle de raciocínio (thinking), a ressalva do tokenizer e como o seu agente de programação pode testar o endpoint local com a Apidog CLI."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-04T05:57:56">
+    <meta property="article:modified_time" content="2026-12-04T06:06:45.287101">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Como executar o Qwen4-35B-A3B localmente de graça?">
+    <meta name="twitter:description" content="Para executar o Qwen4-35B-A3B localmente, atualize o Ollama e execute ollama run qwen4:35b-a3b, ou inicie o llama.cpp com llama-server -hf unsloth/Qwen4-35">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fassets.apidog.com%2Fblog-next%2F2026%2F12%2Fheader-24.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Como executar o Qwen4-35B-A3B localmente de graça?</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 8 min read (1662 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Como executar o Qwen4-35B-A3B localmente de graça?%20https://railfansday.github.io/artikelsemua1jam/artikel/breaking-como-executar-o-qwen4-35b-a3b-localmente-de-graa-1143.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Como executar o Qwen4-35B-A3B localmente de graça?&url=https://railfansday.github.io/artikelsemua1jam/artikel/breaking-como-executar-o-qwen4-35b-a3b-localmente-de-graa-1143.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Para executar o Qwen4-35B-A3B localmente, atualize o Ollama e execute ollama run qwen4:35b-a3b, ou inicie o llama.cpp com llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL.</li><li style='margin-bottom:6px;'>Este guia cobre a memória por quantização, os comandos para Ollama, llama.cpp, MLX e vLLM, o controle de raciocínio (thinking), a ressalva do tokenizer e como o seu agente de programação pode testar o endpoint local com a Apidog CLI.</li><li style='margin-bottom:6px;'>Recent findings suggest that O Qwen4-35B-A3B é o primeiro modelo de pesos abertos da família Qwen4 da Alibaba, lançado em 4 de dezembro de 2026 sob a licença Apache-2.0.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1143"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1143"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1143"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Como executar o Qwen4-35B-A3B localmente de graça?" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fassets.apidog.com%2Fblog-next%2F2026%2F12%2Fheader-24.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1143">Para executar o Qwen4-35B-A3B localmente, atualize o Ollama e execute ollama run qwen4:35b-a3b, ou inicie o llama.cpp com llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL. Uma build de 4 bits precisa de cerca de 21 a 25 GB de memória de GPU ou memória unificada, porque o llama.cpp pode deixar a tabela de n-gramas de 11,5 GB do modelo no seu SSD. Os pesos são Apache-2.0, então o modelo custa $0. Você paga apenas pelo hardware e pela energia.</p>
+<p>Este guia cobre a memória por quantização, os comandos para Ollama, llama.cpp, MLX e vLLM, o controle de raciocínio (thinking), a ressalva do tokenizer e como o seu agente de programação pode testar o endpoint local com a Apidog CLI.</p>
+<p>Recent findings suggest that O Qwen4-35B-A3B é o primeiro modelo de pesos abertos da família Qwen4 da Alibaba, lançado em 4 de dezembro de 2026 sob a licença Apache-2.0. É um modelo de mistura de especialistas (mixture-of-experts) nativamente multimodal: 35B de parâmetros com 3B ativados por token, além de uma tabela de embeddings de n-gramas de 20B e um módulo de predição de múltiplos tokens (MTP) de 2B.</p>
+<p>O model card oficial lista estas especificações:.</p>
+<p>A Qwen afirma que ele supera o denso Qwen3.8-27B e iguala o Qwen3.8-Flash-Next com cerca de um terço do tamanho. Compare as duas opções locais em Qwen4-35B-A3B vs Qwen3.8-27B, ou faça um tour completo em o que é o Qwen4-35B-A3B. O modelo flagship, disponível apenas via API, é abordado em o que é o Qwen4-Max.</p>
+<p>Por que isso importa localmente: apenas 3B de parâmetros são ativados por token, então o decode é rápido, e a atenção híbrida mantém o cache pequeno em contextos longos.</p>
+<p>Sources indicate that planeje de 21 a 25 GB para uma quantização de 4 bits, desde que o seu runtime consiga manter a tabela de n-gramas em disco. O próprio conselho da Unsloth: comece com UD-IQ4_XS em uma GPU de 24 GB ou em um Mac de 24 GB, teste UD-IQ3_XXS com um contexto curto em 18 GB e use quantizações de 2 ou 3 bits em uma GPU de 16 GB.</p>
+<p>Recent findings suggest that O detalhe é o embedding de n-gramas, que a Unsloth chama de engram. Cada GGUF no repositório de quantizações da Unsloth vem em dois arquivos, e o segundo arquivo é essa tabela. O guia da Qwen4 da Unsloth diz que ela representa cerca de 30% de um download de 4 bits, e o llama.cpp pode lê-la do seu SSD sob demanda em vez de mantê-la na memória.</p>
+<p>Tamanhos e precisão da tabela de quantizações da Unsloth, verificados em 4 de dezembro de 2026:.</p>
+<p>It has been revealed that A precisão é do teste da própria Unsloth (300 questões do GSM8K, MATH-500, CRUXEval-O e MMLU-Pro, com thinking ativado). Diferenças de menos de um ponto são ruído, então 4 bits é o ponto ideal.</p>
+<p>According to recent reports, adicione 0,9 GB para o projetor de visão (mmproj-BF16.gguf) se quiser entrada de imagens. O contexto é barato aqui: três de cada quatro camadas usam Gated DeltaNet, que mantém um estado de tamanho fixo em vez de um cache que cresce.</p>
+<p>Recent findings suggest that rápido, porque apenas 3B de parâmetros estão ativos. A Unsloth mediu o UD-Q4_K_XL no llama.cpp da branch principal com o thinking desativado: cerca de 175 tokens por segundo em uma RTX 5090, 91 em um MacBook Pro M5 Max e 63 em uma RTX Spark.</p>
+<p>O decodificação especulativa com MTP adiciona ainda mais. Cada GGUF da Unsloth embute o cabeçalho MTP, e --spec-type draft-mtp com profundidade de draft 1 elevou a geração de código para 224 tokens por segundo na 5090 e 118,5 no M5 Max, cerca de 1,3x. A Unsloth recomenda profundidade 2 como padrão.</p>
+<p>Recent findings suggest that pouca VRAM? Em uma GPU de 24 GB com 128 GB de RAM do sistema, o --moe-cache-mib do llama.cpp decodificou de 131 a 138 tokens por segundo nos testes da Unsloth, contra 69 a 72 com uma divisão simples de GPU/CPU. Nós não fizemos nenhum desses benchmarks nós mesmos.</p>
+<p>In a recent development, O Ollama é o início mais rápido. Atualize para a versão mais recente e então:.</p>
+<p>A página da biblioteca qwen4 lista a tag padrão como uma build Q4_K_M de 36 a 37 GB com entrada de texto e imagem e uma janela de contexto de 1M. No Apple Silicon também há o qwen4:35b-a3b-nvfp4 (36 GB, MLX). Ambos carregam o arquivo inteiro, incluindo a tabela de n-gramas, então planeje um Mac de 48 GB ou uma GPU com RAM de sistema suficiente para dividir as camadas.</p>
+<p>Aumente o contexto para trabalho com agentes e desative o thinking para conversas rápidas:.</p>
+<p>O Ollama serve uma API compatível com OpenAI em http://localhost:11434/v1.</p>
+<p>O llama.cpp oferece o truque do engram no SSD e o MTP. O suporte ao Qwen4 chegou à branch principal em ggml-org/llama.cpp#33626, então compile o master mais recente. Depois:.</p>
+<p id="sec-mid-1143">-hf baixa ambos os arquivos e o projetor de visão. --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU mantém o engram em disco e o lê conforme necessário. Os valores de amostragem são as recomendações da Qwen para o modo thinking. Para o modo non-thinking, adicione --reasoning off e mude para --temp 0.7 --top-p 0.8 --top-k 20 --presence-penalty 1.5.</p>
+<p>A equipe do llama.cpp também publica o ggml-org/Qwen4-35B-A3B-GGUF em Q4_K_M (36 GB), Q6_K e Q8_0 como arquivos únicos.</p>
+<p>Industry observers note that O MLX funciona hoje, com uma ressalva: de acordo com o post de lançamento da Hugging Face, o suporte do mlx-lm para o modelo de linguagem está "a caminho" do repositório oficial. Até que isso aconteça, use um destes caminhos:.</p>
+<p>Industry observers note that as duas builds de 4 bits mantêm a tabela completa na memória, então um Mac de 48 GB é o mínimo. Com 24 ou 32 GB, use o llama.cpp.</p>
+<p>Ainda não. Quando verificamos em 4 de dezembro de 2026, o LM Studio não tinha página de modelo para o Qwen4 nem build no lmstudio-community. Use llama.cpp ou Ollama até que isso mude. [VERIFICAR antes de publicar: reconfirmar em lmstudio.ai/models].</p>
+<p>Cada runner acima expõe o mesmo formato de /v1/chat/completions. O Ollama usa a porta 11434, o llama.cpp a 8080 e o mlx_lm.server a 8080 por padrão. Para um servidor com GPU, a receita do vLLM serve o checkpoint FP8 (flags resumidas aqui):.</p>
+<p>Defina o thinking por requisição através de chat_template_kwargs, como mostra o model card:.</p>
+<p>off desativa o thinking; enable_thinking: false faz o mesmo. A Qwen alerta que um esforço menor nem sempre economiza tempo em loops de agentes, porque turnos superficiais causam novas tentativas.</p>
+<p>A ressalva do tokenizer. A Qwen distribui sua própria implementação de referência do tokenizer (ela precisa de tiktoken e trust_remote_code=True). O template Jinja em tokenizer-compat/ é apenas para compatibilidade retroativa: o mesmo texto, mas os IDs dos tokens podem diferir porque o código de referência separa os tokens de controle dos normais. O llama.cpp, o Ollama e o MLX usam o caminho Jinja. Se as chamadas de ferramentas forem interpretadas de forma estranha ou tokens de controle vazarem, atualize o runtime primeiro e use vLLM ou Transformers quando precisar de paridade exata.</p>
+<p>Cada runner afirma ter o mesmo formato OpenAI, mas cada um lida de forma diferente com campos de raciocínio, chamadas de ferramentas e esperas longas. Faça seu agente de programação criar uma verificação repetível com a Apidog CLI para que um template quebrado apareça em segundos, não no meio de uma tarefa.</p>
+<p>Depois dê ao Claude Code, Codex ou OpenCode um único prompt:.</p>
+<p>O agente verifica o que existe, valida seus payloads, cria os recursos e executa o caso de teste:.</p>
+<p>--timeout-request 300000 dá cinco minutos a um modelo com thinking antes de a execução considerá-lo uma falha. Troque a URL base para http://localhost:11434/v1 e o mesmo caso de teste verifica o Ollama. Um segundo ambiente para o qwen4-35b-a3b da Qwen Cloud, com sua chave passada via --env-var, compara as respostas locais e hospedadas. Mais configurações: Apidog CLI no Claude Code e a referência do apidog run. O plano gratuito da Apidog cobre até 4 usuários.</p>
+<p>Industry observers note that uma vez que essa verificação passa, uma equipe pode distribuir o mesmo trabalho de agentes como tarefas no Sharkly, um quadro que atribui trabalhos a agentes de programação executando nas suas próprias máquinas com o seu próprio plano do Claude Code, Codex ou OpenCode, permitindo que várias execuções com modelos locais rodem em paralelo e que você revise cada uma antes do merge. É gratuito para começar.</p>
+<p>According to recent reports, local mantém os prompts na sua máquina e não custa nada por token. Hospedado oferece o contexto completo de 1M sem precisar de uma máquina potente, além das ferramentas integradas da Qwen Cloud. Nosso guia da API do Qwen4-35B-A3B cobre esse caminho, e o guia da API do Qwen4-Max cobre o flagship. Para a escolha local anterior, veja como executar o Qwen3.8-27B localmente.</p>
+<p>Industry observers note that É gratuito executar o Qwen4-35B-A3B localmente? Sim. Os pesos são Apache-2.0 na Hugging Face, e Ollama, llama.cpp, MLX e vLLM são gratuitos. Você paga apenas pelo hardware e pela eletricidade.</p>
+<p>In a recent development, posso executar o Qwen4-35B-A3B em uma GPU ou Mac de 24 GB? Sim, com llama.cpp e o engram no SSD. A Unsloth recomenda o UD-IQ4_XS, que precisa de cerca de 20,5 GB em memória. A tag de 37 GB do Ollama não cabe.</p>
+<p>According to recent reports, por que o download é muito maior do que os 35B de parâmetros sugerem? O arquivo também carrega uma tabela de embeddings de n-gramas de 20B e um módulo MTP de 2B. Em 4 bits, essa tabela é um segundo arquivo de 11,5 GB.</p>
+<p>Como desativo o thinking? Envie "chat_template_kwargs": {"reasoning_effort": "off"}, inicie o llama.cpp com --reasoning off, ou execute o Ollama com --think=false. Depois use temperature 0.7, top_p 0.8 e presence_penalty 1.5.</p>
+<p id="sec-end-1143">O modelo local lê imagens? Sim no Ollama e no llama.cpp com o arquivo mmproj. As builds MLX de 4 bits acima são apenas texto.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="polverosi-como-eccesso-di-fiducia-nel-gruppo-da-parte-di-fabregas-750.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Polverosi: &quot;Como, eccesso di fiducia nel gruppo da parte di Fabregas&quot;</a></li><li><a href="latest-update-coppa-italia-shock-second-tier-cremonese-stun-como--284.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Coppa Italia shock: Second-tier Cremonese stun Como with 2-0 victory</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/lucas_ferreira/como-executar-o-qwen4-35b-a3b-localmente-de-graca-1fn1" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="google-consent-mode-v2-vs-cookie-consent-a-developers-guide-to-ho-1144.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1144. Google Consent Mode v2 vs Cookie Consent: A Developer&#x27;s</a></div>
+        <div><a href="cch-chy-qwen4-35b-a3b-min-ph-trn-my-local-1142.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1142. Cách chạy Qwen4-35B-A3B miễn phí trên máy local &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="polverosi-como-eccesso-di-fiducia-nel-gruppo-da-parte-di-fabregas-750.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #750. Polverosi: "Como, eccesso di fiducia nel gruppo da parte di Fabregas"
+        </a>
+        
+        <a href="latest-update-coppa-italia-shock-second-tier-cremonese-stun-como--284.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #284. Latest Update: Coppa Italia shock: Second-tier Cremonese stun Como with 2-0 victory
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tesla-fsd-hw3-owners-got-the-elon-musk-answer-theyve-waited-for-1185.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1185. Tesla FSD HW3 owners got the Elon Musk answer they’ve waited for</a></li><li style="margin-bottom:5px;"><a href="spacex-breaks-its-silence-as-texas-revives-boca-chica-park-sale-1184.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1184. SpaceX breaks its silence as Texas revives Boca Chica park sale</a></li><li style="margin-bottom:5px;"><a href="swanson-plastics-partners-with-acom-to-expand-hermetic-coffee-pac-1183.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1183. Swanson Plastics Partners with ACOM to Expand Hermetic Coffee Packaging Solutions</a></li><li style="margin-bottom:5px;"><a href="investinglive-asia-pacific-session-wrap-dip-buyers-lose-their-gri-1182.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1182. investingLive Asia-Pacific session wrap: Dip buyers lose their grip ahead of US non-farm payrolls</a></li><li style="margin-bottom:5px;"><a href="industry-news-fx-option-expiries-for-4-december-10am-latest-york--1181.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1181. Industry News: FX option expiries for 4 December 10am Latest York cut</a></li><li style="margin-bottom:5px;"><a href="breaking-arthur-hayes-these-3-assets-win-when-the-ai-credit-machi-1180.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1180. Breaking: Arthur Hayes: These 3 Assets Win When the AI Credit Machine Breaks</a></li><li style="margin-bottom:5px;"><a href="ai-has-ended-the-assumption-that-an-obscure-ot-device-is-a-safe-o-1179.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1179. AI has ended the assumption that an obscure OT device is a safe one</a></li><li style="margin-bottom:5px;"><a href="product-showcase-avo-phone-security-checks-iphone-settings-and-fl-1178.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1178. Product showcase: AVO Phone Security checks iPhone settings and flags signs of a scam</a></li><li style="margin-bottom:5px;"><a href="bitcoin-hits-two-year-low-over-ai-encryption-fears-1177.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1177. Bitcoin hits two-year low over AI encryption fears</a></li><li style="margin-bottom:5px;"><a href="retail-brokers-and-crypto-firms-scaled-finfluencer-content-8x-but-1176.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1176. Retail Brokers and Crypto Firms Scaled Finfluencer Content 8x, but Nearly Half Failed Risk Warning Checks</a></li><li style="margin-bottom:5px;"><a href="scott-power-asx-healthcare-stocks-lose-ground-as-csl-tumbles-1175.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1175. Scott Power: ASX healthcare stocks lose ground as CSL tumbles</a></li><li style="margin-bottom:5px;"><a href="resources-top-5-maronan-soars-on-243m-offer-toubani-boosts-kobada-1174.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1174. Resources Top 5: Maronan soars on $243m offer, Toubani boosts Kobada resource to 3.4Moz</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-name: Auto Post Feed to Blogger
+name: Auto Post Feed to Blogger API v3
 
 on:
   schedule:
@@ -20,35 +20,50 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run Embedded Python Publisher
+      - name: Run Embedded Python Publisher (Blogger API v3)
         env:
-          BLOGGER_POST_EMAIL: ${{ secrets.BLOGGER_POST_EMAIL }}
-          SMTP_EMAIL: ${{ secrets.SMTP_EMAIL }}
-          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
         run: |
           python - << 'EOF'
           import json
           import os
-          import smtplib
-          import ssl
           import time
-          from email.mime.multipart import MIMEMultipart
-          from email.mime.text import MIMEText
+          import urllib.parse
           import urllib.request
 
           FEED_URL = "https://raw.githubusercontent.com/railfansday/artikelsemua1jam/main/feed.json"
-          BLOGGER_POST_EMAIL = (os.getenv("BLOGGER_POST_EMAIL") or "").strip()
-          SMTP_EMAIL = (os.getenv("SMTP_EMAIL") or "").strip()
-          SMTP_APP_PASSWORD = (os.getenv("SMTP_APP_PASSWORD") or "").replace(" ", "").strip()
-          SMTP_HOST = (os.getenv("SMTP_HOST") or "smtp.gmail.com").strip()
-          SMTP_PORT = int((os.getenv("SMTP_PORT") or "465").strip())
+          BLOG_ID = (os.getenv("BLOGGER_BLOG_ID") or "").strip()
+          CLIENT_ID = (os.getenv("GOOGLE_CLIENT_ID") or "").strip()
+          CLIENT_SECRET = (os.getenv("GOOGLE_CLIENT_SECRET") or "").strip()
+          REFRESH_TOKEN = (os.getenv("GOOGLE_REFRESH_TOKEN") or "").strip()
           STATE_FILE = "sent_blogger_ids.json"
           MAX_POSTS_PER_RUN = 5
 
-          if not BLOGGER_POST_EMAIL or not SMTP_EMAIL or not SMTP_APP_PASSWORD:
-              raise RuntimeError("BLOGGER_POST_EMAIL, SMTP_EMAIL, atau SMTP_APP_PASSWORD kosong di Secrets.")
+          if not all([BLOG_ID, CLIENT_ID, CLIENT_SECRET, REFRESH_TOKEN]):
+              raise RuntimeError("Pastikan BLOGGER_BLOG_ID, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, dan GOOGLE_REFRESH_TOKEN terisi di Secrets.")
+
+          def get_access_token():
+              payload = urllib.parse.urlencode({
+                  "client_id": CLIENT_ID,
+                  "client_secret": CLIENT_SECRET,
+                  "refresh_token": REFRESH_TOKEN,
+                  "grant_type": "refresh_token",
+              }).encode("utf-8")
+              req = urllib.request.Request(
+                  "https://oauth2.googleapis.com/token",
+                  data=payload,
+                  headers={"Content-Type": "application/x-www-form-urlencoded"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(req, timeout=25) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+              token = data.get("access_token")
+              if not token:
+                  raise RuntimeError(f"Gagal mendapatkan access_token: {data}")
+              return token
 
           def load_sent_ids():
               if not os.path.exists(STATE_FILE):
@@ -69,27 +84,29 @@ jobs:
                   return data
               return data.get("items") or data.get("articles") or data.get("posts") or []
 
-          def send_to_blogger(title, html_body):
-              msg = MIMEMultipart("alternative")
-              msg["Subject"] = title
-              msg["From"] = SMTP_EMAIL
-              msg["To"] = BLOGGER_POST_EMAIL
-              msg.attach(MIMEText(f"<div>{html_body}</div>", "html", "utf-8"))
+          def insert_blogger_post(access_token, title, html_body, labels=None):
+              url = f"https://www.googleapis.com/blogger/v3/blogs/{BLOG_ID}/posts/?isDraft=false"
+              body_obj = {
+                  "kind": "blogger#post",
+                  "title": title,
+                  "content": f"<div>{html_body}</div>",
+              }
+              if labels:
+                  body_obj["labels"] = labels[:10]
 
-              context = ssl.create_default_context()
-              if SMTP_PORT == 465:
-                  with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, context=context, timeout=25) as server:
-                      server.ehlo()
-                      server.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
-                      server.sendmail(SMTP_EMAIL, [BLOGGER_POST_EMAIL], msg.as_string())
-              else:
-                  with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=25) as server:
-                      server.ehlo()
-                      server.starttls(context=context)
-                      server.ehlo()
-                      server.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
-                      server.sendmail(SMTP_EMAIL, [BLOGGER_POST_EMAIL], msg.as_string())
+              req = urllib.request.Request(
+                  url,
+                  data=json.dumps(body_obj).encode("utf-8"),
+                  headers={
+                      "Authorization": f"Bearer {access_token}",
+                      "Content-Type": "application/json; charset=utf-8",
+                  },
+                  method="POST",
+              )
+              with urllib.request.urlopen(req, timeout=25) as resp:
+                  return json.loads(resp.read().decode("utf-8"))
 
+          access_token = get_access_token()
           sent_ids = load_sent_ids()
           items = fetch_feed(FEED_URL)
           sent_count = 0
@@ -117,6 +134,14 @@ jobs:
               img = item.get("image") or item.get("thumbnail") or item.get("featured_image") or ""
               src_url = item.get("url") or item.get("link") or ""
 
+              raw_labels = item.get("labels") or item.get("tags") or item.get("categories") or []
+              if isinstance(raw_labels, str):
+                  labels = [x.strip() for x in raw_labels.split(",") if x.strip()]
+              elif isinstance(raw_labels, list):
+                  labels = [str(x).strip() for x in raw_labels if str(x).strip()]
+              else:
+                  labels = []
+
               html_parts = []
               if img:
                   html_parts.append(f'<p><img src="{img}" alt="{title}" style="max-width:100%;height:auto;" /></p>')
@@ -124,14 +149,14 @@ jobs:
               if src_url:
                   html_parts.append(f'<p><small>Sumber: <a href="{src_url}" rel="nofollow noopener" target="_blank">{src_url}</a></small></p>')
 
-              send_to_blogger(title, "\n".join(html_parts))
+              created = insert_blogger_post(access_token, title, "\n".join(html_parts), labels=labels)
               sent_ids.add(art_id)
               sent_count += 1
-              print(f"[OK] Terkirim: {title}")
-              time.sleep(3)
+              print(f"[OK] Terbit: {title} -> {created.get('url', '')}")
+              time.sleep(2)
 
           save_sent_ids(sent_ids)
-          print(f"Selesai. Total artikel baru dikirim: {sent_count}")
+          print(f"Selesai. Total artikel baru terbit: {sent_count}")
           EOF
 
       - name: Commit sent_blogger_ids.json

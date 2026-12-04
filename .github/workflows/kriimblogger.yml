@@ -7,6 +7,7 @@
         run: |
           python - << 'EOF'
           import html
+          from html.parser import HTMLParser
           import json
           import os
           import re
@@ -20,10 +21,42 @@
           CLIENT_SECRET = (os.getenv("GOOGLE_CLIENT_SECRET") or "").strip()
           REFRESH_TOKEN = (os.getenv("GOOGLE_REFRESH_TOKEN") or "").strip()
           STATE_FILE = "sent_blogger_ids.json"
-          MAX_POSTS_PER_RUN = 15
+          MAX_POSTS_PER_RUN = 10
 
           if not all([BLOG_ID, CLIENT_ID, CLIENT_SECRET, REFRESH_TOKEN]):
               raise RuntimeError("Pastikan semua Secrets terisi.")
+
+          class ParagraphExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.skip_tags = {"script", "style", "nav", "header", "footer", "noscript"}
+                  self.skip_depth = 0
+                  self.in_p = False
+                  self.buf = []
+                  self.paragraphs = []
+
+              def handle_starttag(self, tag, attrs):
+                  t = tag.lower()
+                  if t in self.skip_tags:
+                      self.skip_depth += 1
+                  if self.skip_depth == 0 and t == "p":
+                      self.in_p = True
+                      self.buf = []
+
+              def handle_endtag(self, tag):
+                  t = tag.lower()
+                  if t in self.skip_tags and self.skip_depth > 0:
+                      self.skip_depth -= 1
+                  if self.in_p and t == "p":
+                      text = re.sub(r"\s+", " ", "".join(self.buf)).strip()
+                      if len(text) >= 40:
+                          self.paragraphs.append(f"<p>{html.escape(text)}</p>")
+                      self.in_p = False
+                      self.buf = []
+
+              def handle_data(self, data):
+                  if self.in_p and self.skip_depth == 0:
+                      self.buf.append(data)
 
           def get_access_token():
               payload = urllib.parse.urlencode({
@@ -40,7 +73,10 @@
               )
               with urllib.request.urlopen(req, timeout=25) as resp:
                   data = json.loads(resp.read().decode("utf-8"))
-              return data["access_token"]
+              token = data.get("access_token")
+              if not token:
+                  raise RuntimeError(f"Gagal ambil access_token: {data}")
+              return token
 
           def load_sent_ids():
               if not os.path.exists(STATE_FILE):
@@ -60,28 +96,18 @@
                   return data
               return data.get("items") or data.get("articles") or data.get("posts") or []
 
-          def fetch_full_article_html(page_url):
+          def fetch_paragraphs_from_url(page_url):
               if not page_url:
                   return ""
               try:
                   req = urllib.request.Request(page_url, headers={"User-Agent": "Mozilla/5.0"})
-                  with urllib.request.urlopen(req, timeout=20) as resp:
+                  with urllib.request.urlopen(req, timeout=15) as resp:
                       raw_html = resp.read().decode("utf-8", errors="ignore")
-                  # Bersihkan script & style
-                  raw_html = re.sub(r"<(script|style|nav|header|footer)[^>]*>.*?</\1>", "", raw_html, flags=re.S | re.I)
-                  # Ambil bagian <article> jika ada
-                  art_match = re.search(r"<article[^>]*>(.*?)</article>", raw_html, flags=re.S | re.I)
-                  target_html = art_match.group(1) if art_match else raw_html
-                  # Ekstrak semua paragraf <p> yang cukup panjang
-                  paragraphs = re.findall(r"<p[^>]*>(.*?)</p>", target_html, flags=re.S | re.I)
-                  clean_paras = []
-                  for p in paragraphs:
-                      text_only = re.sub(r"<[^>]+>", "", p).strip()
-                      if len(text_only) >= 40:
-                          clean_paras.append(f"<p>{p.strip()}</p>")
-                  return "\n".join(clean_paras)
+                  parser = ParagraphExtractor()
+                  parser.feed(raw_html)
+                  return "\n".join(parser.paragraphs[:12])
               except Exception as e:
-                  print(f"[WARN] Gagal scrape isi dari {page_url}: {e}")
+                  print(f"[WARN] Gagal ambil isi {page_url}: {e}")
                   return ""
 
           def insert_blogger_post(access_token, title, html_body, labels=None):
@@ -123,7 +149,7 @@
               if not title:
                   continue
 
-              src_url = item.get("url") or item.get("link") or ""
+              src_url = (item.get("url") or item.get("link") or "").strip()
               body = (
                   item.get("content_html")
                   or item.get("content")
@@ -134,13 +160,10 @@
                   or ""
               ).strip()
 
-              # Jika isi di feed.json kosong atau terlalu pendek, ambil langsung dari halaman HTML sumber
-              if len(re.sub(r"<[^>]+>", "", body)) < 150 and src_url:
-                  fetched_body = fetch_full_article_html(src_url)
-                  if fetched_body:
-                      body = fetched_body
+              if not body and src_url:
+                  body = fetch_paragraphs_from_url(src_url)
 
-              img = item.get("image") or item.get("thumbnail") or item.get("featured_image") or ""
+              img = (item.get("image") or item.get("thumbnail") or item.get("featured_image") or "").strip()
               raw_labels = item.get("labels") or item.get("tags") or item.get("categories") or []
               if isinstance(raw_labels, str):
                   labels = [x.strip() for x in raw_labels.split(",") if x.strip()]
@@ -151,16 +174,17 @@
 
               html_parts = []
               if img:
-                  html_parts.append(f'<p><img src="{img}" alt="{html.escape(title)}" style="max-width:100%;height:auto;" /></p>')
+                  html_parts.append(f'<p><img src="{html.escape(img)}" alt="{html.escape(title)}" style="max-width:100%;height:auto;" /></p>')
               if body:
-                  html_parts.append(body if ("<p" in body or "<div" in body) else f"<p>{body}</p>")
+                  html_parts.append(body if ("<p" in body or "<div" in body) else f"<p>{html.escape(body)}</p>")
               if src_url:
-                  html_parts.append(f'<p><small>Sumber: <a href="{src_url}" rel="nofollow noopener" target="_blank">{src_url}</a></small></p>')
+                  safe_src = html.escape(src_url)
+                  html_parts.append(f'<p><small>Sumber: <a href="{safe_src}" rel="nofollow noopener" target="_blank">{safe_src}</a></small></p>')
 
               created = insert_blogger_post(access_token, title, "\n".join(html_parts), labels=labels)
               sent_ids.add(art_id)
               sent_count += 1
-              print(f"[OK] Terbit ({len(body)} chars): {title} -> {created.get('url', '')}")
+              print(f"[OK] Terbit: {title} -> {created.get('url', '')}")
               time.sleep(2)
 
           save_sent_ids(sent_ids)

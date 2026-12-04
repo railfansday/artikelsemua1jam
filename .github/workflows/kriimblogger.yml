@@ -1,4 +1,26 @@
-- name: Run Embedded Python Publisher (Blogger API v3)
+name: Auto Post Feed to Blogger API v3
+
+on:
+  schedule:
+    - cron: '15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-to-blogger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Embedded Python Publisher (Blogger API v3)
         env:
           BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
@@ -24,7 +46,7 @@
           MAX_POSTS_PER_RUN = 10
 
           if not all([BLOG_ID, CLIENT_ID, CLIENT_SECRET, REFRESH_TOKEN]):
-              raise RuntimeError("Pastikan semua Secrets terisi.")
+              raise RuntimeError("Pastikan BLOGGER_BLOG_ID, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, dan GOOGLE_REFRESH_TOKEN terisi di Secrets.")
 
           class ParagraphExtractor(HTMLParser):
               def __init__(self):
@@ -190,3 +212,11 @@
           save_sent_ids(sent_ids)
           print(f"Selesai. Total artikel baru terbit: {sent_count}")
           EOF
+
+      - name: Commit sent_blogger_ids.json
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add sent_blogger_ids.json
+          git diff --staged --quiet || git commit -m "chore: update sent_blogger_ids.json"
+          git push

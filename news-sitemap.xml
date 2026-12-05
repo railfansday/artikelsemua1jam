@@ -1,6 +1,402 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/where-are-the-jobs-winners-losers-by-industry-in-november-and-ove-1848.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T04:51:42Z</news:publication_date>
+      <news:title>Where Are the Jobs? Winners &amp; Losers by Industry in November and over the Years</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/fact-focus-a-look-at-trumps-misleading-claims-as-he-renews-calls--1847.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T03:38:44Z</news:publication_date>
+      <news:title>Fact Focus: A look at Trump’s misleading claims as he renews calls to build the Keystone XL pipeline</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-i-nuovi-fumetti-bonelli-per-febbraio-2027-1846.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:00:00Z</news:publication_date>
+      <news:title>Tech Report: I nuovi fumetti Bonelli per febbraio 2027</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/perch-non-pu-essere-stato-stasi-chiara-poggi-lott-prima-di-essere-1845.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T06:05:12Z</news:publication_date>
+      <news:title>«Perché non può essere stato Stasi». Chiara Poggi lottò prima di essere uccisa: la reazione che smentisce i gi</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ai-learned-everything-from-us-stop-blaming-it-for-killing-jobs-th-1844.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:08:33Z</news:publication_date>
+      <news:title>AI Learned Everything From Us. Stop Blaming It for Killing Jobs, Thinking, and Creativity.</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-how-to-test-video-frame-sampling-for-missed-short-events-1843.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:10:08Z</news:publication_date>
+      <news:title>Breaking: How to Test Video Frame Sampling for Missed Short Events</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/26-static-pages-one-python-build-what-actually-made-the-site-read-1842.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:10:13Z</news:publication_date>
+      <news:title>26 static pages, one Python build: what actually made the site readable by search engines and LLMs</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/i-built-4-tiny-npm-packages-for-indian-developers-1841.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:13:24Z</news:publication_date>
+      <news:title>I built 4 tiny npm packages for Indian developers</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-integrating-a-face-editing-step-into-an-upload-pipe-1840.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:13:27Z</news:publication_date>
+      <news:title>Industry News: Integrating a face-editing step into an upload pipeline: timeouts, retries, idempotency and ret</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-android-december-2026-patch-video-decoder-and-ims-r-1839.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:14:03Z</news:publication_date>
+      <news:title>Industry News: Android December 2026 Patch: Video Decoder and IMS RCE Flaws, What to Do</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-django4shell-cve-2026-124827-geodjango-rasterfield-rc-1838.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:14:38Z</news:publication_date>
+      <news:title>Tech Report: Django4Shell (CVE-2026-124827): GeoDjango RasterField RCE, What to Do</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:15:59Z</news:publication_date>
+      <news:title>Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when forma</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/my-scheduled-ai-jobs-had-prompt-files-a-checkmark-in-the-log-and--1836.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:17:29Z</news:publication_date>
+      <news:title>My scheduled AI jobs had prompt files, a checkmark in the log, and zero runs</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-whats-next-for-bitcoin-ethereum-and-xrp-prices-after--1835.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T04:26:05Z</news:publication_date>
+      <news:title>Tech Report: What’s Next for Bitcoin, Ethereum and XRP Prices After the Massive Crash?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/xrpl-targets-2027-for-quantum-resistance-as-xrp-etf-inflows-defy--1834.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T00:00:45Z</news:publication_date>
+      <news:title>XRPL targets 2027 for quantum resistance as XRP ETF inflows defy price weakness</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-ai-helps-doctors-detect-stage-1-lung-cancer-missed--1833.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T04:50:14Z</news:publication_date>
+      <news:title>Latest Update: AI helps doctors detect stage 1 lung cancer missed in a routine chest X-ray report</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-brendan-frasers-112-minute-cult-classic-sci-fi-mashup-1832.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T04:29:12Z</news:publication_date>
+      <news:title>Tech Report: Brendan Fraser’s 112-Minute Cult Classic Sci-Fi Mashup Is Perfect From Start to Finish</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/disneys-6-episode-sci-fi-fantasy-is-a-masterclass-in-making-the-m-1831.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T04:42:12Z</news:publication_date>
+      <news:title>Disney+‘s 6-Episode Sci-Fi Fantasy Is a Masterclass in Making the MCU Feel Personal Again</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-tobey-maguire-and-kristen-wiigs-forgotten-6-part-mi-1830.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T04:48:12Z</news:publication_date>
+      <news:title>Industry News: Tobey Maguire and Kristen Wiig’s Forgotten 6-Part Miniseries Is a Parody Masterpiece</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-7-greatest-crime-thrillers-that-are-worth-watching-ov-1829.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T04:48:12Z</news:publication_date>
+      <news:title>Tech Report: 7 Greatest Crime Thrillers That Are Worth Watching Over and Over, Ranked</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/donald-trump-names-mike-waltz-as-next-white-house-press-secretary-1828.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:17:40Z</news:publication_date>
+      <news:title>Donald Trump Names Mike Waltz As Next White House Press Secretary</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/8-fantasy-books-with-the-most-expansive-worldbuilding-1827.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:00:18Z</news:publication_date>
+      <news:title>8 Fantasy Books With the Most Expansive Worldbuilding</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-before-dcs-next-reboot-ewan-mcgregors-r-rated-actio-1826.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:22:12Z</news:publication_date>
+      <news:title>Industry News: Before DC’s Next Reboot, Ewan McGregor’s R-Rated Action Masterpiece Deserves a Rewatch</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/steam-drops-5-free-games-to-play-this-weekend-december-5-1825.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:00:18Z</news:publication_date>
+      <news:title>Steam Drops 5 Free Games To Play This Weekend (December 5)</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/my-weekend-watchlist-5-best-new-movies-streaming-on-netflix-prime-1824.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:01:00Z</news:publication_date>
+      <news:title>My weekend watchlist: 5 best new movies streaming on Netflix, Prime Video, Paramount+ and more this weekend</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-i-watch-tv-for-a-living-and-the-return-of-only-murders-i-1823.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:01:00Z</news:publication_date>
+      <news:title>Breaking: I watch TV for a living — and the return of 'Only Murders' is just one of 5 massive new highlights t</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-ive-been-testing-the-new-xiaomi-clip-earbuds-for-2--1822.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:15:00Z</news:publication_date>
+      <news:title>Industry News: I've been testing the new Xiaomi Clip earbuds for 2 months and I finally have a verdict on the </news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/1-millionaire-maker-quantum-computing-stock-to-buy-and-hold-for-t-1821.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:00:02Z</news:publication_date>
+      <news:title>1 Millionaire-Maker Quantum Computing Stock to Buy and Hold for the Next Decade</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/nba-cup-winners-and-losers-76ers-perfect-clutch-record-is-dead-le-1820.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:19:34Z</news:publication_date>
+      <news:title>NBA Cup Winners and Losers: 76ers' perfect clutch record is dead; LeBron James' hot streak is alive and well</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-mercato-ethan-mbapp-departure-validated-1819.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T04:48:47Z</news:publication_date>
+      <news:title>Industry News: Mercato: Ethan Mbappé, departure validated!</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/french-team-fabien-barthez-this-talent-that-he-wants-to-take-very-1818.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:16:23Z</news:publication_date>
+      <news:title>French team: Fabien Barthez, this talent that he wants to “take very high”</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-zindine-zidane-the-hard-blow-is-confirmed-1817.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:23:23Z</news:publication_date>
+      <news:title>Latest Update: Zinédine Zidane, the hard blow is confirmed</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-moon-phase-today-what-the-moon-will-look-like-on-de-1816.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:00:00Z</news:publication_date>
+      <news:title>Latest Update: Moon phase today: What the Moon will look like on December 5, 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/trump-signs-order-renaming-san-bernardino-national-forest-after-j-1815.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T04:51:25Z</news:publication_date>
+      <news:title>Trump Signs Order Renaming San Bernardino National Forest After John Wayne</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/trump-names-un-ambassador-michael-waltz-as-next-white-house-press-1814.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:05:23Z</news:publication_date>
+      <news:title>Trump Names UN Ambassador Michael Waltz as Next White House Press Secretary</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-how-to-watch-man-united-vs-coventry-city-online-for-f-1813.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T05:00:00Z</news:publication_date>
+      <news:title>Tech Report: How to watch Man United vs. Coventry City online for free</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-amber-alert-issued-for-two-young-girls-last-seen-in-hami-1812.html</loc>
     <news:news>
       <news:publication>
@@ -4836,7 +5232,7 @@
         <news:name>Global News Desk</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-05T03:13:55Z</news:publication_date>
+      <news:publication_date>2026-12-05T05:28:36Z</news:publication_date>
       <news:title>Linux’s nearly 21-year-old Netfilter bug lets IPv6 traffic sneak past firewalls</news:title>
     </news:news>
   </url>
@@ -9214,7 +9610,7 @@
         <news:name>Global News Desk</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-05T03:13:55Z</news:publication_date>
+      <news:publication_date>2026-12-05T05:28:36Z</news:publication_date>
       <news:title>Beyond the semantic model: composable metrics for AI agents</news:title>
     </news:news>
   </url>
@@ -10602,402 +10998,6 @@
       </news:publication>
       <news:publication_date>2026-12-03T18:28:55Z</news:publication_date>
       <news:title>Toyota Could Walk Away From A Self-Driving Chip Its Suppliers Spent Millions Developing: Report</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/honda-adds-more-affordable-accord-models-for-2027-model-year-824.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:16:46Z</news:publication_date>
-      <news:title>Honda Adds More Affordable Accord Models for 2027 Model Year</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/hyundai-teases-major-design-changes-for-upcoming-santa-fe-facelif-823.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:39:33Z</news:publication_date>
-      <news:title>Hyundai Teases Major Design Changes for Upcoming Santa Fe Facelift</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-driven-1998-mercedes-benz-slk-is-aiming-for-the-bullseye-822.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:00:04Z</news:publication_date>
-      <news:title>Breaking: Driven: 1998 Mercedes-Benz SLK Is Aiming for the Bullseye</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/byd-reaffirms-hungary-ev-factory-but-production-slips-to-2027-821.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:31:39Z</news:publication_date>
-      <news:title>BYD reaffirms Hungary EV factory, but production slips to 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ecoflow-cyber-week-sale-offers-5kwh-titan-5000-station-at-3039-lo-820.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:00:00Z</news:publication_date>
-      <news:title>EcoFlow Cyber Week Sale offers 5kWh TITAN 5000 station at $3,039 low, Anker S4 4-cam kit + display $1,140 low,</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/bmw-just-gave-us-the-first-glimpse-at-the-newly-introduced-2028-x-819.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:17:03Z</news:publication_date>
-      <news:title>BMW Just Gave Us the First Glimpse at the Newly introduced 2028 X7 in a Surprising Way</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-geoff-keighley-teases-a-witcher-appearance-at-the-game-a-818.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:28:59Z</news:publication_date>
-      <news:title>Breaking: Geoff Keighley teases a Witcher appearance at The Game Awards</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/gta-6-has-interactions-that-only-happen-on-certain-holidays-817.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:30:19Z</news:publication_date>
-      <news:title>GTA 6 Has Interactions That Only Happen On Certain Holidays</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-zendaya-on-healthy-detachment-from-euphorias-final--816.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:30:10Z</news:publication_date>
-      <news:title>Latest Update: Zendaya On “Healthy Detachment” From ‘Euphoria’s Final Season &amp; Giving Up EP Credit: “It Was Be</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-52-episode-historical-masterpiece-with-120-million-vi-815.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:30:19Z</news:publication_date>
-      <news:title>Tech Report: 52-Episode Historical Masterpiece With 120 Million Viewers Is Officially Leaving Netflix</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/the-4-best-newly-introduced-shows-and-movies-streaming-this-week--813.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:00:00Z</news:publication_date>
-      <news:title>The 4 best newly introduced shows and movies streaming this week on Netflix, Apple TV, Hulu, Prime Video, and </news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/i-just-found-my-favorite-car-yet-in-gta-6-and-its-this-cuban-herm-812.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:44:34Z</news:publication_date>
-      <news:title>I just found my favorite car yet in GTA 6, and it's this Cuban Hermes throwback from GTA: Vice City</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/after-a-3-year-absence-kate-middleton-returns-to-diplomatic-recep-811.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:06:17Z</news:publication_date>
-      <news:title>After a 3-Year Absence, Kate Middleton Returns to Diplomatic Reception Wearing Sparkling Diamonds and Sapphire</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-90-day-fiancs-matilda-was-called-out-over-past-comm-810.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:50:21Z</news:publication_date>
-      <news:title>Industry News: 90 Day Fiancé’s Matilda Was Called Out Over Past Comments About Niles Moving To Ghana</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/richard-jenkins-to-headline-netflix-series-so-far-gone-809.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:00:00Z</news:publication_date>
-      <news:title>Richard Jenkins To Headline Netflix Series ‘So Far Gone’</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-dungeon-crawler-carl-wouldnt-exist-without-this-44--808.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:39:27Z</news:publication_date>
-      <news:title>Industry News: Dungeon Crawler Carl Wouldn’t Exist Without This 44-Year-Old Horror Book</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-german-ubisoft-employees-pen-scathing-open-letter-o-807.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:07:00Z</news:publication_date>
-      <news:title>Latest Update: German Ubisoft employees pen scathing open letter over the studio's RTO mandate, claiming staff</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/aap-rocky-tilda-swinton-diana-ross-join-matthieu-blazys-chanel-ro-806.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:08:15Z</news:publication_date>
-      <news:title>A$AP Rocky, Tilda Swinton, Diana Ross Join Matthieu Blazy’s Chanel Roman Holiday</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/jj-abrams-bad-robot-and-sony-pictures-developing-magic-castle-mov-805.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:15:00Z</news:publication_date>
-      <news:title>J.J. Abrams, Bad Robot And Sony Pictures Developing ‘Magic Castle’ Movie With Joe Cornish Penning Script</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-gta-6s-single-best-mission-is-a-ridiculous-ode-to-t-804.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:27:55Z</news:publication_date>
-      <news:title>Industry News: GTA 6’s Single Best Mission Is a Ridiculous Ode to the Greatest Fast and Furious Movie</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-lacey-chaberts-disney-world-movie-has-33-easter-eggs--803.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:14:27Z</news:publication_date>
-      <news:title>Tech Report: Lacey Chabert’s Disney World Movie Has 33 Easter Eggs. Two I Noticed After Watching (Again)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tom-hardys-r-rated-historical-thriller-is-8-episodes-of-flawless--802.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:00:20Z</news:publication_date>
-      <news:title>Tom Hardy's R-Rated Historical Thriller Is 8 Episodes Of Flawless TV</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ahmir-questlove-thompson-tariq-trotter-board-oscar-contender-flet-801.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:16:23Z</news:publication_date>
-      <news:title>Ahmir ‘Questlove’ Thompson, Tariq Trotter Board Oscar Contender ‘Fletcher Street’ As EPs; Documentary Mounts U</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/inside-the-dune-part-three-premiere-with-timothe-chalamet-and-zen-800.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:13:37Z</news:publication_date>
-      <news:title>Inside the Dune: Part Three Premiere With Timothée Chalamet and Zendaya</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/gta-6-how-to-improve-your-criminal-profile-fast-799.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:00:20Z</news:publication_date>
-      <news:title>GTA 6: How To Improve Your Criminal Profile Fast</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-all-makeup-magazine-locations-for-lucia-in-gta-6-798.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:52:15Z</news:publication_date>
-      <news:title>Breaking: All makeup magazine locations for Lucia in GTA 6</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/taylor-sheridans-yellowstone-prequel-star-officially-reveals-the--797.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:14:07Z</news:publication_date>
-      <news:title>Taylor Sheridan’s ‘Yellowstone’ Prequel Star Officially Reveals the “Painful” Truth Behind Her Role</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/this-was-the-year-non-studios-staked-their-claim-at-the-box-offic-796.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:30:00Z</news:publication_date>
-      <news:title>This Was the Year Non-Studios Staked Their Claim at the Box Office</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/the-best-gifts-for-readers-from-kindle-accessories-to-a-card-size-795.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:30:00Z</news:publication_date>
-      <news:title>The Best Gifts for Readers, From Kindle Accessories to a Card-Sized E-Reader</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/kennedy-drama-series-gets-netflix-release-date-first-look-photos-794.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:17:11Z</news:publication_date>
-      <news:title>‘Kennedy’ Drama Series Gets Netflix Release Date; First-Look Photos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ryan-goslings-sci-fi-epic-is-officially-named-the-best-movie-of-2-793.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:06:41Z</news:publication_date>
-      <news:title>Ryan Gosling's Sci-Fi Epic is Officially Named the Best Movie of 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/disneys-new-aladdin-series-delivers-the-sequel-fans-have-waited-3-792.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:08:00Z</news:publication_date>
-      <news:title>Disney’s New Aladdin Series Delivers The Sequel Fans Have Waited 34 Years For</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/teen-titans-creator-officially-debunked-a-long-running-dc-fan-the-791.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T18:47:23Z</news:publication_date>
-      <news:title>Teen Titans' Creator Officially Debunked A Long-Running DC Fan Theory</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/how-dropouts-mp3-turns-musical-comedy-into-its-own-cinematic-univ-790.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:00:00Z</news:publication_date>
-      <news:title>How Dropout’s ‘MP3’ Turns Musical Comedy Into Its Own Cinematic Universe with a Fake Video Countdown Show</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/the-game-awards-2026-all-the-confirmed-game-announcements-at-this-789.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:07:55Z</news:publication_date>
-      <news:title>The Game Awards 2026: All the Confirmed Game Announcements at This Year’s Show</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-hellraisers-pinhead-officially-returns-with-a-new-h-788.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T19:08:21Z</news:publication_date>
-      <news:title>Industry News: Hellraiser’s Pinhead Officially Returns With A New Horror Series In 2027</news:title>
     </news:news>
   </url>
 </urlset>

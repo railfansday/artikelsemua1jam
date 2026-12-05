@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I built 4 tiny npm packages for Indian developers</title>
+    <meta name="description" content="Every Indian developer rewrites the same utilities in every project: format rupees the Indian way (₹12,34,567, not ₹1,234,567), validate a PAN or GSTIN, bu">
+    <meta name="keywords" content="built, tiny, packages, indian, developers">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/i-built-4-tiny-npm-packages-for-indian-developers-1841.html">
+    <meta property="og:title" content="I built 4 tiny npm packages for Indian developers">
+    <meta property="og:description" content="Every Indian developer rewrites the same utilities in every project: format rupees the Indian way (₹12,34,567, not ₹1,234,567), validate a PAN or GSTIN, bu">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdtcm6mp336bbo7c4ox97.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/i-built-4-tiny-npm-packages-for-indian-developers-1841.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "I built 4 tiny npm packages for Indian developers", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdtcm6mp336bbo7c4ox97.png"], "datePublished": "2026-12-05T05:13:24", "dateModified": "2026-12-05T05:26:45.560641", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/i-built-4-tiny-npm-packages-for-indian-developers-1841.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "I built 4 tiny npm packages for Indian developers", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/i-built-4-tiny-npm-packages-for-indian-developers-1841.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding I built 4 tiny npm packages for Indian developers?", "acceptedAnswer": {"@type": "Answer", "text": "Every Indian developer rewrites the same utilities in every project: format rupees the Indian way (₹12,34,567, not ₹1,234,567), validate a PAN or GSTIN, build a UPI payment link, check if today is a gazetted holiday. I got tired of copying these snippets around, so I turned them into four small, zer"}}, {"@type": "Question", "name": "What are the key details about I built 4 tiny npm packages for Indian developers?", "acceptedAnswer": {"@type": "Answer", "text": "formatINR(1234567);            // ₹12,34,567.00\namountToWords(123456);         // One Lakh Twenty Three Thousand Four Hundred Fifty Six\namountToWords(123456, 'hi');   // एक लाख तेईस हज़ार चार सौ छप्पन\ncompactIndian(34000000);       // 3.4 Crore."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T05:13:24">
+    <meta property="article:modified_time" content="2026-12-05T05:26:45.560641">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="I built 4 tiny npm packages for Indian developers">
+    <meta name="twitter:description" content="Every Indian developer rewrites the same utilities in every project: format rupees the Indian way (₹12,34,567, not ₹1,234,567), validate a PAN or GSTIN, bu">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdtcm6mp336bbo7c4ox97.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>I built 4 tiny npm packages for Indian developers</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 2 min read (301 words, 📖 Standard, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=I built 4 tiny npm packages for Indian developers%20https://railfansday.github.io/artikelsemua1jam/artikel/i-built-4-tiny-npm-packages-for-indian-developers-1841.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=I built 4 tiny npm packages for Indian developers&url=https://railfansday.github.io/artikelsemua1jam/artikel/i-built-4-tiny-npm-packages-for-indian-developers-1841.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Every Indian developer rewrites the same utilities in every project: format rupees the Indian way (₹12,34,567, not ₹1,234,567), validate a PAN or GSTIN, build a UPI payment link, check if today is a gazetted holiday.</li><li style='margin-bottom:6px;'>formatINR(1234567);            // ₹12,34,567.00
+amountToWords(123456);         // One Lakh Twenty Three Thousand Four Hundred Fifty Six
+amountToWords(123456, 'hi');   // एक लाख तेईस हज़ार चार सौ छप्पन
+compactIndian(34000000);       // 3.4 Crore.</li><li style='margin-bottom:6px;'>Sources indicate that isValidGSTIN('27AAPFU0939F1ZV');  // true
+isValidGSTIN('27AAPFU0939F1Z5');  // false — checksum doesn't match
+isValidPAN('ABCPE1234F');         // true
+isValidAadhaar('234567890124');   // true (format + checksum only)
+It also covers IFSC, PIN codes, Indian mobile numbers (with normalisation), and UPI VPAs.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1841"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1841"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1841"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="I built 4 tiny npm packages for Indian developers" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdtcm6mp336bbo7c4ox97.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1841">Every Indian developer rewrites the same utilities in every project: format rupees the Indian way (₹12,34,567, not ₹1,234,567), validate a PAN or GSTIN, build a UPI payment link, check if today is a gazetted holiday. I got tired of copying these snippets around, so I turned them into four small, zero-dependency npm packages. They're all MIT licensed and live today.</p>
+<p>formatINR(1234567);            // ₹12,34,567.00
+amountToWords(123456);         // One Lakh Twenty Three Thousand Four Hundred Fifty Six
+amountToWords(123456, 'hi');   // एक लाख तेईस हज़ार चार सौ छप्पन
+compactIndian(34000000);       // 3.4 Crore.</p>
+<p id="sec-mid-1841">Sources indicate that isValidGSTIN('27AAPFU0939F1ZV');  // true
+isValidGSTIN('27AAPFU0939F1Z5');  // false — checksum doesn't match
+isValidPAN('ABCPE1234F');         // true
+isValidAadhaar('234567890124');   // true (format + checksum only)
+It also covers IFSC, PIN codes, Indian mobile numbers (with normalisation), and UPI VPAs. Note: Aadhaar validation is format/checksum only — it cannot confirm an Aadhaar number actually exists, and the README notes so clearly.</p>
+<p>buildUpiUri({ vpa: 'yourname@okhdfcbank', name: 'Your Shop', amount: 499, note: 'Order 42' });
+// upi://pay?pa=yourname%40okhdfcbank&amp;pn=Your%20Shop&amp;tn=Order%2042&amp;am=499&amp;cu=INR
+Pair it with any QR renderer (the README shows the qrcode package) and you have a working payment QR in a few lines.</p>
+<p id="sec-end-1841">isHoliday('2026-11-08');        // true (Diwali)
+nextHoliday('2026-12-05');      // { date: '2026-12-25', name: 'Christmas Day', ... }
+State holidays vary and festival dates can shift with moon sighting — the README is explicit about both, and contributions for state lists are welcome. Why four small packages? Because that's how utilities actually get used: you install the one you need, not a framework. Each package is zero-dependency, ships TypeScript types, and has tests (34 across the toolkit). They live in one monorepo so they stay consistent: https://github.com/manojchoudhary-dev/Bharat-ToolKit
+If you build for Indian customers, try one and tell me what's missing. Issues and PRs are welcome — there are good-first-issues labelled if you're looking for a first open-source contribution.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="the-nsa-says-move-to-post-quantum-encryption-now-i-tested-54-serv-888.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The NSA says move to post-quantum encryption now. I tested 54 services developers build on: 43 already have, GitHub and npm have not</a></li><li><a href="industry-news-offshore-wind-turbine-noise-made-some-tiny-ocean-al-553.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Offshore wind turbine noise made some tiny ocean algae grow faster, and scientists aren’t sure why</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/manojchoudhary-dev/i-built-4-tiny-npm-packages-for-indian-developers-1lhd" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="26-static-pages-one-python-build-what-actually-made-the-site-read-1842.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1842. 26 static pages, one Python build: what actually made t</a></div>
+        <div><a href="industry-news-integrating-a-face-editing-step-into-an-upload-pipe-1840.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1840. Industry News: Integrating a face-editing step into an  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="the-nsa-says-move-to-post-quantum-encryption-now-i-tested-54-serv-888.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #888. The NSA says move to post-quantum encryption now. I tested 54 services developers build on: 43 already have, GitHub and npm have not
+        </a>
+        
+        <a href="breaking-horror-games-on-steam-market-data-for-developers-2022-to-1792.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1792. Breaking: Horror games on Steam: market data for developers (2022 to 2025)
+        </a>
+        
+        <a href="ascms-eshkenazi-says-ai-built-on-bad-processes-and-data-wont-work-1624.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1624. ASCM’s Eshkenazi says AI built on bad processes and data won’t work
+        </a>
+        
+        <a href="latest-update-ive-been-trying-to-plan-my-apps-since-i-was-13-so-i-1568.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1568. Latest Update: I've been trying to plan my apps since I was 13, so I built the tool
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="where-are-the-jobs-winners-losers-by-industry-in-november-and-ove-1848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1848. Where Are the Jobs? Winners &amp; Losers by Industry in November and over the Years</a></li><li style="margin-bottom:5px;"><a href="fact-focus-a-look-at-trumps-misleading-claims-as-he-renews-calls--1847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1847. Fact Focus: A look at Trump’s misleading claims as he renews calls to build the Keystone XL pipeline</a></li><li style="margin-bottom:5px;"><a href="tech-report-i-nuovi-fumetti-bonelli-per-febbraio-2027-1846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1846. Tech Report: I nuovi fumetti Bonelli per febbraio 2027</a></li><li style="margin-bottom:5px;"><a href="perch-non-pu-essere-stato-stasi-chiara-poggi-lott-prima-di-essere-1845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1845. «Perché non può essere stato Stasi». Chiara Poggi lottò prima di essere uccisa: la reazione che smentisce i giudici. L’agonia e l’ora del delitto</a></li><li style="margin-bottom:5px;"><a href="ai-learned-everything-from-us-stop-blaming-it-for-killing-jobs-th-1844.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1844. AI Learned Everything From Us. Stop Blaming It for Killing Jobs, Thinking, and Creativity.</a></li><li style="margin-bottom:5px;"><a href="breaking-how-to-test-video-frame-sampling-for-missed-short-events-1843.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1843. Breaking: How to Test Video Frame Sampling for Missed Short Events</a></li><li style="margin-bottom:5px;"><a href="26-static-pages-one-python-build-what-actually-made-the-site-read-1842.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1842. 26 static pages, one Python build: what actually made the site readable by search engines and LLMs</a></li><li style="margin-bottom:5px;"><a href="i-built-4-tiny-npm-packages-for-indian-developers-1841.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1841. I built 4 tiny npm packages for Indian developers</a></li><li style="margin-bottom:5px;"><a href="industry-news-integrating-a-face-editing-step-into-an-upload-pipe-1840.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1840. Industry News: Integrating a face-editing step into an upload pipeline: timeouts, retries, idempotency and retention</a></li><li style="margin-bottom:5px;"><a href="industry-news-android-december-2026-patch-video-decoder-and-ims-r-1839.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1839. Industry News: Android December 2026 Patch: Video Decoder and IMS RCE Flaws, What to Do</a></li><li style="margin-bottom:5px;"><a href="tech-report-django4shell-cve-2026-124827-geodjango-rasterfield-rc-1838.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1838. Tech Report: Django4Shell (CVE-2026-124827): GeoDjango RasterField RCE, What to Do</a></li><li style="margin-bottom:5px;"><a href="gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1837. Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

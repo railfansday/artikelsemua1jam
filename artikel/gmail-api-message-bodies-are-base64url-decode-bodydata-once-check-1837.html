@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer</title>
+    <meta name="description" content="You call people.messages.get, walk payload.parts, find the text/plain part and get something like this:. Recent findings suggest that that data field trips">
+    <meta name="keywords" content="gmail, message, bodies, decode, body, data">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html">
+    <meta property="og:title" content="Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer">
+    <meta property="og:description" content="You call people.messages.get, walk payload.parts, find the text/plain part and get something like this:. Recent findings suggest that that data field trips">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fd855yjwd7zwi9nqt529z.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when forma", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fd855yjwd7zwi9nqt529z.png"], "datePublished": "2026-12-05T05:15:59", "dateModified": "2026-12-05T05:26:43.510697", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when forma", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Gmail API message bodies are Base64URL: decode body.data once, check it against ?", "acceptedAnswer": {"@type": "Answer", "text": "You call people.messages.get, walk payload.parts, find the text/plain part and get something like this:."}}, {"@type": "Question", "name": "What are the key details about Gmail API message bodies are Base64URL: decode body.data once, check it against ?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that that data field trips people up in three ways: it is Base64URL, not standard Base64; the size next to it counts bytes, not characters; and if you asked for format=RAW instead, you are looking at a different thing that may need a second decode. Here is how to handle all t"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T05:15:59">
+    <meta property="article:modified_time" content="2026-12-05T05:26:43.510697">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer">
+    <meta name="twitter:description" content="You call people.messages.get, walk payload.parts, find the text/plain part and get something like this:. Recent findings suggest that that data field trips">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fd855yjwd7zwi9nqt529z.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 5 min read (940 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer%20https://railfansday.github.io/artikelsemua1jam/artikel/gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer&url=https://railfansday.github.io/artikelsemua1jam/artikel/gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>You call people.messages.get, walk payload.parts, find the text/plain part and get something like this:.</li><li style='margin-bottom:6px;'>Recent findings suggest that that data field trips people up in three ways: it is Base64URL, not standard Base64; the size next to it counts bytes, not characters; and if you asked for format=RAW instead, you are looking at a different thing that may need a second decode.</li><li style='margin-bottom:6px;'>Sources indicate that google's reference for MessagePartBody describes data as "the body data of a MIME message part as a base64url encoded string" (people.messages.attachments reference, page last updated 24 Mar 2025, read 5 Dec 2026).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1837"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1837"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1837"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fd855yjwd7zwi9nqt529z.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1837">You call people.messages.get, walk payload.parts, find the text/plain part and get something like this:.</p>
+<p>Recent findings suggest that that data field trips people up in three ways: it is Base64URL, not standard Base64; the size next to it counts bytes, not characters; and if you asked for format=RAW instead, you are looking at a different thing that may need a second decode. Here is how to handle all three, with an example you can check by hand. (The message above is synthetic: made-up text, made-up order number, no real mailbox.).</p>
+<p>Sources indicate that google's reference for MessagePartBody describes data as "the body data of a MIME message part as a base64url encoded string" (people.messages.attachments reference, page last updated 24 Mar 2025, read 5 Dec 2026). Base64URL (RFC 4648 Â§5) uses - and _ where standard Base64 uses + and /.</p>
+<p>Our example string has an _ in it (...NzE_IPCf...). Here is what happens when you feed it to common decoders. We ran each of these while writing:.</p>
+<p>The Python error is worth understanding. Without validate=True, b64decode silently throws away characters outside the standard alphabet. It dropped the _, leaving 61 data characters, which can't be valid Base64. If the dropped characters had happened to leave a valid length, you would get wrong bytes and no error at all.</p>
+<p>Recent findings suggest that fix: use the URL-safe decoder, and don't assume the padding is there. Python's urlsafe_b64decode needs = padding, so add it defensively:.</p>
+<p>-len(s) % 4 is 0 when the length is already a multiple of 4, so this is safe either way.</p>
+<p>The same reference describes size as the "number of bytes for the message part data (encoding notwithstanding)". In other words: compare it with the length of the decoded bytes, not the Base64 string and not the decoded text.</p>
+<p>Input (illustrative, synthetic): the data string above, 64 characters, ending in ==.</p>
+<p>It has been revealed that we checked this three ways: Python urlsafe_b64decode (46 bytes), Node Buffer.from(s, "base64url") (46 bytes), and the decode function from base64decodetool.com's own base64.worker.js, run in Node. The site's decoder maps -â†’+ and _â†’/, pads with = to a multiple of 4, and returned the same 46 bytes and the same text, with or without the trailing ==.</p>
+<p id="sec-mid-1837">If len(raw) doesn't match size, suspect truncation in your own pipeline (a log line cut off, a DB column too short) before suspecting Gmail.</p>
+<p>Industry observers note that base64 gives you bytes. It says nothing about which character set those bytes are in. Read the part's Content-Type header from headers[] (for example text/plain; charset=ISO-8859-1) and decode with that, not with a hard-coded UTF-8.</p>
+<p>Industry observers note that A quick test: the Latin-1 bytes for CafÃ© au lait\r\n encode to Q2Fm6SBhdSBsYWl0DQo. Decoded as UTF-8 you get Cafï¿½ au lait. The byte E9 is Ã© in Latin-1 but invalid on its own in UTF-8.</p>
+<p>According to recent reports, with format=RAW, the message resource has a raw field: "the entire email message in an RFC 2822 formatted and base64url encoded string" (owners.messages reference, read 5 Dec 2026). Decoding it once gives you the whole message (headers, MIME boundaries and every part) in the form it travels over email. Each part keeps its own Content-Transfer-Encoding.</p>
+<p>Sources indicate that synthetic example: a raw string that starts RnJvbTog... decodes to:.</p>
+<p>See the =C3=A9? That's the second layer (quoted-printable). Don't hand-roll it. Let a MIME parser do it:.</p>
+<p>A useful habit: if a decoded Gmail payload still reveals =3D, =C3=A9, or another Base64 block under a Content-Transfer-Encoding: base64 header, you are holding raw MIME, not a part body.</p>
+<p>Industry observers note that spotting which one you have: a raw message starts with a header line. Some header names give a stable Base64 prefix: From: â†’ RnJvbTog, Received: â†’ UmVjZWl2ZWQ6, Delivered-To: â†’ RGVsaXZlcmVkLVRv. An HTML part body often starts PGh0 (
+5. Attachments: no data, an attachmentId instead
+For larger parts, body.data is empty and body.attachmentId is set. You then call messages.attachments.get, and the response is another MessagePartBody whose data is again Base64URL. Use the same gmail_b64() and the same size check, then write the bytes to disk. Never .decode() a PDF or image as text. How to use the tool for a quick manual check
+Open the URL-Safe Base64 tool. It opens on Decode Base64, with URL-Safe Format already switched on and Live Conversion enabled. Paste the data value into the input box. -, _ and missing = are all fine. Keep Character Set: UTF-8 for text parts. If you see "Output contains replacement characters", switch to Hexadecimal to look at the raw bytes (that's how you spot the Latin-1 E9 above). Use Copy or Download (.txt) to save the output. The tool runs in your browser, but still don't paste real customer mail or secrets into any web page. body.data and raw are Base64URL: use urlsafe_b64decode / Buffer.from(s, "base64url"), and pad defensively. body.size is a byte count: compare it with the decoded bytes. Decode text with the part's declared charset. format=RAW is raw MIME after one decode. Parse it, don't regex it. Base64 is an encoding, not encryption, and decoding proves nothing about who sent the mail. Tool: https://base64decodetool.com/url-safe/
+Disclosure: this tool is from Mind vs Drive, the team behind this blog.</p>
+<p>Sources indicate that for larger parts, body.data is empty and body.attachmentId is set. You then call messages.attachments.get, and the response is another MessagePartBody whose data is again Base64URL. Use the same gmail_b64() and the same size check, then write the bytes to disk. Never .decode() a PDF or image as text.</p>
+<p>Tool: https://base64decodetool.com/url-safe/.</p>
+<p id="sec-end-1837">Disclosure: this tool is from Mind vs Drive, the team behind this blog.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="twenty-one-capital-xxi-passes-metaplanet-as-second-largest-public-1783.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Twenty One Capital (XXI) Passes Metaplanet as Second-Largest Public Bitcoin Holder</a></li><li><a href="tech-report-the-numbers-game-england-on-the-brink-of-world-cup-sp-1222.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: The Numbers Game: England on the brink of World Cup spot in play-off second leg</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/mind_vsdrive_30e41cb9738/gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-it-against-bodysize-and-know-12fc" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-django4shell-cve-2026-124827-geodjango-rasterfield-rc-1838.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1838. Tech Report: Django4Shell (CVE-2026-124827): GeoDjango </a></div>
+        <div><a href="my-scheduled-ai-jobs-had-prompt-files-a-checkmark-in-the-log-and--1836.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1836. My scheduled AI jobs had prompt files, a checkmark in t &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-nvidia-ceo-huang-remarked-he-did-not-know-or-could-no-1801.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1801. Tech Report: Nvidia CEO Huang remarked he did not know or could not recall more than 200 times in private interview
+        </a>
+        
+        <a href="how-to-use-ai-to-check-packaging-print-orders-and-stop-printing-t-1793.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1793. How to Use AI to Check Packaging Print Orders and Stop Printing the Wrong Version
+        </a>
+        
+        <a href="breaking-horror-games-on-steam-market-data-for-developers-2022-to-1792.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1792. Breaking: Horror games on Steam: market data for developers (2022 to 2025)
+        </a>
+        
+        <a href="twenty-one-capital-xxi-passes-metaplanet-as-second-largest-public-1783.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1783. Twenty One Capital (XXI) Passes Metaplanet as Second-Largest Public Bitcoin Holder
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="where-are-the-jobs-winners-losers-by-industry-in-november-and-ove-1848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1848. Where Are the Jobs? Winners &amp; Losers by Industry in November and over the Years</a></li><li style="margin-bottom:5px;"><a href="fact-focus-a-look-at-trumps-misleading-claims-as-he-renews-calls--1847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1847. Fact Focus: A look at Trump’s misleading claims as he renews calls to build the Keystone XL pipeline</a></li><li style="margin-bottom:5px;"><a href="tech-report-i-nuovi-fumetti-bonelli-per-febbraio-2027-1846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1846. Tech Report: I nuovi fumetti Bonelli per febbraio 2027</a></li><li style="margin-bottom:5px;"><a href="perch-non-pu-essere-stato-stasi-chiara-poggi-lott-prima-di-essere-1845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1845. «Perché non può essere stato Stasi». Chiara Poggi lottò prima di essere uccisa: la reazione che smentisce i giudici. L’agonia e l’ora del delitto</a></li><li style="margin-bottom:5px;"><a href="ai-learned-everything-from-us-stop-blaming-it-for-killing-jobs-th-1844.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1844. AI Learned Everything From Us. Stop Blaming It for Killing Jobs, Thinking, and Creativity.</a></li><li style="margin-bottom:5px;"><a href="breaking-how-to-test-video-frame-sampling-for-missed-short-events-1843.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1843. Breaking: How to Test Video Frame Sampling for Missed Short Events</a></li><li style="margin-bottom:5px;"><a href="26-static-pages-one-python-build-what-actually-made-the-site-read-1842.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1842. 26 static pages, one Python build: what actually made the site readable by search engines and LLMs</a></li><li style="margin-bottom:5px;"><a href="i-built-4-tiny-npm-packages-for-indian-developers-1841.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1841. I built 4 tiny npm packages for Indian developers</a></li><li style="margin-bottom:5px;"><a href="industry-news-integrating-a-face-editing-step-into-an-upload-pipe-1840.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1840. Industry News: Integrating a face-editing step into an upload pipeline: timeouts, retries, idempotency and retention</a></li><li style="margin-bottom:5px;"><a href="industry-news-android-december-2026-patch-video-decoder-and-ims-r-1839.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1839. Industry News: Android December 2026 Patch: Video Decoder and IMS RCE Flaws, What to Do</a></li><li style="margin-bottom:5px;"><a href="tech-report-django4shell-cve-2026-124827-geodjango-rasterfield-rc-1838.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1838. Tech Report: Django4Shell (CVE-2026-124827): GeoDjango RasterField RCE, What to Do</a></li><li style="margin-bottom:5px;"><a href="gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1837. Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

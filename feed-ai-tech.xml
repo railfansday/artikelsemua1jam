@@ -4,8 +4,26 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Sat, 05 Dec 2026 03:13:52 -0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 05:28:32 -0000</lastBuildDate>
     
+            <item>
+                <title>AI Learned Everything From Us. Stop Blaming It for Killing Jobs, Thinking, and Creativity.</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/ai-learned-everything-from-us-stop-blaming-it-for-killing-jobs-th-1844.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/ai-learned-everything-from-us-stop-blaming-it-for-killing-jobs-th-1844.html</guid>
+                <description>TL;DR: Four years into the ChatGPT era, the internet blames AI for lost jobs and for slop that passes as thinking. The verdict comes too early: Yale and Stanford haven't found economy-wide job loss, and electricity needed four decades to show up in factory productivity. AI learne...</description>
+            </item>
+            <item>
+                <title>My scheduled AI jobs had prompt files, a checkmark in the log, and zero runs</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/my-scheduled-ai-jobs-had-prompt-files-a-checkmark-in-the-log-and--1836.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/my-scheduled-ai-jobs-had-prompt-files-a-checkmark-in-the-log-and--1836.html</guid>
+                <description>I run the operations side of a small solo project with scheduled AI agents. One wakes up every morning and checks error counts. One runs a weekly business review. One drafts content twice a week. One watches competitors once a week. Each of them is a prompt file in a folder, and ...</description>
+            </item>
+            <item>
+                <title>Latest Update: AI helps doctors detect stage 1 lung cancer missed in a routine chest X-ray report</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-ai-helps-doctors-detect-stage-1-lung-cancer-missed--1833.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-ai-helps-doctors-detect-stage-1-lung-cancer-missed--1833.html</guid>
+                <description>An AI second read of a routine chest X-ray helped doctors in Ohio find one case of stage 1 lung cancer. The software flagged a nodule the initial radiology report did not mention, a specialist reviewed the finding, and clinical follow-up led to the diagnosis. The Radiological Soc...</description>
+            </item>
             <item>
                 <title>Crashtral 1,5B và kiến trúc Armadillo: Cách Mistral AI thay thế bộ giải FE 24 giờ bằng suy diễn 6 phút</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/crashtral-15b-v-kin-trc-armadillo-cch-mistral-ai-thay-th-b-gii-fe-1795.html</link>
@@ -77,24 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/ai-is-changing-college-applications-advisors-must-keep-students-a-1661.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/ai-is-changing-college-applications-advisors-must-keep-students-a-1661.html</guid>
                 <description>Margaret Baudinet is CEO of College Solutions. As a mom of quintuplets, she brings empathy to families as they seek the best value college. Recent findings suggest that ​My three-year-old likes apple juice with ice. Or she did. Apparently, we have moved on to cold apple juice wit...</description>
-            </item>
-            <item>
-                <title>Tech Report: Agentic AI in retail: How retailers can find opportunity in uncertainty</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-agentic-ai-in-retail-how-retailers-can-find-opportuni-1656.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-agentic-ai-in-retail-how-retailers-can-find-opportuni-1656.html</guid>
-                <description>One year. Three. Five. Analysts and industry experts are busy predicting how promptly agentic commerce will scale and when it will become a mainstream part of the consumer shopping experience. But by focusing on future milestones of agentic commerce, such as when consumers will d...</description>
-            </item>
-            <item>
-                <title>Breaking: AI Combines Histology and Transcriptomics to Uncover Hidden Tumor Features</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-ai-combines-histology-and-transcriptomics-to-uncover-hid-1655.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-ai-combines-histology-and-transcriptomics-to-uncover-hid-1655.html</guid>
-                <description>Recent findings suggest that A tumor can harbor sharply different biological worlds just a short distance apart. A upcoming artificial intelligence model is helping researchers distinguish those worlds by combining what tissue looks like with what its genes are doing, revealing p...</description>
-            </item>
-            <item>
-                <title>Tech Report: Fabric Acquires PlushCare to Accelerate Its Physician-Led, AI-Native Care Model</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-fabric-acquires-plushcare-to-accelerate-its-physician-1653.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-fabric-acquires-plushcare-to-accelerate-its-physician-1653.html</guid>
-                <description>The transaction combines Fabric's AI-native care and reach across more than 100 million lives with PlushCare's physician-led primary care, in a model built to lower the total cost of care. In a recent development, NEW YORK, Dec. 4, 2026 /PRNewswire/ -- Fabric today revealed that ...</description>
             </item>
 </channel>
 </rss>

@@ -4,8 +4,20 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Sat, 05 Dec 2026 00:45:46 -0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 03:13:52 -0000</lastBuildDate>
     
+            <item>
+                <title>Crashtral 1,5B và kiến trúc Armadillo: Cách Mistral AI thay thế bộ giải FE 24 giờ bằng suy diễn 6 phút</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/crashtral-15b-v-kin-trc-armadillo-cch-mistral-ai-thay-th-b-gii-fe-1795.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/crashtral-15b-v-kin-trc-armadillo-cch-mistral-ai-thay-th-b-gii-fe-1795.html</guid>
+                <description>It has been revealed that ngày 4/12/2026, Mistral AI chính thức trình làng Mistral Crash Dynamics (Crashtral), mô hình nền tảng vật lý đầu tiên của hãng với quy mô 1,5 tỷ tham số. Gia nhập hệ sinh thái Forged cùng Timestral và Clipstral, Crashtral giải quyết bài toán dự báo biến ...</description>
+            </item>
+            <item>
+                <title>How to Use AI to Check Packaging Print Orders and Stop Printing the Wrong Version</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/how-to-use-ai-to-check-packaging-print-orders-and-stop-printing-t-1793.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/how-to-use-ai-to-check-packaging-print-orders-and-stop-printing-t-1793.html</guid>
+                <description>It has been revealed that in this fictional example, Hanh runs a folding-carton print shop in Binh Duong, Vietnam. A customer sends a revision over Zalo after the delivery truck has already been booked. The customer approves the newly introduced artwork, but the Excel work order ...</description>
+            </item>
             <item>
                 <title>Docusign’s AI Reads Signed Contracts to Find Missed Savings</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/docusigns-ai-reads-signed-contracts-to-find-missed-savings-1744.html</link>
@@ -83,18 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-fabric-acquires-plushcare-to-accelerate-its-physician-1653.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-fabric-acquires-plushcare-to-accelerate-its-physician-1653.html</guid>
                 <description>The transaction combines Fabric's AI-native care and reach across more than 100 million lives with PlushCare's physician-led primary care, in a model built to lower the total cost of care. In a recent development, NEW YORK, Dec. 4, 2026 /PRNewswire/ -- Fabric today revealed that ...</description>
-            </item>
-            <item>
-                <title>Anthropic (ANT) Stock Rises 8% to Record Close Before Nasdaq 100 Entry</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/anthropic-ant-stock-rises-8-to-record-close-before-nasdaq-100-ent-1651.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/anthropic-ant-stock-rises-8-to-record-close-before-nasdaq-100-ent-1651.html</guid>
-                <description>Anthropic (ANT) stock closed at a record $121.04 on Thursday, up 8.28% on the day. That is 46% above its $83 IPO price from just two weeks ago. Recent findings suggest that the stock has now risen six sessions in a row. It traded between $115.50 and $123.20 on Thursday, and its m...</description>
-            </item>
-            <item>
-                <title>OpenAI Revenue Stalls at $50 Billion, Well Short of $70 Billion Investor Target</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/openai-revenue-stalls-at-50-billion-well-short-of-70-billion-inve-1643.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/openai-revenue-stalls-at-50-billion-well-short-of-70-billion-inve-1643.html</guid>
-                <description>OpenAI’s flat revenue is the headline, but the gap between its own targets is just as telling. The Wall Street Journal reported that the $50 billion run rate is nearly 20% below the organization’s internal outlook. Working backwards, that implies an internal target of roughly $62...</description>
             </item>
 </channel>
 </rss>

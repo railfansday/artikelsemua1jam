@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designing Fault-Tolerant Webhook Delivery: Signature Verification, Jittered Backoff, Idempotency, and Dead-Letter Queues</title>
+    <meta name="description" content="Webhooks look simple on paper: an event happens in System A, and an HTTP POST lands at a URL in System B. Under production traffic, though, the public inte">
+    <meta name="keywords" content="designing, fault, tolerant, webhook, delivery, signature">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/designing-fault-tolerant-webhook-delivery-signature-verification--1797.html">
+    <meta property="og:title" content="Designing Fault-Tolerant Webhook Delivery: Signature Verification, Jittered Backoff, Idempotency, and Dead-Letter Queues">
+    <meta property="og:description" content="Webhooks look simple on paper: an event happens in System A, and an HTTP POST lands at a URL in System B. Under production traffic, though, the public inte">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmjbn637tpmq8kzkxq3en.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/designing-fault-tolerant-webhook-delivery-signature-verification--1797.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Designing Fault-Tolerant Webhook Delivery: Signature Verification, Jittered Backoff, Idempotency, and Dead-Let", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmjbn637tpmq8kzkxq3en.png"], "datePublished": "2026-12-05T03:02:04", "dateModified": "2026-12-05T03:12:15.526528", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/designing-fault-tolerant-webhook-delivery-signature-verification--1797.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Designing Fault-Tolerant Webhook Delivery: Signature Verification, Jittered Backoff, Idempotency, and Dead-Let", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/designing-fault-tolerant-webhook-delivery-signature-verification--1797.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Designing Fault-Tolerant Webhook Delivery: Signature Verification, Jittered Back?", "acceptedAnswer": {"@type": "Answer", "text": "Webhooks look simple on paper: an event happens in System A, and an HTTP POST lands at a URL in System B. Under production traffic, though, the public internet adds packet loss, connection resets, DNS stalls, gateway timeouts, clock drift, and duplicate deliveries, and the receiving system adds data"}}, {"@type": "Question", "name": "What are the key details about Designing Fault-Tolerant Webhook Delivery: Signature Verification, Jittered Back?", "acceptedAnswer": {"@type": "Answer", "text": "A production-grade webhook architecture combines five things: authentic ingress verification, fast durable acceptance, jittered exponential backoff, atomic idempotency, and quarantined dead-letter recovery. This article is an engineering blueprint for senders and receivers that survive partial outag"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T03:02:04">
+    <meta property="article:modified_time" content="2026-12-05T03:12:15.526528">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Designing Fault-Tolerant Webhook Delivery: Signature Verification, Jittered Backoff, Idempotency, and Dead-Letter Queues">
+    <meta name="twitter:description" content="Webhooks look simple on paper: an event happens in System A, and an HTTP POST lands at a URL in System B. Under production traffic, though, the public inte">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmjbn637tpmq8kzkxq3en.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Designing Fault-Tolerant Webhook Delivery: Signature Verification, Jittered Backoff, Idempotency, and Dead-Letter Queues</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 9 min read (1864 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Designing Fault-Tolerant Webhook Delivery: Signature Verification, Jittered Backoff, Idempotency, and Dead-Letter Queues%20https://railfansday.github.io/artikelsemua1jam/artikel/designing-fault-tolerant-webhook-delivery-signature-verification--1797.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Designing Fault-Tolerant Webhook Delivery: Signature Verification, Jittered Backoff, Idempotency, and Dead-Letter Queues&url=https://railfansday.github.io/artikelsemua1jam/artikel/designing-fault-tolerant-webhook-delivery-signature-verification--1797.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Webhooks look simple on paper: an event happens in System A, and an HTTP POST lands at a URL in System B.</li><li style='margin-bottom:6px;'>A production-grade webhook architecture combines five things: authentic ingress verification, fast durable acceptance, jittered exponential backoff, atomic idempotency, and quarantined dead-letter recovery.</li><li style='margin-bottom:6px;'>Recent findings suggest that most webhook failures come from conflating transport acknowledgment with business completion.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1797"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1797"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1797"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Designing Fault-Tolerant Webhook Delivery: Signature Verification, Jittered Backoff, Idempotency, and Dead-Letter Queues" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmjbn637tpmq8kzkxq3en.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1797">Webhooks look simple on paper: an event happens in System A, and an HTTP POST lands at a URL in System B. Under production traffic, though, the public internet adds packet loss, connection resets, DNS stalls, gateway timeouts, clock drift, and duplicate deliveries, and the receiving system adds database contention. Treating webhook delivery as a fire-and-forget HTTP call leads to silent data loss, double side effects, or retry storms that knock over services that were otherwise healthy.</p>
+<p>A production-grade webhook architecture combines five things: authentic ingress verification, fast durable acceptance, jittered exponential backoff, atomic idempotency, and quarantined dead-letter recovery. This article is an engineering blueprint for senders and receivers that survive partial outages and hostile traffic. Provider behavior cited below was checked against public documentation and vendor write-ups in December 2026. It changes over time, so confirm it against each provider’s current docs before relying on it.</p>
+<p>Recent findings suggest that most webhook failures come from conflating transport acknowledgment with business completion. A receiver that runs slow migrations, calls third-party APIs, or waits on distributed locks before returning 200 risks blowing past the sender’s timeout. Those timeouts are short. GitHub expects a 2xx within 10 seconds, Shopify documents a 5-second limit for the whole request, and Slack’s Events API expects a response within 3 seconds. Stripe doesn’t publish a fixed timeout. It tells receivers to return a 2xx rapidly, before any complex logic.</p>
+<p>When a sender times out, or a reverse proxy returns 502, 503, or 504, the sender treats the delivery as failed and may schedule a retry. The receiver may in fact have already started or finished processing the payload.</p>
+<p>According to recent reports, equally damaging are synchronized retries. Suppose 50,000 deliveries fail during a 60-second database failover and every worker retries on the same deterministic schedule (10s, 20s, 40s, 80s). Each retry wave then hits the recovering database at the same instant. Without randomized jitter and bounded retry budgets, retries amplify outages instead of healing them.</p>
+<p>Provider behavior varies widely, which is why a receiver should never assume one sender’s retry semantics apply to another.</p>
+<p>It has been revealed that two practical consequences follow. If you shed load with a 503, Stripe and Slack will retry but GitHub will not, so you need your own redelivery process after an outage. And your acknowledgment target should sit well below the shortest timeout among the providers you receive from.</p>
+<p>Industry observers note that every webhook endpoint sits on the public internet and must treat all input as untrusted. Signature verification belongs at the very front of the ingress pipeline, before JSON parsing changes formatting, before enqueuing, and before any business logic runs.</p>
+<p>HMAC-SHA256 schemes compute a message authentication code over the exact bytes received. Stripe’s Stripe-Signature header (t=,v1=) signs the string ., and many other providers follow similar patterns. Stripe’s documentation states that signature verification requires the raw request body and that any manipulation of it causes verification to fail. Parsing JSON and calling JSON.stringify afterward can reorder keys, change whitespace, or alter number formatting, which breaks valid signatures. In Express, mount the raw-body parser only on the webhook route, before any global express.json().</p>
+<p>Compare digests with a constant-time primitive (crypto.timingSafeEqual in Node.js, hmac.compare_digest in Python) rather than === or ==. Ordinary string comparison can return as soon as it finds a differing byte, which leaks timing information. In Node.js, timingSafeEqual throws if the two buffers have different lengths, so check lengths first, as the example below does.</p>
+<p>Industry observers note that A valid HMAC proves authenticity and integrity at signing time, not freshness. Including a Unix timestamp in the signed string binds the payload to a time window, so a captured request stops working once it ages out. Stripe’s official libraries default to a 5-minute tolerance, and other providers, such as Messari, recommend the same. Stripe also advises keeping server clocks synchronized with NTP. If verification fails on timestamp, fix the clock rather than widening the window or disabling the check.</p>
+<p>Verify inside the request handler, not after a queue. If you store the raw body and verify later, the tolerance check measures the age at that later moment and will reject legitimate events.</p>
+<p>It has been revealed that note that a timestamp window shortens the replay window but does not close it. Within the window, a replayed request still carries a valid signature, so idempotency (Section 4) is what finally neutralizes replays. For high-value transitions such as capturing payments, issuing refunds, or provisioning access, treat the webhook as an event notification and fetch the authoritative state from the provider’s API with your own credentials before executing irreversible side effects.</p>
+<p>Sources indicate that keep signing secrets in a dedicated secrets manager and rotate them periodically, or immediately after suspected exposure. During rotation, configure the verifier to accept both the new and the outgoing secret for a grace period so in-flight retries signed with the old key still succeed. The Standard Webhooks specification supports this directly: its webhook-signature header can carry several space-separated signatures, so a sender can sign with both keys during a rotation. Standard Webhooks also defines webhook-id and webhook-timestamp headers, which gives you a ready-made deduplication key and a signed timestamp. For senders who need to sign HTTP requests more generally, RFC 9421 (HTTP Message Signatures) is the IETF standard.</p>
+<p>Sources indicate that keep in mind that many senders, Stripe included, treat any non-2xx response as a failed delivery and may retry it. A 401 for a bad signature is the correct response, but don’t assume it stops retries.</p>
+<p>A resilient sender treats delivery as an asynchronous background job backed by persistent storage. Once an internal domain event is committed, a delivery worker makes an outbound HTTP POST with strict connect and read timeouts. A per-attempt timeout of roughly 5–15 seconds is typical. Svix, for example, uses 15 seconds.</p>
+<p id="sec-mid-1797">Industry observers note that the receiver side mirrors this. Verify the signature, write the event durably (a database row or a queue message), return 2xx, and process in the background. The durable write has to happen before the acknowledgment, and it has to finish within the sender’s deadline. Because the work now continues after the 200, the receiver needs its own internal retry and dead-letter handling. The sender can no longer rescue you once it has been told the event was received.</p>
+<p>Not every non-2xx status deserves the same treatment. The exact policy is a design choice, and providers differ, but a sound default looks like this:.</p>
+<p>Plain capped exponential backoff computes delay = min(maxDelay, baseDelay * 2^attempt). When many events fail together, every worker computes the same delay, so retries stay synchronized. AWS’s well-known analysis of jitter (Marc Brooker’s Exponential Backoff And Jitter) describes the standard fix: full jitter sleeps for a random time in [0, min(maxDelay, baseDelay * 2^attempt)]. In AWS’s simulations, jittered approaches cut both total work and completion time substantially compared with un-jittered backoff. Of the variants they tested, “equal jitter” did slightly more work than full jitter and took much longer. “Decorrelated jitter,” which grows the upper bound from the previous random value, used somewhat more calls than full jitter but was comparable overall. AWS found the choice between full and decorrelated less clear-cut, and both are sound defaults.</p>
+<p>In a recent development, one caveat: full jitter can occasionally produce a near-zero delay. If that matters for your downstream, use equal or decorrelated jitter, or add a minimum delay floor.</p>
+<p>Every delivery job also needs a maximum retry ceiling. Real-world budgets range from about 8 attempts over roughly 27 hours (Svix) to retries over up to 3 days (Stripe live mode). Choose a window that matches your customers’ realistic outage durations. A 20-minute window means an endpoint that’s down over lunch loses events, while a multi-day window covers a long weekend. Unbounded retries consume queue slots, compute, and egress on endpoints that will never recover.</p>
+<p>In a recent development, this example requires Python 3.10+ for the int | None syntax. With the defaults shown (5-second base, 8 attempts, 1-hour cap), the worst-case total wait across all retries is about 21 minutes (5+10+20+…+640 seconds), and the expected total is roughly half that because of jitter. For a retry window measured in hours or days, raise base_delay_seconds and max_attempts accordingly.</p>
+<p>Sources indicate that backoff protects a struggling receiver only if the sender also limits concurrency. Cap in-flight deliveries per endpoint so one slow customer can’t occupy the workers that serve everyone else. After a sustained run of failures, suspend the endpoint, notify its owner, and keep the undelivered messages so they can be replayed. Svix, for example, disables endpoints that fail continuously for five days.</p>
+<p>Even with careful retry scheduling, at-least-once delivery means duplicates will arrive. A consumer can receive the same event_id twice because an earlier 200 OK was lost in transit, because a worker crashed after committing state but before replying, or because an operator replayed a batch from a dead-letter queue. Deduplicate on the provider’s stable event identifier, such as Stripe’s event ID or the webhook-id header in the Standard Webhooks scheme.</p>
+<p>Sources indicate that A naive SELECT followed by INSERT has a race: two workers processing duplicate deliveries can both see “not processed” and both apply the side effect. Instead, persist a webhook receipt keyed by a unique event_id inside the same database transaction that applies the state change. If the receipt insert hits a unique-key conflict, skip the duplicate side effect and return 200 OK so the sender stops retrying. If the process crashes before commit, the receipt and the business write roll back together, so the next retry is processed normally.</p>
+<p>It has been revealed that idempotency gives you effectively-once side effects per event_id. It does not guarantee chronological arrival. A subscription.updated event can arrive before the subscription.created that preceded it. Guard mutable aggregates with monotonic version numbers, sequence counters, or state-machine transition checks so stale updates never overwrite newer state. Where ordering is critical, you can also treat the webhook as a trigger to re-fetch current state from the provider’s API instead of trusting the payload.</p>
+<p>In a recent development, when a delivery exhausts its retry budget or hits a non-retryable failure, move the full envelope into a Dead-Letter Queue (DLQ). The envelope should hold the raw payload, original headers, attempt count, last error code and message, and failure timestamp.</p>
+<p>The version guard below uses an upsert, so an order.paid event that arrives before the order row exists still creates it. A plain UPDATE ... WHERE version &lt; $2 would match zero rows in that case and the event would be silently lost.</p>
+<p>Industry observers note that reliable webhook systems are easy to debug when every hop emits structured telemetry correlated by event_id and delivery_id. Track:.</p>
+<p>Recent findings suggest that if you receive webhooks, also graph the gap between the signed timestamp and receipt time. A steady offset points to clock drift, while a gap that grows with load points to verification happening behind a queue or a slow body parser. Never log signing secrets, authorization tokens, or sensitive customer payment fields.</p>
+<p>Before shipping a webhook integration or delivery platform, verify these controls:.</p>
+<p id="sec-end-1797">Originally published at https://instawebhook.com/blog/designing-fault-tolerant-webhook-delivery-signature-verification-jittered-backof.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="trucking-rail-and-intermodal-groups-back-permitting-reform-bill-a-660.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Trucking, rail and intermodal groups back permitting reform bill awaiting Trump signature</a></li><li><a href="support-mail-dns-drift-separating-intended-state-convergence-from-1727.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Support Mail DNS Drift: Separating Intended State Convergence From Delivery Evidence</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/instawebhook/designing-fault-tolerant-webhook-delivery-signature-verification-jittered-backoff-idempotency-32la" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="ue-gb-e-nato-esortano-mosca-ad-avviare-i-negoziati-senza-indugi-r-1798.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1798. Ue-Gb e Nato esortano Mosca ad avviare i negoziati &quot;sen</a></div>
+        <div><a href="mirror-your-android-phone-to-your-laptop-with-scrcpy-free-no-root-1796.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1796. Mirror Your Android Phone to Your Laptop with Scrcpy (F &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="support-mail-dns-drift-separating-intended-state-convergence-from-1727.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1727. Support Mail DNS Drift: Separating Intended State Convergence From Delivery Evidence
+        </a>
+        
+        <a href="what-benefits-come-with-dashpass-2026-grocery-delivery-lyft-go-me-1292.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1292. What Benefits Come with DashPass? (2026): Grocery Delivery, Lyft Go membership, and Reservations Explained by Expert Consumers
+        </a>
+        
+        <a href="i-hoarded-200-ai-bookmarks-half-of-them-are-dead-links-now-1041.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1041. I hoarded 200 AI bookmarks. Half of them are dead links now.
+        </a>
+        
+        <a href="breaking-sustainability-partners-begins-delivery-of-130-electric--1020.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1020. Breaking: Sustainability Partners Begins Delivery of 130 Electric Vehicles Ordered by Latest Mexico DOT
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-amber-alert-issued-for-two-young-girls-last-seen-in-hami-1812.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1812. Breaking: Amber Alert issued for two young girls last seen in Hamilton, police searching for woman</a></li><li style="margin-bottom:5px;"><a href="pei-veteran-left-with-questions-after-veterans-affairs-u-turn-1811.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1811. P.E.I. veteran left with questions after Veterans Affairs U-turn</a></li><li style="margin-bottom:5px;"><a href="back-in-the-race-dodge-debuts-latest-2027-dodge-charger-srt-nasca-1810.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1810. Back in the Race: Dodge Debuts Latest 2027 Dodge Charger SRT NASCAR Cup Series Car</a></li><li style="margin-bottom:5px;"><a href="breaking-art-tweak-richard-orlinskis-playable-padel-court-artwork-1809.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1809. Breaking: ART TWEAK: Richard Orlinski&#x27;s Playable Padel Court Artwork on Lincoln Road, in collaboration with Padel X</a></li><li style="margin-bottom:5px;"><a href="everest-group-ltd-notice-of-december-28-2026-application-deadline-1808.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1808. Everest Group, Ltd. Notice of December 28, 2026 Application Deadline for Class Action Lawsuit - Contact Lewis Kahn, Esq. at Kahn Swick &amp; Foti, LLC, Before Application Deadline</a></li><li style="margin-bottom:5px;"><a href="medline-mdln-investors-kahn-swick-foti-alerts-shareholders-to-cla-1807.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1807. Medline (MDLN) Investors: Kahn Swick &amp; Foti Alerts Shareholders to Class Action -- Lead Plaintiff Deadline January 25, 2027</a></li><li style="margin-bottom:5px;"><a href="latest-update-alibaba-group-holding-limited-notice-of-january-19--1806.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1806. Latest Update: Alibaba Group Holding Limited Notice of January 19, 2027 Application Deadline for Class Action Lawsuit - Contact Lewis Kahn, Esq. at Kahn Swick &amp; Foti, LLC, Before Application Deadline</a></li><li style="margin-bottom:5px;"><a href="breaking-tripcom-tcom-investors-kahn-swick-foti-alerts-shareholde-1805.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1805. Breaking: Trip.com (TCOM) Investors: Kahn Swick &amp; Foti Alerts Shareholders to Class Action -- Lead Plaintiff Deadline January 29, 2027</a></li><li style="margin-bottom:5px;"><a href="bloom-energy-investigation-initiated-kahn-swick-foti-llc-investig-1804.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1804. Bloom Energy Investigation Initiated: Kahn Swick &amp; Foti, LLC Investigates the Officers and Directors of Bloom Energy Corporation - BE</a></li><li style="margin-bottom:5px;"><a href="gildan-activewear-inc-securities-fraud-class-actions-result-of-al-1803.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1803. Gildan Activewear Inc. Securities Fraud Class Actions Result of Alleged Channel Stuffing and 18.7% Stock Decline - Investors may Contact Lewis Kahn, Esq., at Kahn Swick &amp; Foti, LLC</a></li><li style="margin-bottom:5px;"><a href="fervo-energy-frvo-ipo-investors-kahn-swick-foti-alerts-shareholde-1802.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1802. Fervo Energy (FRVO) IPO Investors: Kahn Swick &amp; Foti Alerts Shareholders to Class Action -- Lead Plaintiff Deadline January 19, 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-nvidia-ceo-huang-remarked-he-did-not-know-or-could-no-1801.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1801. Tech Report: Nvidia CEO Huang remarked he did not know or could not recall more than 200 times in private interview</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

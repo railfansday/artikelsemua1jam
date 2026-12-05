@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepEval in CI: Judge Costs and Flaky Merge Gates</title>
+    <meta name="description" content="According to recent reports, we want prompt regressions to fail before customers discover them. The difficult part is not invoking an evaluator from CI. It">
+    <meta name="keywords" content="deepeval, judge, costs, flaky, merge, gates">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/deepeval-in-ci-judge-costs-and-flaky-merge-gates-1731.html">
+    <meta property="og:title" content="DeepEval in CI: Judge Costs and Flaky Merge Gates">
+    <meta property="og:description" content="According to recent reports, we want prompt regressions to fail before customers discover them. The difficult part is not invoking an evaluator from CI. It">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F57f3p69ken58k6zuzex5.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/deepeval-in-ci-judge-costs-and-flaky-merge-gates-1731.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "DeepEval in CI: Judge Costs and Flaky Merge Gates", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F57f3p69ken58k6zuzex5.png"], "datePublished": "2026-12-05T00:36:38", "dateModified": "2026-12-05T00:43:53.784729", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/deepeval-in-ci-judge-costs-and-flaky-merge-gates-1731.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "DeepEval in CI: Judge Costs and Flaky Merge Gates", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/deepeval-in-ci-judge-costs-and-flaky-merge-gates-1731.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding DeepEval in CI: Judge Costs and Flaky Merge Gates?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, we want prompt regressions to fail before customers discover them. The difficult part is not invoking an evaluator from CI. It is deciding whether a red build means the application regressed, the judge changed its mind, or the provider throttled the runner."}}, {"@type": "Question", "name": "What are the key details about DeepEval in CI: Judge Costs and Flaky Merge Gates?", "acceptedAnswer": {"@type": "Answer", "text": "DeepEval fits pytest workflows, but judge cost and score stability remain unmeasured; keep judge-backed checks advisory until calibrated."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T00:36:38">
+    <meta property="article:modified_time" content="2026-12-05T00:43:53.784729">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DeepEval in CI: Judge Costs and Flaky Merge Gates">
+    <meta name="twitter:description" content="According to recent reports, we want prompt regressions to fail before customers discover them. The difficult part is not invoking an evaluator from CI. It">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F57f3p69ken58k6zuzex5.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>DeepEval in CI: Judge Costs and Flaky Merge Gates</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 9 min read (1712 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=DeepEval in CI: Judge Costs and Flaky Merge Gates%20https://railfansday.github.io/artikelsemua1jam/artikel/deepeval-in-ci-judge-costs-and-flaky-merge-gates-1731.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=DeepEval in CI: Judge Costs and Flaky Merge Gates&url=https://railfansday.github.io/artikelsemua1jam/artikel/deepeval-in-ci-judge-costs-and-flaky-merge-gates-1731.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, we want prompt regressions to fail before customers discover them.</li><li style='margin-bottom:6px;'>DeepEval fits pytest workflows, but judge cost and score stability remain unmeasured; keep judge-backed checks advisory until calibrated.</li><li style='margin-bottom:6px;'>Recent findings suggest that deepEval is attractive because it puts LLM evaluation inside a familiar Python testing workflow.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1731"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1731"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1731"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="DeepEval in CI: Judge Costs and Flaky Merge Gates" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F57f3p69ken58k6zuzex5.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1731">According to recent reports, we want prompt regressions to fail before customers discover them. The difficult part is not invoking an evaluator from CI. It is deciding whether a red build means the application regressed, the judge changed its mind, or the provider throttled the runner.</p>
+<p>Harness first, merge gate later.</p>
+<p>DeepEval fits pytest workflows, but judge cost and score stability remain unmeasured; keep judge-backed checks advisory until calibrated.</p>
+<p>Recent findings suggest that deepEval is attractive because it puts LLM evaluation inside a familiar Python testing workflow. We can construct an LLMTestCase, attach metrics, and call assert_test() from a pytest test. The execution entry point is deepeval test run. Existing fixtures can supply retrieval context, reference answers, and application clients without introducing another configuration language.</p>
+<p>It has been revealed that underneath that convenient interface, the judge-backed metrics remain model workloads. A score is not a deterministic unit-test assertion simply because pytest displays it.</p>
+<p>Industry observers note that our scope needs to be explicit: this is a source-verified integration review and worked example, not a completed deployment benchmark. We did not execute a compatible DeepEval installation or paid judge calls for this review. We therefore have no measured token counts, score variance, installation success rate, or load-test results to present. The commands below reproduce the documented workflow; the cost and reliability calculations are labeled assumptions.</p>
+<p>That boundary matters more than a confident recommendation based on invented measurements.</p>
+<p>We would use DeepEval to complement, not replace, ordinary assertions. A support assistant returning an unauthorized tenant identifier should fail a deterministic check. Whether its explanation actually answers a complicated refund question may justify a judge.</p>
+<p>We make the same separation between behavioral evaluation and enforceable security boundaries in our PyRIT CI gate review. A language-model opinion cannot substitute for checking the operation an application actually performed.</p>
+<p>Our preliminary verdict is favorable for Python teams, but conditional: adopt the harness before adopting the judge as a merge authority.</p>
+<p>We start with an isolated environment rather than installing into an application's existing dependency tree:.</p>
+<p>Industry observers note that for our setup template, we use pip install deepeval in a fresh environment; we would use pip install -U deepeval when requesting an upgrade. We have not verified resolution here. Before adopting this in CI, we would capture the successful resolved environment in a lockfile and rerun it on a clean runner.</p>
+<p>We would not put an unbounded package upgrade into every pull-request job.</p>
+<p>For the first judge-backed test, we keep application generation out of the experiment. A frozen answer lets us evaluate the evaluator without also varying the application output.</p>
+<p>According to recent reports, in our integration template, we use SingleTurnParams to select the actual-output and expected-output fields for G-Eval. We would verify these imports and constructor signatures against the installed release before freezing the dependency lock. Without that execution, this remains an integration template rather than a certified version-specific recipe.</p>
+<p>Each metric asks a different question:.</p>
+<p>A relevant answer can still be wrong. A faithful answer can faithfully repeat an incorrect retrieved document. We do not treat these scores as interchangeable evidence of truth.</p>
+<p>For an OpenAI-backed configuration, the invocation is:.</p>
+<p>We deliberately do not supply a supposedly current, inexpensive model identifier without validating availability and pricing. The model selection is part of the test configuration, not a harmless default.</p>
+<p>For our initial integration, we would retain results locally and leave the optional Confident AI login disabled. Local orchestration does not mean the judge executes locally: a hosted judge still receives evaluation data. We would omit platform login for the initial integration and separately review provider data handling.</p>
+<p>For a runnable, key-free output example, we can test the budget and gate arithmetic, not the DeepEval metric implementation:.</p>
+<p>Expected output from this arithmetic example—not captured DeepEval output:.</p>
+<p>It has been revealed that for a 20–50 case suite, we would move fixtures into a versioned dataset and parameterize the tests with stable case IDs. We would create fresh metric objects per test rather than share mutable evaluation state.</p>
+<p>It has been revealed that in GitHub Actions, our initial job would install the committed lockfile, inject the judge secret only for trusted execution, run the same CLI command, and upload eval-results even on failure. We would keep external fork pull requests on a key-free contract-test lane, not expose secrets through privileged execution of untrusted code.</p>
+<p>It has been revealed that the immediate roadblock in our review was verification: we could not establish a compatible installed package version or execute the judge workload. That prevents us from honestly describing package conflicts, timeouts, or flaky scores as observed failures.</p>
+<p>It also leaves several deployment gates unresolved.</p>
+<p id="sec-mid-1731">Sources indicate that first, a working import is not a verified judge integration. Our acceptance sequence would cover installation, fixture collection, a deliberately passing case, a deliberately failing case, and a provider-error case. We need to inspect exit status and artifacts for each. A missing key must not look like a quality regression, and an error must not quietly become a passing score.</p>
+<p>Sources indicate that second, concurrency has multiple layers. To debug rate-limited runs, we would switch the evaluation-iterator workflow from asynchronous execution to the synchronous path using AsyncConfig(run_async=False). We would not assume it configures every pytest assertion path.</p>
+<p>Industry observers note that we have no verified default concurrency limit to quote. Before increasing throughput, we would inspect the pinned release's controls and measure outstanding provider requests. Pytest workers, concurrent cases, parallel metrics, and internal judge requests can multiply demand. One case with three metrics does not necessarily mean three provider calls.</p>
+<p>Our initial workaround would be conservative: no pytest worker parallelism, one CI judge job at a time, then bounded request-level concurrency in a custom adapter if required. A limit scoped to one process does not cap several simultaneous CI runners.</p>
+<p>In a recent development, third, thresholds need negative controls. We used 0.7 above to make configuration explicit, not because it is calibrated. We would assemble 30 cases spanning clearly acceptable answers, clearly unacceptable answers, and genuine borderline examples. We would repeat the frozen set before granting blocking authority.</p>
+<p>For each case and metric, our measurement record would include:.</p>
+<p>We would calculate per-case score dispersion and threshold-crossing frequency. A false failure specifically requires an independently acceptable answer; a changing pass/fail result alone does not establish which judgment was wrong.</p>
+<p>Fourth, caching can conceal variance. In our repetition initiative, we account for DeepEval's local test-run caching and result storage without assuming that stored results imply judge-response reuse. We would confirm cache controls for the pinned version and verify actual provider calls during repetition. Re-reading cached scores is not evidence of a stable judge.</p>
+<p>In a recent development, fifth, we treat judge upgrades as test changes. We have not measured a model-upgrade score shift here. Nevertheless, a changed model, metric prompt, or generated rubric can change the measurement instrument. We would compare old and upcoming judges on identical frozen answers before changing the gate baseline. A model alias alone is insufficient provenance when its underlying implementation can move.</p>
+<p>Finally, we would keep billing and availability failures separate from application-quality failures. Our LiteLLM failover review is relevant here: retries and fallback behavior belong in the evaluation record. Silently switching judge models can preserve availability while invalidating score comparisons.</p>
+<p>In a recent development, we cannot offer measured DeepEval latency, memory consumption, or throughput. Our scale assessment is architectural: pytest integration reduces repository friction, while provider request volume, token limits, and judge behavior determine much of the execution budget.</p>
+<p>We use this comparison to choose the harness, not to imply equivalent runtime measurements:.</p>
+<p>According to recent reports, our source basis for these distinctions is the upstream DeepEval repository, CI integration guide, and the cross-framework comparison. We would validate workload-specific integrations before committing to any framework.</p>
+<p>For costs, we budget all judge requests belonging to a case:.</p>
+<p>case cost = sum(input tokens × input price + output tokens × output price).</p>
+<p>Sources indicate that prices must use matching units. We would separately account for cached-input rates, application generation, retries, runner time, and any platform subscription.</p>
+<p>The worked example assumes 6,000 input and 900 output tokens across all three metrics combined. At hypothetical prices of $0.40 and $1.60 per million tokens, that yields:.</p>
+<p>These are budget scenarios, not measured consumption or December 2026 provider prices.</p>
+<p>Industry observers note that the more crucial break-even may be human time. Suppose an engineer costs $120 per hour and spends five minutes investigating each false-red build. That is $10 per incident. One such incident costs roughly as much as 87 example judge suites.</p>
+<p>In a recent development, with 100 monthly PRs and a 10% false-red suite rate, that assumption produces $100 of investigation time against $11.52 of judge spend. If a useful gate prevents one regression costing more than $111.52 to investigate, it can break even under those narrow assumptions. Delayed merges and missed defects remain outside that calculation.</p>
+<p>Recent findings suggest that reliability compounds across assertions. Under an illustrative independence assumption, 90 assertions each having a 1% false-failure probability produce approximately a 59.5% chance of at least one false failure. Real judgments may be correlated, so this is not a forecast. It explains why “each metric is usually stable” is inadequate justification for an all-green merge gate.</p>
+<p>It has been revealed that we would begin with deterministic blocking checks, judge-backed warnings, and a separately reviewed release evaluation. Only measured stability should promote a judge metric into the mandatory lane.</p>
+<p>We would hold off on mandatory judge gates if:.</p>
+<p>We like how DeepEval fits into the testing workflow. DeepEval brings evaluation close to application fixtures and ordinary code review, which is precisely where prompt-regression tests belong.</p>
+<p>Industry observers note that we have not established that its judge-backed gates are cheap or stable for a particular production workload. That requires the missing experiment: a pinned installation, 20–50 frozen cases, repeated uncached evaluations, measured tokens, and labeled false failures.</p>
+<p id="sec-end-1731">In a recent development, our recommendation is therefore specific: adopt DeepEval as a candidate evaluation harness; earn the right to use it as a merge gate. Start with the quickstart, verify the negative path, and budget engineer interruptions alongside judge tokens. A green build is useful only when we know what it actually proves.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="reclaiming-leverage-how-mid-market-firms-can-fight-back-against-i-1662.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Reclaiming Leverage: How Mid-Market Firms Can Fight Back Against Inflationary Insurance Costs</a></li><li><a href="here-is-how-much-it-costs-to-rent-the-fresh-private-suites-at-tor-1617.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Here is how much it costs to rent the fresh private suites at Toronto’s Pearson airport</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/jangwook_kim_e31e7291ad98/deepeval-in-ci-judge-costs-and-flaky-merge-gates-6l5" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="security-reviews-inside-procurement-what-ive-learned-sitting-in-t-1732.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1732. Security Reviews Inside Procurement: What I&#x27;ve Learned </a></div>
+        <div><a href="jinn-os-automao-de-publicao-de-artigos-1730.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1730. Jinn OS: automação de publicação de artigos &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="choosing-a-charity-judge-it-by-results-not-just-overhead-1725.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1725. Choosing a Charity – Judge It by Results, Not Just Overhead
+        </a>
+        
+        <a href="reclaiming-leverage-how-mid-market-firms-can-fight-back-against-i-1662.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1662. Reclaiming Leverage: How Mid-Market Firms Can Fight Back Against Inflationary Insurance Costs
+        </a>
+        
+        <a href="here-is-how-much-it-costs-to-rent-the-fresh-private-suites-at-tor-1617.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1617. Here is how much it costs to rent the fresh private suites at Toronto’s Pearson airport
+        </a>
+        
+        <a href="latest-update-biden-judge-previously-checked-by-supreme-court-inv-1529.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1529. Latest Update: Biden judge previously checked by Supreme Court invokes Scalia in new clash over Trump firing powers
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="natural-gas-demand-exceeding-all-forecasts-tc-energy-ceo-observes-1763.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1763. Natural gas demand exceeding all forecasts, TC Energy CEO observes</a></li><li style="margin-bottom:5px;"><a href="calgary-calls-for-exemptions-from-canadian-counter-tariffs-amid-c-1762.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1762. Calgary calls for exemptions from Canadian counter-tariffs amid cost concerns</a></li><li style="margin-bottom:5px;"><a href="alberta-man-sentenced-after-accidentally-shooting-6-year-old-son--1761.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1761. Alberta man sentenced after accidentally shooting 6-year-old son while hunting</a></li><li style="margin-bottom:5px;"><a href="vancouver-island-man-who-killed-cyclist-in-hit-and-run-gets-life--1760.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1760. Vancouver Island man who killed cyclist in hit-and-run gets life sentence with no parole for 13 years</a></li><li style="margin-bottom:5px;"><a href="us-high-school-student-took-credit-online-for-coercing-canadian-t-1759.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1759. U.S. high school student took credit online for coercing Canadian teen into suicide, court documents say</a></li><li style="margin-bottom:5px;"><a href="regulator-clears-path-for-nova-scotia-power-to-hike-electricity-r-1758.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1758. Regulator clears path for Nova Scotia Power to hike electricity rates in 2027</a></li><li style="margin-bottom:5px;"><a href="uk-areas-where-first-time-buyers-snapped-up-million-pound-homes-i-1757.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1757. UK areas where first-time buyers snapped up million pound homes in 2025</a></li><li style="margin-bottom:5px;"><a href="latest-update-mapped-uk-areas-where-first-time-buyers-bought-home-1756.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1756. Latest Update: Mapped: UK areas where first-time buyers bought homes for more than £1 million last year</a></li><li style="margin-bottom:5px;"><a href="tech-report-watch-lawyer-tells-california-students-to-put-illegal-1755.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1755. Tech Report: Watch: Lawyer Tells California Students To Put Illegal Parents&#x27; Cars In Citizens&#x27; Names To Dodge ICE</a></li><li style="margin-bottom:5px;"><a href="nvidia-delays-10-q-report-investigates-ex-sales-chief-for-relatio-1754.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1754. Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer</a></li><li style="margin-bottom:5px;"><a href="industry-news-worlds-biggest-mining-companies-lose-617-billion-in-1753.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1753. Industry News: World’s biggest mining companies lose $617 billion in three months as copper joins the rout</a></li><li style="margin-bottom:5px;"><a href="la-gira-nacional-kwanza-jones-culture-in-motion-culminar-en-el-ap-1752.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1752. La gira nacional Kwanza Jones&#x27; Culture In Motion™ culminará en el Apollo Homecoming el 19 de diciembre.</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Rebuilding my dotfiles with GNU Stow</title>
+    <meta name="description" content="My dotfiles repo had been sitting mostly untouched for a couple of years, with old configs for nvim, tmux and bash, and an install script per tool that ran">
+    <meta name="keywords" content="rebuilding, dotfiles, stow">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-rebuilding-my-dotfiles-with-gnu-stow-1975.html">
+    <meta property="og:title" content="Latest Update: Rebuilding my dotfiles with GNU Stow">
+    <meta property="og:description" content="My dotfiles repo had been sitting mostly untouched for a couple of years, with old configs for nvim, tmux and bash, and an install script per tool that ran">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjz027rm50701g7j12oka.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-rebuilding-my-dotfiles-with-gnu-stow-1975.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Rebuilding my dotfiles with GNU Stow", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjz027rm50701g7j12oka.png"], "datePublished": "2026-12-05T15:08:11", "dateModified": "2026-12-05T15:19:03.323122", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-rebuilding-my-dotfiles-with-gnu-stow-1975.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Rebuilding my dotfiles with GNU Stow", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-rebuilding-my-dotfiles-with-gnu-stow-1975.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Rebuilding my dotfiles with GNU Stow?", "acceptedAnswer": {"@type": "Answer", "text": "My dotfiles repo had been sitting mostly untouched for a couple of years, with old configs for nvim, tmux and bash, and an install script per tool that ran ln -sfv for every file it knew about. The cleanup I started turned into a rewrite, so this post goes through what changed and why, mostly as not"}}, {"@type": "Question", "name": "What are the key details about Latest Update: Rebuilding my dotfiles with GNU Stow?", "acceptedAnswer": {"@type": "Answer", "text": "The old setup looked like this, one script per tool, each one kept in sync with the files in the repo by hand:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T15:08:11">
+    <meta property="article:modified_time" content="2026-12-05T15:19:03.323122">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Rebuilding my dotfiles with GNU Stow">
+    <meta name="twitter:description" content="My dotfiles repo had been sitting mostly untouched for a couple of years, with old configs for nvim, tmux and bash, and an install script per tool that ran">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjz027rm50701g7j12oka.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Rebuilding my dotfiles with GNU Stow</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 9 min read (1897 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Rebuilding my dotfiles with GNU Stow%20https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-rebuilding-my-dotfiles-with-gnu-stow-1975.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Rebuilding my dotfiles with GNU Stow&url=https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-rebuilding-my-dotfiles-with-gnu-stow-1975.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>My dotfiles repo had been sitting mostly untouched for a couple of years, with old configs for nvim, tmux and bash, and an install script per tool that ran ln -sfv for every file it knew about.</li><li style='margin-bottom:6px;'>The old setup looked like this, one script per tool, each one kept in sync with the files in the repo by hand:.</li><li style='margin-bottom:6px;'>GNU Stow removes that whole category of script.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1975"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1975"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1975"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Rebuilding my dotfiles with GNU Stow" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjz027rm50701g7j12oka.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1975">My dotfiles repo had been sitting mostly untouched for a couple of years, with old configs for nvim, tmux and bash, and an install script per tool that ran ln -sfv for every file it knew about. The cleanup I started turned into a rewrite, so this post goes through what changed and why, mostly as notes for the next time I set up a machine. The repo is public, it's used on macOS and on Fedora, and a good part of the commands in my terminal are typed by coding agents these days, so the shell has to work for them as well as for me.</p>
+<p>The old setup looked like this, one script per tool, each one kept in sync with the files in the repo by hand:.</p>
+<p>GNU Stow removes that whole category of script. Each top level folder in the repo is a "package" that mirrors ~, so zsh/.zsh/.zshrc gets linked to ~/.zsh/.zshrc, ghostty/.config/ghostty/config.ghostty to ~/.config/ghostty/config.ghostty, and so on. To add a config file, you put it at the right path inside a package and run stow again, and there is no list of files to maintain anywhere.</p>
+<p>The options live in a .stowrc at the root of the repo, which stow reads from the current directory:.</p>
+<p>--no-folding is the option I'd copy first. By default stow "folds" a folder, which means that if ~/.zsh doesn't exist yet, it creates ~/.zsh as a single link to the repo's folder instead of a real folder with links to the files in it. That sounds tidy, but then every file an app writes next to its config (zsh history, the completion dump, caches) lands inside the repo, and ~/.ssh becomes a link with whatever permissions the repo folder has. With --no-folding stow links individual files, so ~/.zsh, ~/.ssh and ~/.config/* stay real folders. It's still a good idea to list those machine-local files in .gitignore, in case a folding ever happens by accident.</p>
+<p>The linking step is now a single stow call (plus some checks for leftovers from the old layout), and it picks the per-OS git package:.</p>
+<p>Stow also refuses to replace a real file or a link it didn't make, which is what we want on a fresh Fedora install, where /etc/skel has already put a .bashrc and .bash_profile in the home folder, so the installer moves those aside to *.pre-dotfiles before stowing.</p>
+<p>According to recent reports, tool versions now come from mise for Node, Terraform and the global npm CLIs, through its shims rather than mise activate, since activation made every shell start noticeably slower and direnv already covers the per-project environment. The plan was to drop rbenv too and let mise handle Ruby, but a public open-source project I work with calls rbenv directly from its git hooks and make init, so rbenv came back and owns Ruby only, with Ruby disabled in mise.</p>
+<p>With the shims in place PATH looked right in an interactive zsh, so I assumed it was done (it wasn't). zsh -lc, which is how Codex and a lot of other tools run commands, and bash both found the wrong node. The reason is macOS's /etc/zprofile, which runs path_helper after ~/.zshenv in every login shell and moves the system folders back in front of whatever we put there, along with Homebrew when /etc/paths.d lists it (it does on my Mac).</p>
+<p>It has been revealed that what fixed it is one POSIX sh file, ~/.config/shell/path.sh, which ~/.zshenv, ~/.zsh/.zprofile, ~/.profile and ~/.bashrc all source. .zprofile sources it a second time on purpose, after path_helper has had its turn:.</p>
+<p>According to recent reports, sourcing the same file more than once means it can't just prepend, or PATH grows with every nested shell. zsh has typeset -U path for that, but bash doesn't, so the file has a small helper that moves a folder to the front and removes any earlier copy of it. Here it is, with the cargo and bun lines left out:.</p>
+<p>The first version ended with PATH="$1:$PATH", which looks harmless, but when PATH starts out empty (or holds only the folder being moved) it leaves a trailing :, and an empty entry in PATH means the current folder. You never see that in a normal shell, and it took a test that sources the file from an empty PATH to show it, which is why the last line uses ${PATH:+:$PATH} now.</p>
+<p>Sources indicate that homebrew is added by path rather than with brew shellenv for two reasons. Apps debuted from the Dock start with only /usr/bin:/bin:/usr/sbin:/sbin, so whatever they start (a terminal, an editor running an agent) gets Homebrew from path.sh without running any program, and brew shellenv would push Homebrew back in front of the shims, so Homebrew's node would win over the project's. Apps that read the login shell's environment (Claude Desktop, VS Code based editors) do that once when they start, so after changing PATH you have to restart them.</p>
+<p id="sec-mid-1975">Add newly introduced PATH entries in one file, nowhere else. With a single file, zsh -c, zsh -lc, bash -lc and sh -lc all find the same tools, and there's one place to look when they don't.</p>
+<p>Agents that drive an interactive terminal (Cursor and other editor agents) run into a few interactive niceties. zsh's spelling correction stops and asks zsh: correct 'foo' to 'fo' [nyae]?, git opens a pager and waits for q, and aliases like ls to eza or rm -i either break flags the agent expects or prompt for input nobody will type. The tools set environment variables we can check for (Codex only inside its sandbox), so .zshrc turns those things off for them:.</p>
+<p>In a recent development, and aliases.zsh wraps the human-only aliases in if (( ! AGENT_SHELL )); then ... fi. Commands run with zsh -lc never read .zshrc, so they don't need any of this, and they get their PATH from .zshenv and .zprofile as above.</p>
+<p>Recent findings suggest that the other change is the shell Claude Code's Bash tool uses. Agents write bash, and zsh doesn't split an unquoted $VAR into words, so something like rm $files gets the whole list as a single argument and fails in a confusing way. Claude Code reads CLAUDE_CODE_SHELL, and macOS's /bin/bash is still 3.2, so .zshenv points it at a newer bash:.</p>
+<p>That bash sources ~/.bashrc, which sources path.sh, so it ends up with the same PATH as everything else.</p>
+<p>According to recent reports, over the years the git config had picked up identity rules from older setups, includeIf "gitdir:..." and includeIf "hasconfig:remote.*.url:..." blocks that pick the name, email and signing key for a repo by its folder or its remote, and the ssh config had host aliases with their keys to match. It's useful config, but in a public repo it's personal detail nobody else needs, so the rules moved to local files and the tracked config only keeps the mechanism. Git skips an include whose file doesn't exist, so the tracked config can point at an untracked file and still work on a machine that doesn't have it (where you get the default identity, so copy the local files in before committing anything that needs another one):.</p>
+<p>ssh does the same with one line at the top of the tracked config, Include config.d/*, which is fine with an empty or missing folder, and zsh sources ~/.zsh/zshenv.local and ~/.zsh/aliases.local.zsh only if they exist. The local files are kept in 1Password, so a newly introduced machine gets them by copying them in before running the installer. An older commit that I hadn't pushed yet still had some of the old identity config in it, and since the remote had never seen it, a git rebase -i origin/master that dropped that commit was enough, with nothing to force-push.</p>
+<p>While cleaning up the ssh config I almost removed the .pub files too, on the reasoning that the private keys live in 1Password and the agent serves them anyway. That's wrong, because the 1Password agent offers every key in the vaults it's set up to use, GitHub logs you in as whichever account the first accepted key belongs to, and with several keys loaded that can be the wrong account. Pointing IdentityFile at the public key and setting IdentitiesOnly stops it, since ssh then only offers that one key from the agent:.</p>
+<p>Industry observers note that for secrets there's a gitleaks pre-commit hook. Zed's settings UI writes API keys straight into settings.json, which is linked into this repo, so the hook scans every staged change for anything that looks like a key or token:.</p>
+<p>The hook only exists in a clone after pre-commit install, so it's a good idea to try committing a fake token-shaped string (ghp_ and 36 random characters, never a real token) once to see it blocked. The Zed MCP servers get their keys from op:// references (I wrote about those in Using 1Password secret references for MCP server credentials), so the real values never touch the file, and the servers are pinned to exact versions instead of latest, since they run with those keys.</p>
+<p>The last piece is test/smoke.sh, which I run before committing. It checks the syntax of every zsh and sh file, runs shellcheck on the sh ones and does a stow dry run (when shellcheck and stow are installed), and probes the most used shell functions with a stubbed fzf, in a temporary folder with a space in a path inside it. A test only proves something once you've seen it fail on the bug it's meant to catch (more on that in Writing checks that can fail on the bug they guard against), so the probes for the bugs below were each run against the old version of the file too.</p>
+<p>fwr, which removes git worktrees, broke on paths with spaces, because zsh splits an unquoted $(...) nested inside ${...}, so ${$(cmd):h} breaks where ${"$(cmd)":h} doesn't. extract had stopped handling .Z files after a ${1:l} was added to lower-case the file name, since the *.Z pattern could never match anymore. And that probe skipped its step without saying so at first, because compress leaves a file alone if compressing would make it bigger, which a tiny test file does, so it needs -f. The path.sh check, the one that caught the empty PATH entry, sources the file from an empty PATH, from one holding only a folder it moves, and from one with duplicates, and fails on an empty entry, a duplicate, or a different result when sourced twice.</p>
+<p id="sec-end-1975">For a dotfiles repo, Stow with --no-folding does what the old install scripts did, without the list of files to maintain and without apps writing into the repo. PATH belongs in one POSIX file that every shell sources, and on macOS login shells it has to be applied again after path_helper, which is easy to miss because an interactive shell looks fine. Coding agents use the shell too, and a couple of environment variables are enough to turn off the prompts and pagers they can't get past, while CLAUDE_CODE_SHELL gives Claude Code bash where it expects bash. In a public repo, identity config (which name, email and key goes with which repo) belongs in local files that the tracked config includes, which git, ssh and zsh all support, and it's far less work to move it there before the first push.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/puritanic/rebuilding-my-dotfiles-with-gnu-stow-47jg" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="best-buy-slashes-890-off-the-rtx-5070-powered-hp-hyperx-omen-15-g-1976.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1976. Best Buy slashes $890 off the RTX 5070-powered HP Hyper</a></div>
+        <div><a href="breaking-reading-process-state-from-a-script-under-macos-sandbox--1974.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1974. Breaking: Reading process state from a script under mac &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-5-killed-hostages-taken-at-canadian-tech-giant-gold-1995.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1995. Latest Update: 5 killed, hostages taken at Canadian tech giant gold mine in Pakistan, officials say
+        </a>
+        
+        <a href="korybko-kremlin-warns-of-symmetrical-actions-if-poland-shoots-dow-1994.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1994. Korybko: Kremlin Warns Of "Symmetrical Actions" If Poland Shoots Down Russian Missiles Over Ukraine
+        </a>
+        
+        <a href="industry-news-not-serious-about-peace-rubio-breaks-ranks-with-tru-1993.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1993. Industry News: 'Not Serious About Peace': Rubio Breaks Ranks With Trump Envoys On Moscow, Amid Pushback In Congress
+        </a>
+        
+        <a href="bitcoin-exchange-inflows-hit-highest-point-since-2022-ftx-failure-1992.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1992. Bitcoin Exchange Inflows Hit Highest Point Since 2022 FTX Failure as BTC Price Drops Below $41K
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-5-killed-hostages-taken-at-canadian-tech-giant-gold-1995.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1995. Latest Update: 5 killed, hostages taken at Canadian tech giant gold mine in Pakistan, officials say</a></li><li style="margin-bottom:5px;"><a href="korybko-kremlin-warns-of-symmetrical-actions-if-poland-shoots-dow-1994.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1994. Korybko: Kremlin Warns Of &quot;Symmetrical Actions&quot; If Poland Shoots Down Russian Missiles Over Ukraine</a></li><li style="margin-bottom:5px;"><a href="industry-news-not-serious-about-peace-rubio-breaks-ranks-with-tru-1993.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1993. Industry News: &#x27;Not Serious About Peace&#x27;: Rubio Breaks Ranks With Trump Envoys On Moscow, Amid Pushback In Congress</a></li><li style="margin-bottom:5px;"><a href="bitcoin-exchange-inflows-hit-highest-point-since-2022-ftx-failure-1992.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1992. Bitcoin Exchange Inflows Hit Highest Point Since 2022 FTX Failure as BTC Price Drops Below $41K</a></li><li style="margin-bottom:5px;"><a href="c-chi-sta-diventando-miliardario-grazie-al-cibo-che-sprechiamo-1991.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1991. C’è chi sta diventando miliardario grazie al cibo che sprechiamo</a></li><li style="margin-bottom:5px;"><a href="breaking-samsung-galaxy-a57-al-42-sei-anni-di-aggiornamenti-per-u-1990.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1990. Breaking: Samsung Galaxy A57 al -42%, sei anni di aggiornamenti per usarlo a lungo</a></li><li style="margin-bottom:5px;"><a href="breaking-sonos-porta-i-widget-su-iphone-la-musica-parte-dalla-hom-1989.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1989. Breaking: Sonos porta i widget su iPhone, la musica parte dalla Home con un tap</a></li><li style="margin-bottom:5px;"><a href="breaking-internet-nella-seconda-casa-con-il-router-4g-tp-link-a-4-1988.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1988. Breaking: Internet nella seconda casa con il router 4G TP-Link a 44,99€</a></li><li style="margin-bottom:5px;"><a href="crittografia-e-rischi-dellai-le-raccomandazioni-italiane-e-cosa-p-1987.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1987. Crittografia e rischi dell’AI, le raccomandazioni italiane e cosa possiamo fare già oggi</a></li><li style="margin-bottom:5px;"><a href="breaking-regali-di-natale-2026-quasi-3-italiani-su-10-non-supera--1986.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1986. Breaking: Regali di Natale 2026, quasi 3 italiani su 10 non supera i 25 euro di budget</a></li><li style="margin-bottom:5px;"><a href="malore-a-roma-per-il-padre-di-elon-musk-in-terapia-intensiva-non--1985.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1985. Malore a Roma per il padre di Elon Musk, in terapia intensiva. Non sarebbe in pericolo di vita</a></li><li style="margin-bottom:5px;"><a href="psicologo-obbligatorio-in-tutti-i-luoghi-di-lavoro-multe-fino-a-4-1984.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1984. Psicologo obbligatorio in tutti i luoghi di lavoro, multe fino a 40mila euro per chi non lo nomina: la proposta di legge</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

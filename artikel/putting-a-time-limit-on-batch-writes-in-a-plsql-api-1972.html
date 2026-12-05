@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Putting a time limit on batch writes in a PL/SQL API</title>
+    <meta name="description" content="This post is about giving a write request a time limit in an API that lives mostly in Oracle PL/SQL, where one request can create, update, upsert or delete">
+    <meta name="keywords" content="putting, time, limit, batch, writes">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/putting-a-time-limit-on-batch-writes-in-a-plsql-api-1972.html">
+    <meta property="og:title" content="Putting a time limit on batch writes in a PL/SQL API">
+    <meta property="og:description" content="This post is about giving a write request a time limit in an API that lives mostly in Oracle PL/SQL, where one request can create, update, upsert or delete">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdpt3v73wqtmu7jx80ovg.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/putting-a-time-limit-on-batch-writes-in-a-plsql-api-1972.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Putting a time limit on batch writes in a PL/SQL API", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdpt3v73wqtmu7jx80ovg.png"], "datePublished": "2026-12-05T15:08:53", "dateModified": "2026-12-05T15:19:02.611167", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/putting-a-time-limit-on-batch-writes-in-a-plsql-api-1972.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Putting a time limit on batch writes in a PL/SQL API", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/putting-a-time-limit-on-batch-writes-in-a-plsql-api-1972.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Putting a time limit on batch writes in a PL/SQL API?", "acceptedAnswer": {"@type": "Answer", "text": "This post is about giving a write request a time limit in an API that lives mostly in Oracle PL/SQL, where one request can create, update, upsert or delete a whole list of objects, and the layer in front of it wanted to be able to say \"you have this many seconds, then stop\". For a read that's simple"}}, {"@type": "Question", "name": "What are the key details about Putting a time limit on batch writes in a PL/SQL API?", "acceptedAnswer": {"@type": "Answer", "text": "Most of the work went into two questions, where the deadline gets checked, and what happens to work that can't be cut in the middle when it passes."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T15:08:53">
+    <meta property="article:modified_time" content="2026-12-05T15:19:02.611167">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Putting a time limit on batch writes in a PL/SQL API">
+    <meta name="twitter:description" content="This post is about giving a write request a time limit in an API that lives mostly in Oracle PL/SQL, where one request can create, update, upsert or delete">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdpt3v73wqtmu7jx80ovg.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Putting a time limit on batch writes in a PL/SQL API</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 7 min read (1311 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Putting a time limit on batch writes in a PL/SQL API%20https://railfansday.github.io/artikelsemua1jam/artikel/putting-a-time-limit-on-batch-writes-in-a-plsql-api-1972.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Putting a time limit on batch writes in a PL/SQL API&url=https://railfansday.github.io/artikelsemua1jam/artikel/putting-a-time-limit-on-batch-writes-in-a-plsql-api-1972.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This post is about giving a write request a time limit in an API that lives mostly in Oracle PL/SQL, where one request can create, update, upsert or delete a whole list of objects, and the layer in front of it wanted to be able to say "you have this many seconds, then stop".</li><li style='margin-bottom:6px;'>Most of the work went into two questions, where the deadline gets checked, and what happens to work that can't be cut in the middle when it passes.</li><li style='margin-bottom:6px;'>Every write already went through one entry procedure, so the limit comes in there as an optional number of seconds and gets turned into one absolute point in time right at the start, which is then passed down to every loop that does the writing:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1972"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1972"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1972"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Putting a time limit on batch writes in a PL/SQL API" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdpt3v73wqtmu7jx80ovg.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1972">This post is about giving a write request a time limit in an API that lives mostly in Oracle PL/SQL, where one request can create, update, upsert or delete a whole list of objects, and the layer in front of it wanted to be able to say "you have this many seconds, then stop". For a read that's simple, you cancel the query and nothing changed, but for a write it isn't, because by the time the limit passes some objects are saved, one may be halfway through, and the rest never started, and the caller has to be able to tell which is which.</p>
+<p>Most of the work went into two questions, where the deadline gets checked, and what happens to work that can't be cut in the middle when it passes.</p>
+<p>Every write already went through one entry procedure, so the limit comes in there as an optional number of seconds and gets turned into one absolute point in time right at the start, which is then passed down to every loop that does the writing:.</p>
+<p>It has to be computed once like this, because if every inner call got "N seconds" and measured them from its own start, each one would get the full budget again, and the request as a whole would have no limit at all.</p>
+<p>The check is a tiny function, and a null deadline means "no limit", which keeps every existing caller on exactly the behaviour it had before:.</p>
+<p>Where to call it matters more than the check itself, since the write loops don't go over objects, they go over field entries (one row per field of each object, with all rows of one object next to each other), so checking on every iteration would happily stop between the third and the fourth field of a record. The check has to sit exactly where a upcoming top-level object starts:.</p>
+<p>At that point the previous object is finished (for creates and updates that also means committed, while deletes commit once after the loop, which is fine because nothing past the stop gets touched), and nothing of the next object has been touched yet, so stopping there leaves the data in a state the caller can reason about. Every object that never started still gets an entry in the response, in its own position, with a "not processed" code instead of the whole request failing, so the caller can see exactly which ones to send again (for deletes the entry also carries the id, since that's all a delete has).</p>
+<p>Industry observers note that child objects never check the deadline. Some creates are hierarchical, a parent with its children in the same request, and the children are saved by calling the same create logic again. If a child could stop, the parent that had already started would fail and get rolled back by default, or, with the request's "stop on error" option turned off, it would be saved with only some of its children, and neither is what a time limit should do. The deadline parameter defaults to null and the variant the hierarchy calls doesn't take one at all, so a child can't check by accident (the test for that has nothing to delete to make it fail, so it was checked against a copy of the code where the child call does get the deadline, which turns it red).</p>
+<p id="sec-mid-1972">Every other path that writes has to get the deadline though, and the one that's easy to miss is the upsert, where objects that already exist go through the update logic. Nothing exercised that call at first, so removing the deadline from it left every test green, which is why it's worth reading the requirement next to the code and not only trusting that the tests that exist go red.</p>
+<p>One write path saves groups of related records, and it works in two phases, the first walks every record in the request and prepares it, and the second saves whole groups. The records of one group can be anywhere in the request, so a group of three might be records 2, 40 and 97.</p>
+<p>My first version checked the deadline per record in the first phase, the same way as everywhere else, and it turned out that a stop between record 2 and record 40 would let the second phase save that group with one record out of three, even though all three were fine. An error on a record that's already been matched to its group makes the second phase skip the whole group, so a stop shouldn't be the thing that saves part of one.</p>
+<p>So instead of moving the check again, the whole first phase became something we can undo:.</p>
+<p>On a stop, everything the first phase wrote is rolled back, the in-memory list of groups the second phase would save is emptied (a rollback doesn't touch PL/SQL variables, so that part is on us), and every record that doesn't already have an error of its own answers "not processed". It's coarser than the other paths, since a stop throws away work that was fine, but a request like that is the kind of thing you resend as a whole anyway, and "nothing happened, send it again" is a much easier answer to act on than "some records of some groups happened". I checked it with a scratch copy of the code that slept after the first record of a two-record group, with a 3 second limit, and both records came back "not processed" with nothing changed, while the earlier version saved the first record alone.</p>
+<p>Recent findings suggest that A savepoint only helps if nothing between it and the rollback commits or rolls back. A commit (or a full rollback, or DDL with its implicit commit, even somewhere deep in a called procedure) erases the savepoint, and rollback to then fails with ORA-01086 instead of undoing anything. The first phase here doesn't commit, which is the only reason this works, so it's worth checking every procedure the protected code calls before reaching for the same trick.</p>
+<p>The first version also built each "not processed" answer separately, one per remaining object, and building an answer isn't free (it looks up the error text, among other things). For a big request that stops early, all of that is time spent past its own deadline only on telling the caller that it stopped, which is a bit silly for a feature whose whole point is to stop on time. Every one of those answers is identical (same code, same text), so the answer is now built once per stop and copied into each remaining position.</p>
+<p>Sources indicate that the mode that processes objects strictly in order, one call per object, didn't check the deadline in its own loop at all and relied on the check inside each single-object call, so every object after the deadline still ran that call's setup, built its own answer and wrote its own log row before finding out it shouldn't run. Now its loop checks once per object, answers all the remaining ones with one answer, and logs the stop once.</p>
+<p id="sec-end-1972">It has been revealed that A time limit on a write that touches many objects is only safe if you check it at a point where nothing is half done, which for most loops means where a top-level object starts and for child objects means never, and when some piece of work spans more than one iteration, a savepoint around it (with nothing inside that commits) lets you undo it on a stop instead of hoping the check lands between its parts. Computing the deadline once, giving every object that didn't run its own "not processed" entry, and keeping the stop itself cheap are what make the rest of it usable for the caller.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer</a></li><li><a href="the-deals-sm-to-acquire-k-pop-agency-high-up-home-to-stayc-distro-970.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The Deals: SM to Acquire K-Pop Agency High Up, Home to STAYC; DistroKid Strikes API Partnership With [untitled]</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/puritanic/putting-a-time-limit-on-batch-writes-in-a-plsql-api-1715" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="reading-a-file-by-descriptor-path-on-ios-where-devfd-does-not-exi-1973.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1973. Reading a file by descriptor path on iOS, where /dev/fd</a></div>
+        <div><a href="keeping-a-paged-list-load-from-undoing-row-updates-made-while-it--1971.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1971. Keeping a paged list load from undoing row updates made &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="what-repairs-have-you-been-putting-off-on-your-car-1951.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1951. What Repairs Have You Been Putting Off On Your Car?
+        </a>
+        
+        <a href="gta-6-is-no-longer-the-highest-rated-game-of-all-time-1932.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1932. GTA 6 Is No Longer The Highest-Rated Game Of All Time
+        </a>
+        
+        <a href="50-years-later-one-of-the-greatest-film-franchises-of-all-time-is-1920.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1920. 50 Years Later, One of the Greatest Film Franchises of All Time Is Officially on HBO Max
+        </a>
+        
+        <a href="gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1837. Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-5-killed-hostages-taken-at-canadian-tech-giant-gold-1995.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1995. Latest Update: 5 killed, hostages taken at Canadian tech giant gold mine in Pakistan, officials say</a></li><li style="margin-bottom:5px;"><a href="korybko-kremlin-warns-of-symmetrical-actions-if-poland-shoots-dow-1994.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1994. Korybko: Kremlin Warns Of &quot;Symmetrical Actions&quot; If Poland Shoots Down Russian Missiles Over Ukraine</a></li><li style="margin-bottom:5px;"><a href="industry-news-not-serious-about-peace-rubio-breaks-ranks-with-tru-1993.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1993. Industry News: &#x27;Not Serious About Peace&#x27;: Rubio Breaks Ranks With Trump Envoys On Moscow, Amid Pushback In Congress</a></li><li style="margin-bottom:5px;"><a href="bitcoin-exchange-inflows-hit-highest-point-since-2022-ftx-failure-1992.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1992. Bitcoin Exchange Inflows Hit Highest Point Since 2022 FTX Failure as BTC Price Drops Below $41K</a></li><li style="margin-bottom:5px;"><a href="c-chi-sta-diventando-miliardario-grazie-al-cibo-che-sprechiamo-1991.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1991. C’è chi sta diventando miliardario grazie al cibo che sprechiamo</a></li><li style="margin-bottom:5px;"><a href="breaking-samsung-galaxy-a57-al-42-sei-anni-di-aggiornamenti-per-u-1990.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1990. Breaking: Samsung Galaxy A57 al -42%, sei anni di aggiornamenti per usarlo a lungo</a></li><li style="margin-bottom:5px;"><a href="breaking-sonos-porta-i-widget-su-iphone-la-musica-parte-dalla-hom-1989.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1989. Breaking: Sonos porta i widget su iPhone, la musica parte dalla Home con un tap</a></li><li style="margin-bottom:5px;"><a href="breaking-internet-nella-seconda-casa-con-il-router-4g-tp-link-a-4-1988.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1988. Breaking: Internet nella seconda casa con il router 4G TP-Link a 44,99€</a></li><li style="margin-bottom:5px;"><a href="crittografia-e-rischi-dellai-le-raccomandazioni-italiane-e-cosa-p-1987.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1987. Crittografia e rischi dell’AI, le raccomandazioni italiane e cosa possiamo fare già oggi</a></li><li style="margin-bottom:5px;"><a href="breaking-regali-di-natale-2026-quasi-3-italiani-su-10-non-supera--1986.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1986. Breaking: Regali di Natale 2026, quasi 3 italiani su 10 non supera i 25 euro di budget</a></li><li style="margin-bottom:5px;"><a href="malore-a-roma-per-il-padre-di-elon-musk-in-terapia-intensiva-non--1985.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1985. Malore a Roma per il padre di Elon Musk, in terapia intensiva. Non sarebbe in pericolo di vita</a></li><li style="margin-bottom:5px;"><a href="psicologo-obbligatorio-in-tutti-i-luoghi-di-lavoro-multe-fino-a-4-1984.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1984. Psicologo obbligatorio in tutti i luoghi di lavoro, multe fino a 40mila euro per chi non lo nomina: la proposta di legge</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Reading process state from a script under macOS sandbox-exec</title>
+    <meta name="description" content="This is another note from putting the pre-commit checks of my reading app under sandbox-exec (the first one was about nesting sandbox-exec and SwiftPM). Af">
+    <meta name="keywords" content="reading, process, state, script, under, macos">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/breaking-reading-process-state-from-a-script-under-macos-sandbox--1974.html">
+    <meta property="og:title" content="Breaking: Reading process state from a script under macOS sandbox-exec">
+    <meta property="og:description" content="This is another note from putting the pre-commit checks of my reading app under sandbox-exec (the first one was about nesting sandbox-exec and SwiftPM). Af">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffkzlrlbyfithbn54wp71.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/breaking-reading-process-state-from-a-script-under-macos-sandbox--1974.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Reading process state from a script under macOS sandbox-exec", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffkzlrlbyfithbn54wp71.png"], "datePublished": "2026-12-05T15:08:22", "dateModified": "2026-12-05T15:19:03.229525", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/breaking-reading-process-state-from-a-script-under-macos-sandbox--1974.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Reading process state from a script under macOS sandbox-exec", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/breaking-reading-process-state-from-a-script-under-macos-sandbox--1974.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Reading process state from a script under macOS sandbox-exec?", "acceptedAnswer": {"@type": "Answer", "text": "This is another note from putting the pre-commit checks of my reading app under sandbox-exec (the first one was about nesting sandbox-exec and SwiftPM). After a sandboxed run over every check, ten of them were red that were green outside the sandbox, and all ten came down to one thing, which is that"}}, {"@type": "Question", "name": "What are the key details about Breaking: Reading process state from a script under macOS sandbox-exec?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that TLDR: /bin/ps is setuid root, and a process under a sandbox-exec profile can't exec a setuid binary unless the profile lets it leave the sandbox, so it fails with exit 71. sysctl from Python through ctypes works under the same profile and gives you the start time, the na"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T15:08:22">
+    <meta property="article:modified_time" content="2026-12-05T15:19:03.229525">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Reading process state from a script under macOS sandbox-exec">
+    <meta name="twitter:description" content="This is another note from putting the pre-commit checks of my reading app under sandbox-exec (the first one was about nesting sandbox-exec and SwiftPM). Af">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffkzlrlbyfithbn54wp71.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Reading process state from a script under macOS sandbox-exec</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 5 min read (1037 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Reading process state from a script under macOS sandbox-exec%20https://railfansday.github.io/artikelsemua1jam/artikel/breaking-reading-process-state-from-a-script-under-macos-sandbox--1974.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Reading process state from a script under macOS sandbox-exec&url=https://railfansday.github.io/artikelsemua1jam/artikel/breaking-reading-process-state-from-a-script-under-macos-sandbox--1974.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This is another note from putting the pre-commit checks of my reading app under sandbox-exec (the first one was about nesting sandbox-exec and SwiftPM).</li><li style='margin-bottom:6px;'>Industry observers note that TLDR: /bin/ps is setuid root, and a process under a sandbox-exec profile can't exec a setuid binary unless the profile lets it leave the sandbox, so it fails with exit 71.</li><li style='margin-bottom:6px;'>The profile doesn't have to deny anything related, the one below allows everything apart from reading one directory, and ps still fails while echo runs fine:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1974"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1974"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1974"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Reading process state from a script under macOS sandbox-exec" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffkzlrlbyfithbn54wp71.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1974">This is another note from putting the pre-commit checks of my reading app under sandbox-exec (the first one was about nesting sandbox-exec and SwiftPM). After a sandboxed run over every check, ten of them were red that were green outside the sandbox, and all ten came down to one thing, which is that they read process state through ps, and ps can't run inside the sandbox.</p>
+<p>Industry observers note that TLDR: /bin/ps is setuid root, and a process under a sandbox-exec profile can't exec a setuid binary unless the profile lets it leave the sandbox, so it fails with exit 71. sysctl from Python through ctypes works under the same profile and gives you the start time, the name, argv and the process list. Its p_stat doesn't tell a sleeping process from a running one, though, and a few other ps fields need care, so promise only what your callers read.</p>
+<p>The profile doesn't have to deny anything related, the one below allows everything apart from reading one directory, and ps still fails while echo runs fine:.</p>
+<p>The difference is the setuid bit, which ps has and pgrep doesn't (top and login are setuid too, and fail the same way):.</p>
+<p>There is a profile rule that gets ps running, (allow process-exec (literal "/bin/ps") (with no-sandbox)), but as the name says it runs ps outside the sandbox, which for checks whose results are only worth something because the sandbox limited them is the same as not sandboxing them.</p>
+<p>In a recent development, pgrep runs under the profile, so if all a script needs is "is there a process called X", that's the easy way out. The scripts I had needed more than that (a start time to tell whether a lock file's owner is still the same process, a snapshot of a process group, and polling until a child turns into a zombie), so the other easy way out was to run those checks outside the sandbox. That works, but a check outside the sandbox is one whose result I can never reuse, which was the whole point of the sandbox, so let's read the same information without ps instead.</p>
+<p>ps gets most of what it prints from sysctl, which an unprivileged process can call. KERN_PROC_PID returns a struct kinfo_proc for one process, KERN_PROC_ALL returns one for every process, and KERN_PROCARGS2 returns its arguments. Python's ctypes can call it without a compiler, and the code below also runs on the Python 3.9 that /usr/bin/python3 hands you from Xcode, which matters when the script has to run on a machine with nothing else installed:.</p>
+<p id="sec-mid-1974">The two reads of kinfo around args are there because the process can exit, or exit and have its pid handed to another process, between the calls, and comparing the start times is how we notice that instead of printing the name of one process with the arguments of another. The offsets of the fields come from struct kinfo_proc in the macOS SDK headers, and the length check only catches the struct shrinking (a bigger one fails the call), not a field moving inside it, so a self-test that compares the reader with real ps (run outside the sandbox, where it works) is what catches a layout change after a macOS update. That self-test needs a zombie child among the processes it compares, because for every other process the reader prints - and a p_stat read from the wrong offset would look the same, and it has to compare the name with ps -o ucomm=, for the reason below.</p>
+<p>It has been revealed that the buffer size is easy to get wrong, since KERN_PROCARGS2 doesn't fail when the buffer is too small, it fills what fits and returns success. With a fixed 256 KB buffer and a process started with two 200,000-character arguments, the first version of the reader printed an environment variable of that process as its last argument, because argc still said five and the parser carried on into whatever bytes were left.</p>
+<p>Run under the same profile, next to LC_ALL=C TZ=UTC ps -p  -o lstart=,stat=,comm=,command= run outside it, for four children of a test script (a zombie, a stopped sleep, a sleeping sleep, and a busy yes), it prints:.</p>
+<p>According to recent reports, KERN_PROC_ALL works under the profile too. I listed every pid with it unsandboxed, then sandboxed, then unsandboxed again, and every pid that was in both unsandboxed lists was also in the sandboxed one, so as far as I can tell the sandbox doesn't hide any processes from it.</p>
+<p>My first version of the reader promised ps's stat letters exactly, and the output above shows why that couldn't work. p_stat is 2 (SRUN) for both the sleeping sleep and the busy yes, which ps shows as S and R. Only stopped (4) and zombie (5) differ, and kinfo_proc has nothing else that tells sleeping from running. For your own processes proc_pidinfo with PROC_PIDTASKINFO (from libproc) does, since its pti_numrunning was 0 for the sleeping child and 1 for the busy one under the same profile, and it refused pid 1. I didn't need it in the end, because every caller in the scripts compared the first letter with Z and nothing else, so the reader prints Z or -, and that's all it claims.</p>
+<p>Before writing a replacement for ps, grep for what its callers parse, and reproduce only that.</p>
+<p>The rest of the differences are smaller, but each one breaks a script that compares strings:.</p>
+<p id="sec-end-1974">According to recent reports, the fix for ps under a sandbox is to read the same information through sysctl, which needs no privileges, rather than to look for a profile rule, since the only rule I found that lets a sandboxed process exec a setuid binary takes that process out of the sandbox. A reader like that can only promise what the kernel hands to an unprivileged process, and whether that's enough depends on what the scripts calling it read, so the order that worked for me was to grep the callers first, write down the smaller contract they need, and then check the reader against real ps output outside the sandbox, with a zombie among the processes it compares.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="airpods-5-with-anc-just-dropped-to-under-100-for-the-first-time-1455.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">AirPods 5 with ANC just dropped to under $100 for the first time</a></li><li><a href="solana-wallets-could-keep-their-addresses-under-new-post-quantum--1377.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Solana Wallets Could Keep Their Addresses Under New Post-Quantum Backup Key Proposal</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/puritanic/reading-process-state-from-a-script-under-macos-sandbox-exec-fj2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-rebuilding-my-dotfiles-with-gnu-stow-1975.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1975. Latest Update: Rebuilding my dotfiles with GNU Stow</a></div>
+        <div><a href="reading-a-file-by-descriptor-path-on-ios-where-devfd-does-not-exi-1973.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1973. Reading a file by descriptor path on iOS, where /dev/fd &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="reading-a-file-by-descriptor-path-on-ios-where-devfd-does-not-exi-1973.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1973. Reading a file by descriptor path on iOS, where /dev/fd does not exist
+        </a>
+        
+        <a href="fired-colorado-state-football-coach-sues-university-for-breach-of-1786.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1786. Fired Colorado State football coach sues university for breach of contract
+        </a>
+        
+        <a href="support-mail-dns-drift-separating-intended-state-convergence-from-1727.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1727. Support Mail DNS Drift: Separating Intended State Convergence From Delivery Evidence
+        </a>
+        
+        <a href="airpods-5-with-anc-just-dropped-to-under-100-for-the-first-time-1455.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1455. AirPods 5 with ANC just dropped to under $100 for the first time
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-5-killed-hostages-taken-at-canadian-tech-giant-gold-1995.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1995. Latest Update: 5 killed, hostages taken at Canadian tech giant gold mine in Pakistan, officials say</a></li><li style="margin-bottom:5px;"><a href="korybko-kremlin-warns-of-symmetrical-actions-if-poland-shoots-dow-1994.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1994. Korybko: Kremlin Warns Of &quot;Symmetrical Actions&quot; If Poland Shoots Down Russian Missiles Over Ukraine</a></li><li style="margin-bottom:5px;"><a href="industry-news-not-serious-about-peace-rubio-breaks-ranks-with-tru-1993.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1993. Industry News: &#x27;Not Serious About Peace&#x27;: Rubio Breaks Ranks With Trump Envoys On Moscow, Amid Pushback In Congress</a></li><li style="margin-bottom:5px;"><a href="bitcoin-exchange-inflows-hit-highest-point-since-2022-ftx-failure-1992.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1992. Bitcoin Exchange Inflows Hit Highest Point Since 2022 FTX Failure as BTC Price Drops Below $41K</a></li><li style="margin-bottom:5px;"><a href="c-chi-sta-diventando-miliardario-grazie-al-cibo-che-sprechiamo-1991.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1991. C’è chi sta diventando miliardario grazie al cibo che sprechiamo</a></li><li style="margin-bottom:5px;"><a href="breaking-samsung-galaxy-a57-al-42-sei-anni-di-aggiornamenti-per-u-1990.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1990. Breaking: Samsung Galaxy A57 al -42%, sei anni di aggiornamenti per usarlo a lungo</a></li><li style="margin-bottom:5px;"><a href="breaking-sonos-porta-i-widget-su-iphone-la-musica-parte-dalla-hom-1989.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1989. Breaking: Sonos porta i widget su iPhone, la musica parte dalla Home con un tap</a></li><li style="margin-bottom:5px;"><a href="breaking-internet-nella-seconda-casa-con-il-router-4g-tp-link-a-4-1988.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1988. Breaking: Internet nella seconda casa con il router 4G TP-Link a 44,99€</a></li><li style="margin-bottom:5px;"><a href="crittografia-e-rischi-dellai-le-raccomandazioni-italiane-e-cosa-p-1987.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1987. Crittografia e rischi dell’AI, le raccomandazioni italiane e cosa possiamo fare già oggi</a></li><li style="margin-bottom:5px;"><a href="breaking-regali-di-natale-2026-quasi-3-italiani-su-10-non-supera--1986.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1986. Breaking: Regali di Natale 2026, quasi 3 italiani su 10 non supera i 25 euro di budget</a></li><li style="margin-bottom:5px;"><a href="malore-a-roma-per-il-padre-di-elon-musk-in-terapia-intensiva-non--1985.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1985. Malore a Roma per il padre di Elon Musk, in terapia intensiva. Non sarebbe in pericolo di vita</a></li><li style="margin-bottom:5px;"><a href="psicologo-obbligatorio-in-tutti-i-luoghi-di-lavoro-multe-fino-a-4-1984.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1984. Psicologo obbligatorio in tutti i luoghi di lavoro, multe fino a 40mila euro per chi non lo nomina: la proposta di legge</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

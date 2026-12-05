@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading a file by descriptor path on iOS, where /dev/fd does not exist</title>
+    <meta name="description" content="In a recent development, when a library only takes a path and we already hold the file open, /dev/fd/ looks like a tidy way to hand it exactly the file we ">
+    <meta name="keywords" content="reading, file, descriptor, path, where, does">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/reading-a-file-by-descriptor-path-on-ios-where-devfd-does-not-exi-1973.html">
+    <meta property="og:title" content="Reading a file by descriptor path on iOS, where /dev/fd does not exist">
+    <meta property="og:description" content="In a recent development, when a library only takes a path and we already hold the file open, /dev/fd/ looks like a tidy way to hand it exactly the file we ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs9c0k8v8pyggfodj15e7.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/reading-a-file-by-descriptor-path-on-ios-where-devfd-does-not-exi-1973.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Reading a file by descriptor path on iOS, where /dev/fd does not exist", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs9c0k8v8pyggfodj15e7.png"], "datePublished": "2026-12-05T15:08:33", "dateModified": "2026-12-05T15:19:02.887862", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/reading-a-file-by-descriptor-path-on-ios-where-devfd-does-not-exi-1973.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Reading a file by descriptor path on iOS, where /dev/fd does not exist", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/reading-a-file-by-descriptor-path-on-ios-where-devfd-does-not-exi-1973.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Reading a file by descriptor path on iOS, where /dev/fd does not exist?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, when a library only takes a path and we already hold the file open, /dev/fd/ looks like a tidy way to hand it exactly the file we hold, and that's what the import code in my iOS reading app did for comic archives, right up until comic imports started failing on a real iPhone"}}, {"@type": "Question", "name": "What are the key details about Reading a file by descriptor path on iOS, where /dev/fd does not exist?", "acceptedAnswer": {"@type": "Answer", "text": "When a comic is imported, the app copies it into a private staging folder and takes a SHA-256 of it. Every later read of that file (the Rust core computing a BLAKE3 checksum, the comic reader sniffing the archive format) then opens the staging folder and the file inside it again, checks that they're"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T15:08:33">
+    <meta property="article:modified_time" content="2026-12-05T15:19:02.887862">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Reading a file by descriptor path on iOS, where /dev/fd does not exist">
+    <meta name="twitter:description" content="In a recent development, when a library only takes a path and we already hold the file open, /dev/fd/ looks like a tidy way to hand it exactly the file we ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs9c0k8v8pyggfodj15e7.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Reading a file by descriptor path on iOS, where /dev/fd does not exist</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 6 min read (1277 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Reading a file by descriptor path on iOS, where /dev/fd does not exist%20https://railfansday.github.io/artikelsemua1jam/artikel/reading-a-file-by-descriptor-path-on-ios-where-devfd-does-not-exi-1973.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Reading a file by descriptor path on iOS, where /dev/fd does not exist&url=https://railfansday.github.io/artikelsemua1jam/artikel/reading-a-file-by-descriptor-path-on-ios-where-devfd-does-not-exi-1973.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, when a library only takes a path and we already hold the file open, /dev/fd/ looks like a tidy way to hand it exactly the file we hold, and that's what the import code in my iOS reading app did for comic archives, right up until comic imports started failing on a real iPhone while every other format imported fine.</li><li style='margin-bottom:6px;'>When a comic is imported, the app copies it into a private staging folder and takes a SHA-256 of it.</li><li style='margin-bottom:6px;'>According to recent reports, the failure on the phone was a "file not found" from the Rust core while it read the checksum, which was odd for a file the app had open at that very moment.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1973"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1973"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1973"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Reading a file by descriptor path on iOS, where /dev/fd does not exist" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs9c0k8v8pyggfodj15e7.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1973">In a recent development, when a library only takes a path and we already hold the file open, /dev/fd/ looks like a tidy way to hand it exactly the file we hold, and that's what the import code in my iOS reading app did for comic archives, right up until comic imports started failing on a real iPhone while every other format imported fine. It turns out /dev/fd means two different things on Apple platforms depending on where the code runs, and neither of them is what the code assumed, so I'll go through both and then through what I replaced it with.</p>
+<p>When a comic is imported, the app copies it into a private staging folder and takes a SHA-256 of it. Every later read of that file (the Rust core computing a BLAKE3 checksum, the comic reader sniffing the archive format) then opens the staging folder and the file inside it again, checks that they're the ones that were staged, hashes the file again, and only then lets the reader at it, with another round of checks once the reader is done. A descriptor makes "the same bytes" easy to promise, because a path can be pointed at a different file between two calls and an open descriptor can't, so the path given to the Rust readers was built from the descriptor:.</p>
+<p>According to recent reports, the failure on the phone was a "file not found" from the Rust core while it read the checksum, which was odd for a file the app had open at that very moment. A small probe built into the app opened a real file and tried the obvious things, and this is what it printed on the device (trimmed a little):.</p>
+<p>So /dev exists and /dev/null opens fine, but /dev/fd isn't there at all, not even for stdin. This doesn't seem to be written down anywhere for iOS (the only man page around is the macOS one, which is where the second problem comes from).</p>
+<p>Industry observers note that my assumption was that the simulator would be fine, since it runs on the Mac's kernel and the Mac has /dev/fd, so the bug would be a device-only thing, but a upcoming test that ran the real Rust readers over a staged comic failed on the simulator too, with "Archive contains no images". The checksum side had been failing in a way nobody noticed, because it was hashing zero bytes and producing af1349b9f5f9…, which is the BLAKE3 of empty input.</p>
+<p>It has been revealed that the macOS fd(4) man page explains why, since it says that opening /dev/fd/0 (with a mode the descriptor already allows) is the same as calling fcntl(0, F_DUPFD, 0). A dup'd descriptor shares the original's open file description, and with it the file offset, and the staging code had just hashed that descriptor to the end right before handing out the path. Python highlights it in a few lines:.</p>
+<p>Seeking the original descriptor moves the "copy" too, because there's only one offset. On Linux, as far as I know, /dev/fd points into /proc/self/fd, and opening one of those entries reopens the file with an offset of its own, which is probably where the habit of using it as "a path for this descriptor" comes from. The bad part on macOS is that nothing errors, since the checksum is a perfectly valid hash of zero bytes, and comics imported in the simulator and the Mac build while the /dev/fd path was in place were stored with exactly that checksum.</p>
+<p id="sec-mid-1973">Resetting the offset with lseek before handing the path out wouldn't have been enough either, because every open of /dev/fd/ shares that one offset, so a reader that sniffs the first few hundred bytes and then opens the archive again starts where the sniff stopped (and the phone has no /dev/fd to open anyway).</p>
+<p>The obvious next idea is to skip paths altogether and pass the descriptor across the FFI boundary into Rust, which might work for the checksum and the ZIP reader, but the RAR library the core uses opens archives only by name, and a multi-volume RAR finds its next volume by name in the same folder, and as soon as one of the readers works like that, the app needs a real path anyway.</p>
+<p>The fix hands the readers the staged file's real path (the staging base, the folder's name, the file's name). Each reader opens its own file description, so it gets its own offset and the offset problem goes away. What the app gives up is the descriptor's guarantee, since a path can now name a different file by the time the reader opens it, so once the reader returns the staging code compares the folder and the file with what it saw before the read, and throws the result away if anything moved. Simplified, and with names that aren't the app's, the check looks like this:.</p>
+<p>According to recent reports, each line catches a different kind of swap. Renaming the file away, or putting another file under its name, changes the file's own ctime or its link count, and fstat on the descriptor sees that, so the second line covers anything done to the file inside its folder. What the descriptors can't see is a swap one level up, where the whole folder is renamed away and a foreign folder holding a file of the same name is put in its place, so the reader opens the foreign file while the original folder and file sit untouched somewhere else. If the foreign folder is still there when the reader returns, the lstat of the path finds a different inode, and if the original was moved back before the reader returned, the folder's own times give it away, because on APFS renaming a folder changes that folder's ctime without touching anything inside it, and adding, renaming or removing an entry changes the folder's mtime and ctime (which also covers a second RAR volume planted next to the archive and removed again):.</p>
+<p>(I had dropped the folder's times from the check at one point, because a mutation test that removed them failed nothing, and it took a review to point out that the test only ever swapped the file, which the file line already catches.).</p>
+<p>The digest line is the expensive one, since it re-reads and re-hashes the whole file after every reader call, which is why it goes last, after the cheap fstat and lstat comparisons have had a chance to fail.</p>
+<p>With that in place comics import and open on a physical iPhone again, from both On My iPhone and iCloud Drive.</p>
+<p id="sec-end-1973">/dev/fd/ isn't a portable way to give a path to an open file, since on iOS it doesn't exist, on macOS opening it is a dup that shares the original's offset, and on Linux it reopens the file. If a library needs a path, give it the real one and check afterwards that the file and the folder holding it are the ones you checked before the read, and check the folder every time, not only for libraries that open more than one file, because swapping the folder and putting it back is invisible to every check on the file. A check like this only covers the things it compares, so everything above the folder you check is trusted, which is fine only where no other process can write there. And the simulator hid the iPhone's failure and highlighted a different one, because it shares the Mac's /dev, so anything that touches device files needs a run on a real device before it can be trusted.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="where-seahawks-playoff-chances-stand-entering-nfl-week-13-accordi-1899.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Where Seahawks playoff chances stand entering NFL Week 13, according to Kalshi</a></li><li><a href="where-cowboys-playoff-chances-stand-entering-nfl-week-13-accordin-1897.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Where Cowboys playoff chances stand entering NFL Week 13, according to Kalshi</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/puritanic/reading-a-file-by-descriptor-path-on-ios-where-devfd-does-not-exist-2li9" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-reading-process-state-from-a-script-under-macos-sandbox--1974.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1974. Breaking: Reading process state from a script under mac</a></div>
+        <div><a href="putting-a-time-limit-on-batch-writes-in-a-plsql-api-1972.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1972. Putting a time limit on batch writes in a PL/SQL API &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-regrouping-a-review-diff-by-execution-path-1981.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1981. Latest Update: Regrouping a review diff by execution path
+        </a>
+        
+        <a href="industry-news-dev-revamps-45-year-old-dos-and-windows-31-with-dri-1978.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1978. Industry News: Dev revamps 45-year-old DOS and Windows 3.1 with drivers that support modern audio, disks, and USB
+        </a>
+        
+        <a href="breaking-reading-process-state-from-a-script-under-macos-sandbox--1974.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1974. Breaking: Reading process state from a script under macOS sandbox-exec
+        </a>
+        
+        <a href="where-seahawks-playoff-chances-stand-entering-nfl-week-13-accordi-1899.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1899. Where Seahawks playoff chances stand entering NFL Week 13, according to Kalshi
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-5-killed-hostages-taken-at-canadian-tech-giant-gold-1995.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1995. Latest Update: 5 killed, hostages taken at Canadian tech giant gold mine in Pakistan, officials say</a></li><li style="margin-bottom:5px;"><a href="korybko-kremlin-warns-of-symmetrical-actions-if-poland-shoots-dow-1994.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1994. Korybko: Kremlin Warns Of &quot;Symmetrical Actions&quot; If Poland Shoots Down Russian Missiles Over Ukraine</a></li><li style="margin-bottom:5px;"><a href="industry-news-not-serious-about-peace-rubio-breaks-ranks-with-tru-1993.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1993. Industry News: &#x27;Not Serious About Peace&#x27;: Rubio Breaks Ranks With Trump Envoys On Moscow, Amid Pushback In Congress</a></li><li style="margin-bottom:5px;"><a href="bitcoin-exchange-inflows-hit-highest-point-since-2022-ftx-failure-1992.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1992. Bitcoin Exchange Inflows Hit Highest Point Since 2022 FTX Failure as BTC Price Drops Below $41K</a></li><li style="margin-bottom:5px;"><a href="c-chi-sta-diventando-miliardario-grazie-al-cibo-che-sprechiamo-1991.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1991. C’è chi sta diventando miliardario grazie al cibo che sprechiamo</a></li><li style="margin-bottom:5px;"><a href="breaking-samsung-galaxy-a57-al-42-sei-anni-di-aggiornamenti-per-u-1990.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1990. Breaking: Samsung Galaxy A57 al -42%, sei anni di aggiornamenti per usarlo a lungo</a></li><li style="margin-bottom:5px;"><a href="breaking-sonos-porta-i-widget-su-iphone-la-musica-parte-dalla-hom-1989.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1989. Breaking: Sonos porta i widget su iPhone, la musica parte dalla Home con un tap</a></li><li style="margin-bottom:5px;"><a href="breaking-internet-nella-seconda-casa-con-il-router-4g-tp-link-a-4-1988.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1988. Breaking: Internet nella seconda casa con il router 4G TP-Link a 44,99€</a></li><li style="margin-bottom:5px;"><a href="crittografia-e-rischi-dellai-le-raccomandazioni-italiane-e-cosa-p-1987.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1987. Crittografia e rischi dell’AI, le raccomandazioni italiane e cosa possiamo fare già oggi</a></li><li style="margin-bottom:5px;"><a href="breaking-regali-di-natale-2026-quasi-3-italiani-su-10-non-supera--1986.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1986. Breaking: Regali di Natale 2026, quasi 3 italiani su 10 non supera i 25 euro di budget</a></li><li style="margin-bottom:5px;"><a href="malore-a-roma-per-il-padre-di-elon-musk-in-terapia-intensiva-non--1985.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1985. Malore a Roma per il padre di Elon Musk, in terapia intensiva. Non sarebbe in pericolo di vita</a></li><li style="margin-bottom:5px;"><a href="psicologo-obbligatorio-in-tutti-i-luoghi-di-lavoro-multe-fino-a-4-1984.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1984. Psicologo obbligatorio in tutti i luoghi di lavoro, multe fino a 40mila euro per chi non lo nomina: la proposta di legge</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

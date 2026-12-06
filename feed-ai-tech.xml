@@ -4,8 +4,34 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Sun, 06 Dec 2026 00:07:40 -0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 06:08:19 -0000</lastBuildDate>
     
+            <item>
+                <title>Microsoft Makes Foundry Local and GitHub Enterprise Local Generally Available on Azure Local</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/microsoft-makes-foundry-local-and-github-enterprise-local-general-2110.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/microsoft-makes-foundry-local-and-github-enterprise-local-general-2110.html</guid>
+                <description>InfoQ Homepage
+News
+Microsoft Makes Foundry Local and GitHub Enterprise Local Generally Available on Azure Local. Dec 06, 2026
+								
+								
+								
+									
+									3
+									min read. In a recent development, at the recent Ignite 2026, Microsoft unveiled a set of releas...</description>
+            </item>
+            <item>
+                <title>Anthropic: Research Engineer / Scientist, Pre-training</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/anthropic-research-engineer-scientist-pre-training-2103.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/anthropic-research-engineer-scientist-pre-training-2103.html</guid>
+                <description>Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our consumers and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders wor...</description>
+            </item>
+            <item>
+                <title>Industry News: I gave ChatGPT Dots 5 things I've been putting off all year — here's what happened</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-i-gave-chatgpt-dots-5-things-ive-been-putting-off-a-2087.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-i-gave-chatgpt-dots-5-things-ive-been-putting-off-a-2087.html</guid>
+                <description>December is when I start taking inventory of all the things I swore I'd get around to back in January. Between working full-time, raising three kids and managing a household, some of those tasks have been sitting on my mental to-do list for nearly 12 months. Industry observers no...</description>
+            </item>
             <item>
                 <title>Industry News: AI models from Anthropic and OpenAI found weaknesses in some of the ways data is protected online</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-ai-models-from-anthropic-and-openai-found-weaknesse-2071.html</link>
@@ -77,24 +103,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/how-to-train-your-robot-with-odyssey-ceo-oliver-cameron-1849.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/how-to-train-your-robot-with-odyssey-ceo-oliver-cameron-1849.html</guid>
                 <description>A former self-driving exec thinks we’ve built robots the wrong way, and that AI trained on video can fix it. According to recent reports, we have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an...</description>
-            </item>
-            <item>
-                <title>AI Learned Everything From Us. Stop Blaming It for Killing Jobs, Thinking, and Creativity.</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/ai-learned-everything-from-us-stop-blaming-it-for-killing-jobs-th-1844.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/ai-learned-everything-from-us-stop-blaming-it-for-killing-jobs-th-1844.html</guid>
-                <description>TL;DR: Four years into the ChatGPT era, the internet blames AI for lost jobs and for slop that passes as thinking. The verdict comes too early: Yale and Stanford haven't found economy-wide job loss, and electricity needed four decades to show up in factory productivity. AI learne...</description>
-            </item>
-            <item>
-                <title>My scheduled AI jobs had prompt files, a checkmark in the log, and zero runs</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/my-scheduled-ai-jobs-had-prompt-files-a-checkmark-in-the-log-and--1836.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/my-scheduled-ai-jobs-had-prompt-files-a-checkmark-in-the-log-and--1836.html</guid>
-                <description>I run the operations side of a small solo project with scheduled AI agents. One wakes up every morning and checks error counts. One runs a weekly business review. One drafts content twice a week. One watches competitors once a week. Each of them is a prompt file in a folder, and ...</description>
-            </item>
-            <item>
-                <title>Latest Update: AI helps doctors detect stage 1 lung cancer missed in a routine chest X-ray report</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-ai-helps-doctors-detect-stage-1-lung-cancer-missed--1833.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-ai-helps-doctors-detect-stage-1-lung-cancer-missed--1833.html</guid>
-                <description>An AI second read of a routine chest X-ray helped doctors in Ohio find one case of stage 1 lung cancer. The software flagged a nodule the initial radiology report did not mention, a specialist reviewed the finding, and clinical follow-up led to the diagnosis. The Radiological Soc...</description>
             </item>
 </channel>
 </rss>

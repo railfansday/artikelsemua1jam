@@ -1,6 +1,501 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-what-jensen-huang-told-the-senate-key-notes-on-chin-2121.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:25:59Z</news:publication_date>
+      <news:title>Latest Update: What Jensen Huang Told the Senate: Key Notes on China, Chip Smuggling, and Nvidia</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/its-a-slump-not-a-crash-2120.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:30:40Z</news:publication_date>
+      <news:title>It’s a slump not a crash</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-california-insurance-commissioner-warns-insurers-over-2119.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:00:00Z</news:publication_date>
+      <news:title>Tech Report: California Insurance Commissioner Warns Insurers Over LA Wildfire Lawsuit Deadlines</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-voli-last-minute-a-partire-da-10-euro-le-mete-pi-econ-2118.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:00:01Z</news:publication_date>
+      <news:title>Tech Report: Voli last minute a partire da 10 euro, le mete più economiche a gennaio (da prenotare ora)</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/migliori-vini-italiani-sotto-i-25-euro-i-premiati-dalla-guida-ber-2117.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:00:04Z</news:publication_date>
+      <news:title>Migliori vini italiani sotto i 25 euro, i premiati dalla guida Berebene 2027</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/scadenze-fiscali-dal-7-dicembre-al-13-dicembre-2026-tutti-i-pagam-2116.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:00:13Z</news:publication_date>
+      <news:title>Scadenze fiscali dal 7 dicembre al 13 dicembre 2026, tutti i pagamenti e le date</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/pensione-estera-e-flat-tax-al-7-i-vantaggi-del-regime-per-il-mezz-2115.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:00:33Z</news:publication_date>
+      <news:title>Pensione estera e flat tax al 7%, i vantaggi del regime per il Mezzogiorno estesi al TFR</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-ero-senior-manager-ma-in-italia-sarei-dovuto-ripartir-2114.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T07:00:39Z</news:publication_date>
+      <news:title>Tech Report: “Ero senior manager, ma in Italia sarei dovuto ripartire dal back office. In Svezia mi hanno dato</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-why-230-days-of-agent-silence-was-really-a-bug-2113.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:00:12Z</news:publication_date>
+      <news:title>Industry News: Why 230 Days of Agent Silence Was Really a Bug</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/database-transactions-are-not-enough-understanding-race-condition-2112.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:00:27Z</news:publication_date>
+      <news:title>Database Transactions Are Not Enough: Understanding Race Conditions in Laravel</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/vertical-slices-in-fastapi-one-folder-per-use-case-one-shared-por-2111.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:01:06Z</news:publication_date>
+      <news:title>Vertical Slices in FastAPI: One Folder per Use Case, One Shared Port Package</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/microsoft-makes-foundry-local-and-github-enterprise-local-general-2110.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:30:00Z</news:publication_date>
+      <news:title>Microsoft Makes Foundry Local and GitHub Enterprise Local Generally Available on Azure Local</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/beyond-laravel-queues-building-reliable-background-processing-2109.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:02:38Z</news:publication_date>
+      <news:title>Beyond Laravel Queues: Building Reliable Background Processing</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-founder-led-startup-ideation-execution-in-climate-tec-2108.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:02:42Z</news:publication_date>
+      <news:title>Tech Report: Founder-Led Startup Ideation Execution in Climate Tech Startups: A Practical Hands-On Guide</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/cmo-comparar-cotizaciones-csv-en-python-sin-improvisar-el-tipo-de-2107.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:03:05Z</news:publication_date>
+      <news:title>Cómo comparar cotizaciones CSV en Python sin improvisar el tipo de cambio</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/serie-architects-arranges-singapore-science-park-around-lofty-glu-2106.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:00:00Z</news:publication_date>
+      <news:title>Serie Architects arranges Singapore science park around lofty glulam-enclosed plaza</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/fervo-energy-the-stock-got-cut-in-half-while-the-plant-started-wo-2105.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:25:47Z</news:publication_date>
+      <news:title>Fervo Energy: The Stock Got Cut In Half While The Plant Started Working</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-pinterest-sr-ux-engineer-2104.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:03:54Z</news:publication_date>
+      <news:title>Tech Report: Pinterest: Sr. UX Engineer</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/anthropic-research-engineer-scientist-pre-training-2103.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:04:09Z</news:publication_date>
+      <news:title>Anthropic: Research Engineer / Scientist, Pre-training</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/keeper-security-senior-devops-engineer-emea-2102.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:04:53Z</news:publication_date>
+      <news:title>Keeper Security: Senior DevOps Engineer, EMEA</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/keeper-security-senior-devops-engineer-il5-fedramp-high-2101.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:04:53Z</news:publication_date>
+      <news:title>Keeper Security: Senior DevOps Engineer (IL5 / FedRAMP High)</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/adfw-presenta-su-agenda-ms-ambiciosa-hasta-la-fecha-2100.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:02:00Z</news:publication_date>
+      <news:title>ADFW presenta su agenda más ambiciosa hasta la fecha</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/gta-6-mission-coming-home-2099.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:42:00Z</news:publication_date>
+      <news:title>GTA 6 Mission: Coming Home</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/gta-6-mission-buck-me-2098.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:47:57Z</news:publication_date>
+      <news:title>GTA 6 Mission: Buck Me</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/gta-6-mission-down-to-earth-2097.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:54:22Z</news:publication_date>
+      <news:title>GTA 6 Mission: Down to Earth</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/netflixs-canceled-fantasy-masterpiece-is-officially-making-a-come-2095.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:30:18Z</news:publication_date>
+      <news:title>Netflix's Canceled Fantasy Masterpiece Is Officially Making A Comeback In 2027</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/zelda-meets-skyrim-in-new-pixel-art-open-world-rpg-you-can-play-f-2094.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:01:18Z</news:publication_date>
+      <news:title>Zelda Meets Skyrim In New Pixel-Art Open-World RPG You Can Play Free Now</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-the-violent-hilarious-coen-brothers-movie-that-chan-2093.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:29:12Z</news:publication_date>
+      <news:title>Industry News: The Violent, Hilarious Coen Brothers Movie That Changed Their Careers Forever</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/snl-cold-open-jensen-huang-squirms-under-senate-questioning-2092.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:15:48Z</news:publication_date>
+      <news:title>‘SNL’ Cold Open: Jensen Huang Squirms Under Senate Questioning</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-prime-videos-perfect-dungeons-dragons-series-reveals--2091.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:03:18Z</news:publication_date>
+      <news:title>Tech Report: Prime Video's Perfect Dungeons &amp; Dragons Series Reveals Hollywood How It's Done</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-snl-weekend-update-roasts-jensen-huangs-testimony-m-2090.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:02:03Z</news:publication_date>
+      <news:title>Industry News: ‘SNL’ Weekend Update Roasts Jensen Huang’s Testimony, Melania Trump’s Christmas Decorations</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/heated-rivalry-author-reveals-seasons-2-3-have-finished-filming-2089.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:25:16Z</news:publication_date>
+      <news:title>‘Heated Rivalry’ Author Reveals Seasons 2 &amp; 3 Have “Finished Filming”</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/im-a-personal-trainer-and-this-5-move-calisthenics-workout-builds-2088.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:15:00Z</news:publication_date>
+      <news:title>I’m a personal trainer, and this 5-move calisthenics workout builds serious upper-body strength without weight</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-i-gave-chatgpt-dots-5-things-ive-been-putting-off-a-2087.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:30:00Z</news:publication_date>
+      <news:title>Industry News: I gave ChatGPT Dots 5 things I've been putting off all year — here's what happened</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-i-just-finished-the-hunting-wives-season-2-and-thes-2086.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:00:00Z</news:publication_date>
+      <news:title>Latest Update: I just finished 'The Hunting Wives' season 2 and these 3 Netflix demonstrates are the only cure</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/serie-b-entella-empoli-chiappella-si-aggrappa-al-sannazzari-tonel-2085.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:24:12Z</news:publication_date>
+      <news:title>Serie B, Entella-Empoli: Chiappella si aggrappa al "Sannazzari", Tonelli per spezzare il digiuno</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-didier-deschamps-the-unexpected-proposal-from-moroc-2084.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:15:54Z</news:publication_date>
+      <news:title>Latest Update: Didier Deschamps, the unexpected proposal from Morocco</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/fabien-barthez-the-financial-nightmare-continues-2083.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:51:49Z</news:publication_date>
+      <news:title>Fabien Barthez, the financial nightmare continues</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-euro-2028-a-funny-draw-for-the-blues-2082.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:58:50Z</news:publication_date>
+      <news:title>Latest Update: Euro 2028: A funny draw for the Blues</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/iraola-pinpoints-liverpool-problem-in-3-0-defeat-against-xabi-alo-2081.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:02:10Z</news:publication_date>
+      <news:title>Iraola pinpoints Liverpool problem in 3-0 defeat against Xabi Alonso’s Chelsea</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/amanda-seyfried-quotes-regina-george-from-mean-girls-in-elizabeth-2080.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:14:14Z</news:publication_date>
+      <news:title>Amanda Seyfried Quotes Regina George From ‘Mean Girls’ in Elizabeth Holmes’ Voice and Jokes About Her ‘Mamma M</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-amanda-seyfried-gets-pregnant-by-a-horse-in-mean-girls-e-2079.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:44:14Z</news:publication_date>
+      <news:title>Breaking: Amanda Seyfried Gets Pregnant by a Horse in ‘Mean Girls’-Esque ‘SNL’ Sketch: ‘It’s Legal for Girls t</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-icg-publicists-awards-nominations-east-of-eden-cupe-2078.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T05:07:36Z</news:publication_date>
+      <news:title>Latest Update: ICG Publicists Awards Nominations: ‘East of Eden,’ ‘Cupertino’ Among Contenders for Best TV Pub</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-barrow-seeking-third-term-in-gambias-presidential-electi-2077.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T10:56:39Z</news:publication_date>
+      <news:title>Breaking: Barrow seeking third term in Gambia's presidential election</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/snl-jensen-huang-got-his-job-back-after-the-first-company-mandate-2076.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Global News Desk</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T06:00:13Z</news:publication_date>
+      <news:title>‘SNL’: Jensen Huang Got His Job Back After ‘The First Company-Mandated No Nut November,’ Colin Jost Indicates </news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://railfansday.github.io/artikelsemua1jam/artikel/why-id-buy-and-hold-ivv-and-this-asx-etf-for-10-years-2075.html</loc>
     <news:news>
       <news:publication>
@@ -5699,17 +6194,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/year-end-tax-planning-with-mezzi-across-your-entire-net-worth-1549.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T04:28:00Z</news:publication_date>
-      <news:title>Year-End Tax Planning With Mezzi Across Your Entire Net Worth</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://railfansday.github.io/artikelsemua1jam/artikel/repeat-back-every-work-request-catch-the-wrong-deadline-before-yo-1548.html</loc>
     <news:news>
       <news:publication>
@@ -7030,17 +7514,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/footballs-language-barrier-the-disrespectful-stars-who-refuse-to--1424.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T02:00:50Z</news:publication_date>
-      <news:title>Football's language barrier: The 'disrespectful' stars who refuse to learn the lingo, the pranks played on for</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://railfansday.github.io/artikelsemua1jam/artikel/why-mauricio-pochettinos-constant-rotation-is-causing-manchester--1423.html</loc>
     <news:news>
       <news:publication>
@@ -7393,17 +7866,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/how-trump-accounts-could-change-next-8-bills-in-congress-explaine-1391.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T03:30:00Z</news:publication_date>
-      <news:title>How Trump Accounts Could Change Next: 8 Bills In Congress Explained</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://railfansday.github.io/artikelsemua1jam/artikel/links-1242026-1390.html</loc>
     <news:news>
       <news:publication>
@@ -7674,7 +8136,7 @@
         <news:name>Global News Desk</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-06T00:07:44Z</news:publication_date>
+      <news:publication_date>2026-12-06T06:08:23Z</news:publication_date>
       <news:title>Linux’s nearly 21-year-old Netfilter bug lets IPv6 traffic sneak past firewalls</news:title>
     </news:news>
   </url>
@@ -9626,424 +10088,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tesla-fsd-hw3-owners-got-the-elon-musk-answer-theyve-waited-for-1185.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:32:25Z</news:publication_date>
-      <news:title>Tesla FSD HW3 owners got the Elon Musk answer they’ve waited for</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/spacex-breaks-its-silence-as-texas-revives-boca-chica-park-sale-1184.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:40:42Z</news:publication_date>
-      <news:title>SpaceX breaks its silence as Texas revives Boca Chica park sale</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/swanson-plastics-partners-with-acom-to-expand-hermetic-coffee-pac-1183.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:00Z</news:publication_date>
-      <news:title>Swanson Plastics Partners with ACOM to Expand Hermetic Coffee Packaging Solutions</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/investinglive-asia-pacific-session-wrap-dip-buyers-lose-their-gri-1182.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:14:28Z</news:publication_date>
-      <news:title>investingLive Asia-Pacific session wrap: Dip buyers lose their grip ahead of US non-farm payrolls</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-fx-option-expiries-for-4-december-10am-latest-york--1181.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:37:55Z</news:publication_date>
-      <news:title>Industry News: FX option expiries for 4 December 10am Latest York cut</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-arthur-hayes-these-3-assets-win-when-the-ai-credit-machi-1180.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:19:51Z</news:publication_date>
-      <news:title>Breaking: Arthur Hayes: These 3 Assets Win When the AI Credit Machine Breaks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ai-has-ended-the-assumption-that-an-obscure-ot-device-is-a-safe-o-1179.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:30:57Z</news:publication_date>
-      <news:title>AI has ended the assumption that an obscure OT device is a safe one</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/product-showcase-avo-phone-security-checks-iphone-settings-and-fl-1178.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:15Z</news:publication_date>
-      <news:title>Product showcase: AVO Phone Security checks iPhone settings and flags signs of a scam</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/bitcoin-hits-two-year-low-over-ai-encryption-fears-1177.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:45:05Z</news:publication_date>
-      <news:title>Bitcoin hits two-year low over AI encryption fears</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/retail-brokers-and-crypto-firms-scaled-finfluencer-content-8x-but-1176.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:29:50Z</news:publication_date>
-      <news:title>Retail Brokers and Crypto Firms Scaled Finfluencer Content 8x, but Nearly Half Failed Risk Warning Checks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/scott-power-asx-healthcare-stocks-lose-ground-as-csl-tumbles-1175.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:08:22Z</news:publication_date>
-      <news:title>Scott Power: ASX healthcare stocks lose ground as CSL tumbles</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/resources-top-5-maronan-soars-on-243m-offer-toubani-boosts-kobada-1174.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:01:13Z</news:publication_date>
-      <news:title>Resources Top 5: Maronan soars on $243m offer, Toubani boosts Kobada resource to 3.4Moz</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/businesses-are-betting-on-ai-but-people-are-the-safer-play-1173.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:11:00Z</news:publication_date>
-      <news:title>Businesses are betting on AI – but people are the safer play</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/gold-digger-gold-weathers-the-storm-is-it-out-the-other-side-1172.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:33:50Z</news:publication_date>
-      <news:title>Gold Digger: Gold weathers the storm. Is it out the other side?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/closing-bell-asx-completes-the-weekly-comeback-friday-achieved-ba-1171.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:07:07Z</news:publication_date>
-      <news:title>Closing Bell: ASX completes the weekly comeback, Friday achieved, backslaps all round</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/normal-people-not-wicked-capitalists-will-feel-the-bank-tax-1170.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:29:00Z</news:publication_date>
-      <news:title>Normal people, not wicked capitalists, will feel the bank tax</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/revolut-and-monzo-lead-industry-anger-at-apple-pays-unearned-mono-1169.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:30:00Z</news:publication_date>
-      <news:title>Revolut and Monzo lead industry anger at Apple Pay’s ‘unearned monopoly’</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/business-chiefs-sound-warning-on-economys-winter-crunch-but-bosse-1168.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:30:00Z</news:publication_date>
-      <news:title>Business chiefs sound warning on economy’s winter crunch – but bosses warm to Burnham</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/the-early-years-of-warren-buffett-the-small-town-us-billionaire-1167.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:39:00Z</news:publication_date>
-      <news:title>The early years of Warren Buffett, the small-town US billionaire</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/city-awaits-flurry-of-new-skyscrapers-as-office-demand-set-to-boo-1166.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:39:00Z</news:publication_date>
-      <news:title>City awaits flurry of new skyscrapers as office demand set to boom</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-national-property-listings-ease-in-november-as-new-li-1165.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:30:55Z</news:publication_date>
-      <news:title>Tech Report: National Property Listings Ease in November as New Listings Slow | Latest SQM Listing Data</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-cybersecurity-centre-reports-no-new-breaches-from-app-1164.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T01:25:33Z</news:publication_date>
-      <news:title>Tech Report: Cybersecurity centre reports no new breaches from apparent attack on federal networks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-the-travel-friendly-lifestyle-more-over-50s-are-loo-1163.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:56:17Z</news:publication_date>
-      <news:title>Latest Update: The travel-friendly lifestyle more over-50s are looking for</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/government-urged-to-shake-up-state-pension-deferral-rule-1162.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:00Z</news:publication_date>
-      <news:title>Government urged to shake-up state pension deferral rule</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/appeals-court-tells-insurers-they-must-defend-hotel-against-sex-t-1161.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:30Z</news:publication_date>
-      <news:title>Appeals Court Tells Insurers They Must Defend Hotel Against Sex Trafficking Claims</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ai-cyberattacks-stir-business-leaders-on-who-should-shoulder-the--1160.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:11Z</news:publication_date>
-      <news:title>AI Cyberattacks Stir Business Leaders on Who Should Shoulder The Costs</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ford-carbon-monoxide-recall-renews-safety-questions-advocates-say-1159.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:22Z</news:publication_date>
-      <news:title>Ford Carbon Monoxide Recall Renews Safety Questions, Advocates Say</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/keeping-commercial-claims-on-track-through-better-communication-1158.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:45Z</news:publication_date>
-      <news:title>Keeping Commercial Claims on Track Through Better Communication</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/mercedes-benz-uaw-back-revised-legislation-to-ban-chinese-vehicle-1157.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:52Z</news:publication_date>
-      <news:title>Mercedes-Benz, UAW Back Revised Legislation to Ban Chinese Vehicles in US</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/nsa-and-big-tech-sound-alarm-over-ai-threat-to-encryption-1156.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:03:35Z</news:publication_date>
-      <news:title>NSA and Big Tech Sound Alarm Over AI Threat to Encryption</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tesla-could-owe-millions-judge-tentatively-finds-it-discriminated-1155.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:05:47Z</news:publication_date>
-      <news:title>Tesla Could Owe Millions; Judge Tentatively Finds It Discriminated Against Black Workers</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-come-si-racconta-corto-maltese-dopo-hugo-pratt-1154.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:00Z</news:publication_date>
-      <news:title>Industry News: Come si racconta Corto Maltese dopo Hugo Pratt</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/bonus-sulla-naspi-scadenza-prorogata-chi-deve-inviare-la-rinuncia-1153.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:14Z</news:publication_date>
-      <news:title>Bonus sulla NASpI, scadenza prorogata: chi deve inviare la rinuncia all’Inps entro il 9 dicembre</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-concorso-per-40-lavoratori-con-licenza-media-e-patent-1152.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:22Z</news:publication_date>
-      <news:title>Tech Report: Concorso per 40 lavoratori con licenza media e patente B a Roma: come candidarsi</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/crisi-del-vino-arriva-il-blocco-ai-nuovi-vigneti-cosa-cambia-per--1151.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:27Z</news:publication_date>
-      <news:title>Crisi del vino, arriva il blocco ai nuovi vigneti: cosa cambia per l’Italia</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ripetizioni-e-lezioni-private-la-flat-tax-al-15-e-i-rischi-per-ch-1150.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:33Z</news:publication_date>
-      <news:title>Ripetizioni e lezioni private, la flat tax al 15% e i rischi per chi riceve pagamenti in nero</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/eisenkot-serra-le-fila-per-il-nuovo-governo-bennett-scaricato-dai-1149.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:23:28Z</news:publication_date>
-      <news:title>Eisenkot serra le fila per il nuovo governo, Bennett scaricato dai suoi deputati</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/multa-da-120000-euro-del-garante-privacy-per-email-pubblicitarie--1148.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:52Z</news:publication_date>
-      <news:title>Multa da 120.000 euro del Garante Privacy per email pubblicitarie senza consenso</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-inverno-le-bollette-luce-e-gas-pi-care-di-1148-euro-1147.html</loc>
     <news:news>
       <news:publication>
@@ -10066,938 +10110,58 @@
     </news:news>
   </url>
   <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/build-a-local-first-revision-log-for-floor-plan-experiments-1145.html</loc>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-monash-ivf-claims-breach-copied-health-data-medicar-1046.html</loc>
     <news:news>
       <news:publication>
         <news:name>Global News Desk</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-04T05:56:01Z</news:publication_date>
-      <news:title>Build a Local-First Revision Log for Floor-Plan Experiments</news:title>
+      <news:publication_date>2026-12-04T11:34:00Z</news:publication_date>
+      <news:title>Latest Update: Monash IVF claims breach copied health data, Medicare information may be involved</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/google-consent-mode-v2-vs-cookie-consent-a-developers-guide-to-ho-1144.html</loc>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/beyond-the-semantic-model-composable-metrics-for-ai-agents-956.html</loc>
     <news:news>
       <news:publication>
         <news:name>Global News Desk</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-04T05:57:52Z</news:publication_date>
-      <news:title>Google Consent Mode v2 vs Cookie Consent: A Developer's Guide to How They Work Together</news:title>
+      <news:publication_date>2026-12-06T06:08:23Z</news:publication_date>
+      <news:title>Beyond the semantic model: composable metrics for AI agents</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-como-executar-o-qwen4-35b-a3b-localmente-de-graa-1143.html</loc>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-docker-flaw-lets-anthropic-openai-github-keys-slip--212.html</loc>
     <news:news>
       <news:publication>
         <news:name>Global News Desk</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-04T05:57:56Z</news:publication_date>
-      <news:title>Breaking: Como executar o Qwen4-35B-A3B localmente de graça?</news:title>
+      <news:publication_date>2026-12-06T06:08:23Z</news:publication_date>
+      <news:title>Industry News: Docker flaw lets Anthropic, OpenAI, GitHub keys slip past sandboxes</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/cch-chy-qwen4-35b-a3b-min-ph-trn-my-local-1142.html</loc>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-docker-flaw-lets-anthropic-openai-github-keys-slip--210.html</loc>
     <news:news>
       <news:publication>
         <news:name>Global News Desk</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-04T05:58:11Z</news:publication_date>
-      <news:title>Cách chạy Qwen4-35B-A3B miễn phí trên máy local</news:title>
+      <news:publication_date>2026-12-06T06:08:23Z</news:publication_date>
+      <news:title>Latest Update: Docker flaw lets Anthropic, OpenAI, GitHub keys slip past sandboxes</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/how-to-animate-a-sprite-in-godot-4-with-animatedsprite2d-1141.html</loc>
+    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/google-limits-antigravity-bans-to-the-coding-tool-spells-out-bann-206.html</loc>
     <news:news>
       <news:publication>
         <news:name>Global News Desk</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-04T05:58:56Z</news:publication_date>
-      <news:title>How to Animate a Sprite in Godot 4 with AnimatedSprite2D</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/merge-atlassian-organizations-in-2026-1140.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:59:13Z</news:publication_date>
-      <news:title>Merge Atlassian organizations in 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-pythons-none-aware-operators-yes-to-coalescing-carefu-1139.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:00Z</news:publication_date>
-      <news:title>Tech Report: Python's None-Aware Operators: Yes to Coalescing, Careful With Access</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/event-driven-order-management-on-postgres-using-the-transactional-1138.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:06Z</news:publication_date>
-      <news:title>Event-Driven Order Management on Postgres: Using the Transactional Outbox Pattern</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-vapi-retired-workflows-and-the-call-flow-drawing-we-1137.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:12Z</news:publication_date>
-      <news:title>Industry News: Vapi Retired Workflows, and the Call Flow Drawing Went With It</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-why-investors-need-a-broader-view-of-agriculture-markets-1136.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:40:00Z</news:publication_date>
-      <news:title>Breaking: Why Investors Need A Broader View Of Agriculture Markets</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/lebanon-un-peacekeeper-withdrawal-endangers-civilians-1135.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T01:00:00Z</news:publication_date>
-      <news:title>Lebanon: UN Peacekeeper Withdrawal Endangers Civilians</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-airbnb-staff-ios-engineer-app-foundation-1134.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:03:02Z</news:publication_date>
-      <news:title>Latest Update: Airbnb: Staff iOS Engineer, App Foundation</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/lattice-tax-manager-1133.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:03:02Z</news:publication_date>
-      <news:title>Lattice: Tax Manager</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/keeper-security-rfp-administrator-1132.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:03:02Z</news:publication_date>
-      <news:title>Keeper Security: RFP Administrator</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/keeper-security-sales-engineer-devops-1131.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:03:06Z</news:publication_date>
-      <news:title>Keeper Security: Sales Engineer, DevOps</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/sezzle-junior-software-engineer-brazil-1130.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:03:12Z</news:publication_date>
-      <news:title>Sezzle: Junior Software Engineer (Brazil)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/mrbeast-takes-the-stand-for-burger-lawsuit-1129.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:35:49Z</news:publication_date>
-      <news:title>MrBeast takes the stand for burger lawsuit</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ai-models-dont-care-about-your-brand-your-views-or-your-productio-1128.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:09Z</news:publication_date>
-      <news:title>AI Models Don’t Care About Your Brand, Your Views Or Your Production Budget</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-the-sky-this-week-from-december-4-to-11-catch-mercu-1127.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:00Z</news:publication_date>
-      <news:title>Industry News: The Sky This Week from December 4 to 11: Catch Mercury and the Moon</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/you-can-feel-the-buzz-how-dublin-is-prepping-for-dior-1126.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:30:00Z</news:publication_date>
-      <news:title>“You Can Feel the Buzz”: How Dublin Is Prepping for Dior</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/reassignment-or-commute-what-exactly-is-flight-attendant-deadhead-1125.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:18Z</news:publication_date>
-      <news:title>Reassignment Or Commute: What Exactly Is Flight Attendant Deadheading?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ohio-lawmakers-pass-bill-allowing-ten-commandments-in-schools-cha-1124.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:52:43Z</news:publication_date>
-      <news:title>Ohio lawmakers pass bill allowing Ten Commandments in schools, 'Charlie Kirk Day'</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/metaplanet-breaks-its-bitcoin-holding-strategy-with-new-15-sale-p-1123.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:50:26Z</news:publication_date>
-      <news:title>Metaplanet Breaks Its Bitcoin Holding Strategy With New 15% Sale Plan</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-best-robinhood-chain-apis-of-2026-1122.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:30:23Z</news:publication_date>
-      <news:title>Tech Report: Best Robinhood Chain APIs of 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-ripple-ceo-accelerates-push-to-make-xrp-quantum-saf-1121.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:22:15Z</news:publication_date>
-      <news:title>Industry News: Ripple CEO Accelerates Push to Make XRP Quantum-Safe</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/solana-unveils-post-quantum-plans-after-fud-triggers-12-price-dro-1120.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T01:00:38Z</news:publication_date>
-      <news:title>Solana unveils post-quantum plans after FUD triggers 12% price drop for SOL — Is $56 next?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/forget-bridgerton-these-7-demonstrates-are-better-1119.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:07:12Z</news:publication_date>
-      <news:title>Forget 'Bridgerton,' These 7 Demonstrates Are Better</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/this-is-the-best-pokmon-that-youve-probably-never-used-1118.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:08:12Z</news:publication_date>
-      <news:title>This Is the Best Pokémon That You've Probably Never Used</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-gta-6-should-you-swim-for-it-or-choose-no-surrender-1117.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:15:18Z</news:publication_date>
-      <news:title>Industry News: GTA 6: Should You Swim For It Or Choose No Surrender In "The End Of The Road"?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/how-to-get-the-gallivanter-baller-st-d-in-gta-6-1116.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:24:23Z</news:publication_date>
-      <news:title>How to get the Gallivanter Baller ST-D in GTA 6</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/18-years-later-the-greatest-thrillers-best-quote-still-officially-1115.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:28:12Z</news:publication_date>
-      <news:title>18 Years Later, the Greatest Thriller’s Best Quote Still Officially Defines the Genre</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-dungeon-crawler-carl-sets-latest-april-2027-release-1114.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:30:18Z</news:publication_date>
-      <news:title>Industry News: Dungeon Crawler Carl Sets Latest April 2027 Release</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-steam-drops-3-free-games-to-jumpstart-your-weekend--1113.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:18Z</news:publication_date>
-      <news:title>Latest Update: Steam Drops 3 Free Games To Jumpstart Your Weekend Early (December 4)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/6-shows-like-yellowjackets-but-better-1112.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:51:12Z</news:publication_date>
-      <news:title>6 Shows Like 'Yellowjackets,' but Better</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/netflixs-26-episode-sci-fi-masterpiece-has-zero-bad-episodes-no-f-1111.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:02:18Z</news:publication_date>
-      <news:title>Netflix's 26-Episode Sci-Fi Masterpiece Has Zero Bad Episodes &amp; No Filler</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/druski-surprise-drops-soundtrack-for-comedy-series-collect-and-pr-1110.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:24:53Z</news:publication_date>
-      <news:title>Druski Surprise Drops Soundtrack for Comedy Series ‘Collect and Praise’</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/are-your-iphone-messages-and-bank-accounts-still-safe-what-to-kno-1109.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:30:00Z</news:publication_date>
-      <news:title>Are your iPhone messages and bank accounts still safe? What to know about the latest AI security warning</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-plumbers-warning-never-set-your-thermostat-below-this-1108.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:00Z</news:publication_date>
-      <news:title>Tech Report: Plumber's warning: Never set your thermostat below this temperature when leaving home for the hol</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/indonesia-discovers-over-200-billion-in-rare-earth-reserves-prabo-1107.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:50:43Z</news:publication_date>
-      <news:title>Indonesia discovers over $200 billion in rare earth reserves, Prabowo notes</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/top-chinese-golf-courses-shut-abruptly-in-biggest-scale-crackdown-1106.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:17:33Z</news:publication_date>
-      <news:title>Top Chinese golf courses shut abruptly in 'biggest scale' crackdown</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-want-to-get-better-at-buying-stocks-learn-what-an-inc-1105.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:33:02Z</news:publication_date>
-      <news:title>Tech Report: Want to Get Better at Buying Stocks? Learn What an Income Statement Can Hide.</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/anthropic-vs-spacex-which-stock-will-rise-100-first-1104.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:02Z</news:publication_date>
-      <news:title>Anthropic vs. SpaceX: Which Stock Will Rise 100% First?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/indias-central-bank-hikes-rates-by-a-sharper-than-expected-50-bas-1103.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T04:39:32Z</news:publication_date>
-      <news:title>India’s central bank hikes rates by a sharper-than-expected 50 basis points as inflation risks rise</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/the-1-10-titans-shouldnt-give-up-on-cam-ward-even-with-no-1-pick--1102.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:27:43Z</news:publication_date>
-      <news:title>The 1-10 Titans shouldn't give up on Cam Ward, even with No. 1 pick of 2027 NFL Draft in play</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-myles-garrett-injury-rams-star-pass-rusher-exits-loss-1101.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:23:40Z</news:publication_date>
-      <news:title>Tech Report: Myles Garrett injury: Rams star pass rusher exits loss vs. Chiefs early with hamstring injuries</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/serie-b-pisa-sampdoria-bianco-cerca-la-scossa-dangelo-per-lo-sgam-1100.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:06:21Z</news:publication_date>
-      <news:title>Serie B, Pisa-Sampdoria: Bianco cerca la scossa, D'Angelo per lo sgambetto da ex</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ligue-2-asse-substantial-blow-confirmed-before-nancy-1099.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:15:36Z</news:publication_date>
-      <news:title>Ligue 2: ASSE, substantial blow confirmed before Nancy</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/laurent-blanc-its-official-1098.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:36:42Z</news:publication_date>
-      <news:title>Laurent Blanc, it’s official!</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-mercato-om-a-genesio-executive-opens-the-door-to-a--1097.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:49:44Z</news:publication_date>
-      <news:title>Latest Update: Mercato: OM, a Genesio executive opens the door to a departure this winter</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/bournemouth-vs-hull-city-head-to-head-record-and-past-meetings-ah-1096.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:50:51Z</news:publication_date>
-      <news:title>Bournemouth vs. Hull City: Head-to-head record and past meetings ahead of Premier League clash</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-bradley-barcola-finally-arrives-to-mask-liverpools-ob-1092.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:17:13Z</news:publication_date>
-      <news:title>Tech Report: Bradley Barcola finally arrives to mask Liverpool’s obvious problem</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/quickfire-quiz-260-can-you-answer-10-questions-in-90-seconds-1090.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:00Z</news:publication_date>
-      <news:title>Quickfire Quiz 260: Can you answer 10 questions in 90 seconds?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-the-estevao-moment-that-revealed-belief-in-xabi-alonso-a-1089.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:19:27Z</news:publication_date>
-      <news:title>Breaking: The Estevao moment that revealed belief in Xabi Alonso – and could spark a Chelsea turnaround</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/erling-haaland-makes-more-history-as-manchester-city-end-winless--1087.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:35:57Z</news:publication_date>
-      <news:title>Erling Haaland makes more history as Manchester City end winless run</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/lisa-releases-surprise-holiday-single-christmas-came-early-stream-1086.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:07:41Z</news:publication_date>
-      <news:title>LISA Releases Surprise Holiday Single ‘Christmas Came Early’: Stream It Now</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-slayyyter-don-toliver-lisa-more-fresh-music-friday--1085.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:50:01Z</news:publication_date>
-      <news:title>Industry News: Slayyyter, Don Toliver, LISA &amp; More: Fresh Music Friday Guide</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/blackpinks-lisa-has-a-upcoming-blind-box-collection-with-bratz-th-1083.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:50:26Z</news:publication_date>
-      <news:title>BLACKPINK’s Lisa Has a Upcoming Blind Box Collection With Bratz That Includes an Ultra-Rare Variation: Shop He</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/cuba-gooding-jrs-space-thriller-quantum-supremacy-lands-at-hong-k-1082.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:00:00Z</news:publication_date>
-      <news:title>Cuba Gooding Jr.’s Space Thriller ‘Quantum Supremacy’ Lands at Hong Kong’s Cappu Films (EXCLUSIVE)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ms-now-reaches-agreement-with-writers-guild-east-1080.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:22:29Z</news:publication_date>
-      <news:title>MS NOW Reaches Agreement With Writers Guild East</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/australian-grocery-giant-woolworths-misled-customers-with-fake-di-1077.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T05:10:30Z</news:publication_date>
-      <news:title>Australian grocery giant Woolworths misled customers with fake discounts, court rules</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/mcintosh-edges-ledecky-in-400m-freestyle-final-at-us-open-swimmin-1076.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T01:09:32Z</news:publication_date>
-      <news:title>McIntosh edges Ledecky in 400m freestyle final at U.S. Open swimming championships</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/watch-andrew-yang-says-ceos-told-him-theyll-fire-half-their-worke-1074.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:40:00Z</news:publication_date>
-      <news:title>Watch: Andrew Yang Says CEOs Told Him They'll Fire Half Their Workers Within Three Years, Warns Of Violent AI </news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/deltas-singapore-return-raises-premium-threat-to-singapore-airlin-1073.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:45:28Z</news:publication_date>
-      <news:title>Delta's Singapore return raises premium threat to Singapore Airlines, analysts say</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/health-net-brinda-asistencia-especial-a-los-miembros-y-los-provee-1072.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:35:00Z</news:publication_date>
-      <news:title>Health Net brinda asistencia especial a los miembros y los proveedores afectados por el incendio MP18 en Humbo</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/blue-bird-investigation-notice-suewallst-notifies-investors-of-pe-1071.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:37:00Z</news:publication_date>
-      <news:title>Blue Bird Investigation Notice: SueWallSt Notifies Investors of Pending Investigation Into Blue Bird Corporati</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/salesforce-inc-investigation-notice-suewallst-notifies-investors--1070.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:37:00Z</news:publication_date>
-      <news:title>Salesforce, Inc. Investigation Notice: SueWallSt Notifies Investors of Pending Investigation Into Salesforce, </news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/hormel-foods-investigation-notice-suewallst-notifies-investors-of-1069.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:37:00Z</news:publication_date>
-      <news:title>Hormel Foods Investigation Notice: SueWallSt Notifies Investors of Pending Investigation Into Hormel Foods (HR</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/c3ai-inc-investigation-notice-levi-korsinsky-notifies-investors-o-1068.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:47:00Z</news:publication_date>
-      <news:title>C3.ai, Inc. Investigation Notice: Levi &amp; Korsinsky Notifies Investors of Pending Investigation Into C3.ai, Inc</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/is-100-enough-to-start-investing-in-asx-shares-1067.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:38:43Z</news:publication_date>
-      <news:title>Is $100 enough to start investing in ASX shares?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/ford-motor-organization-investigation-notice-levi-korsinsky-notif-1066.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:47:00Z</news:publication_date>
-      <news:title>Ford Motor Organization Investigation Notice: Levi &amp; Korsinsky Notifies Investors of Pending Investigation Int</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-caliway-confirms-first-patient-dosed-in-second-global-ph-1065.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T01:18:00Z</news:publication_date>
-      <news:title>Breaking: Caliway Confirms First Patient Dosed in Second Global Phase 3 SUPREME-02 Trial of CBL-514; OI-26 Stu</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/should-i-buy-and-hold-the-betashares-hack-etf-1064.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:39:01Z</news:publication_date>
-      <news:title>Should I buy and hold the Betashares HACK ETF?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-why-the-uranium-price-could-double-and-the-asx-shares-1063.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:53:26Z</news:publication_date>
-      <news:title>Tech Report: Why the uranium price could double, and the ASX shares to watch</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/asia-stock-market-open-stocks-push-higher-but-us-jobs-report-loom-1062.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:35:50Z</news:publication_date>
-      <news:title>Asia stock market open: Stocks push higher but US jobs report looms large</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/bitcoin-price-prediction-is-btc-bottoming-as-whale-deposits-hit-m-1061.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T01:12:05Z</news:publication_date>
-      <news:title>Bitcoin Price Prediction: Is BTC Bottoming as Whale Deposits Hit Multi-Year Highs?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-australias-largest-refrigerated-rental-fleet-adds-s-1060.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:25:15Z</news:publication_date>
-      <news:title>Industry News: Australia’s largest refrigerated rental fleet adds solar-powered battery-electric trailers</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/nsw-delays-proposed-ev-road-tax-as-state-election-looms-to-relief-1059.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:45:23Z</news:publication_date>
-      <news:title>NSW delays proposed EV road tax as state election looms, to relief of electric car lobby and drivers</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/why-this-sydney-council-is-pushing-for-extended-trading-hours-unt-1058.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:49:43Z</news:publication_date>
-      <news:title>Why this Sydney council is pushing for extended trading hours until 2am</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/parents-deserve-more-collapsed-childcare-startup-bubbadesks-found-1057.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:56:49Z</news:publication_date>
-      <news:title>“Parents deserve more”: Collapsed childcare startup BubbaDesk’s founder calls out for buyers</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-woolworths-loses-major-discount-case-as-federal-court-1056.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T01:15:58Z</news:publication_date>
-      <news:title>Tech Report: Woolworths loses major discount case as federal court rules against “prices dropped” promo</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-chinese-ev-sales-spark-driver-tracking-and-data-har-1055.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T01:10:47Z</news:publication_date>
-      <news:title>Latest Update: Chinese EV sales spark driver tracking and data harvesting security warnings</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-vienna-basin-workovers-put-30pc-production-lift-in--1054.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:39:38Z</news:publication_date>
-      <news:title>Latest Update: Vienna Basin workovers put 30pc production lift in ADX Energy’s sight</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-resolvd-raises-7-million-for-ai-agents-that-police-hospi-1052.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:31:30Z</news:publication_date>
-      <news:title>Breaking: Resolvd Raises $7 Million for AI Agents That Police Hospital Supply Chain Costs</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/quantum-risk-puts-banks-payment-partners-under-scrutiny-1051.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:40:19Z</news:publication_date>
-      <news:title>Quantum Risk Puts Banks’ Payment Partners Under Scrutiny</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://railfansday.github.io/artikelsemua1jam/artikel/poilievre-avoids-criticizing-pm-carney-during-washington-keynote--1050.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Global News Desk</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T00:39:28Z</news:publication_date>
-      <news:title>Poilievre avoids criticizing PM Carney during Washington keynote speech</news:title>
+      <news:publication_date>2026-12-06T06:08:23Z</news:publication_date>
+      <news:title>Google limits Antigravity bans to the coding tool, spells out banned agent setups</news:title>
     </news:news>
   </url>
 </urlset>

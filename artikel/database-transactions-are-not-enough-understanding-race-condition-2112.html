@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Transactions Are Not Enough: Understanding Race Conditions in Laravel</title>
+    <meta name="description" content="If you've worked with Laravel for a while, you've probably used DB::transaction() many times. You wrap a few database operations in a transaction, commit e">
+    <meta name="keywords" content="database, transactions, enough, understanding, race, conditions">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/database-transactions-are-not-enough-understanding-race-condition-2112.html">
+    <meta property="og:title" content="Database Transactions Are Not Enough: Understanding Race Conditions in Laravel">
+    <meta property="og:description" content="If you've worked with Laravel for a while, you've probably used DB::transaction() many times. You wrap a few database operations in a transaction, commit e">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8nkufhvdfnpg7yxkhs2e.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/database-transactions-are-not-enough-understanding-race-condition-2112.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Database Transactions Are Not Enough: Understanding Race Conditions in Laravel", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8nkufhvdfnpg7yxkhs2e.png"], "datePublished": "2026-12-06T06:00:27", "dateModified": "2026-12-06T06:06:26.438097", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/database-transactions-are-not-enough-understanding-race-condition-2112.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Database Transactions Are Not Enough: Understanding Race Conditions in Laravel", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/database-transactions-are-not-enough-understanding-race-condition-2112.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Database Transactions Are Not Enough: Understanding Race Conditions in Laravel?", "acceptedAnswer": {"@type": "Answer", "text": "If you've worked with Laravel for a while, you've probably used DB::transaction() many times."}}, {"@type": "Question", "name": "What are the key details about Database Transactions Are Not Enough: Understanding Race Conditions in Laravel?", "acceptedAnswer": {"@type": "Answer", "text": "You wrap a few database operations in a transaction, commit everything together, and assume your data is safe."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-06T06:00:27">
+    <meta property="article:modified_time" content="2026-12-06T06:06:26.438097">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Database Transactions Are Not Enough: Understanding Race Conditions in Laravel">
+    <meta name="twitter:description" content="If you've worked with Laravel for a while, you've probably used DB::transaction() many times. You wrap a few database operations in a transaction, commit e">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8nkufhvdfnpg7yxkhs2e.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Database Transactions Are Not Enough: Understanding Race Conditions in Laravel</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 6 min read (1254 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Database Transactions Are Not Enough: Understanding Race Conditions in Laravel%20https://railfansday.github.io/artikelsemua1jam/artikel/database-transactions-are-not-enough-understanding-race-condition-2112.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Database Transactions Are Not Enough: Understanding Race Conditions in Laravel&url=https://railfansday.github.io/artikelsemua1jam/artikel/database-transactions-are-not-enough-understanding-race-condition-2112.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>If you've worked with Laravel for a while, you've probably used DB::transaction() many times.</li><li style='margin-bottom:6px;'>You wrap a few database operations in a transaction, commit everything together, and assume your data is safe.</li><li style='margin-bottom:6px;'>But there is a problem: a database transaction does not automatically prevent every race condition.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2112"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2112"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2112"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Database Transactions Are Not Enough: Understanding Race Conditions in Laravel" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8nkufhvdfnpg7yxkhs2e.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2112">If you've worked with Laravel for a while, you've probably used DB::transaction() many times.</p>
+<p>You wrap a few database operations in a transaction, commit everything together, and assume your data is safe.</p>
+<p>But there is a problem: a database transaction does not automatically prevent every race condition.</p>
+<p>Two requests can execute at the same time, read the same data, make decisions based on that data, and overwrite each other's changes.</p>
+<p>This becomes especially dangerous in financial systems, inventory management, booking platforms, and any application where multiple customers can modify the same resource concurrently.</p>
+<p>In this article, we'll explore how race conditions happen, why transactions alone aren't always enough, and how to handle them using Laravel and database-level concurrency controls.</p>
+<p>A race condition occurs when the correctness of an operation depends on the timing or order of concurrent operations.</p>
+<p>Imagine a user has a wallet balance of 100.</p>
+<p>Two requests arrive almost simultaneously:.</p>
+<p>Both requests read the balance before either one updates it.</p>
+<p>Both requests believe the withdrawal is valid.</p>
+<p>The final balance is 20, even though the application accepted two withdrawals of 80.</p>
+<p>The problem isn't that the database failed to execute an enhancement.</p>
+<p>The problem is that both requests made decisions using the same stale data.</p>
+<p>This is a classic example of a race condition, specifically a lost patch caused by concurrent read-modify-write operations.</p>
+<p>A common first attempt is to wrap the operation in a transaction:.</p>
+<p>Recent findings suggest that if an exception occurs, the database rolls back the transaction. If everything succeeds, it commits.</p>
+<p>But atomicity doesn't necessarily mean that concurrent transactions cannot interfere with each other.</p>
+<p>Depending on the database engine and transaction isolation level, both transactions may still read a balance of 100 before either writes its enhancement.</p>
+<p>A transaction protects a group of database operations from being partially committed. It does not automatically mean that every read is protected from concurrent changes.</p>
+<p>To solve the problem, we need to choose the right mechanism for the operation.</p>
+<p>One solution is to lock the database row before reading it.</p>
+<p>In Laravel, we can use lockForUpdate():.</p>
+<p>Request B sees 20 instead of 100 and rejects the withdrawal.</p>
+<p>The race condition is prevented.</p>
+<p>lockForUpdate() is a pessimistic locking mechanism. The lock is generally held until the transaction ends.</p>
+<p>That's why it should be used inside a transaction:.</p>
+<p>Without a surrounding transaction, the lock may not protect the subsequent operations in the way you expect.</p>
+<p>Financial balances and inventory reservations are common examples.</p>
+<p>In a recent development, however, locks introduce contention. If many requests need the same row, they may spend significant time waiting.</p>
+<p>Keep transactions short and avoid performing external API calls or other slow operations while holding database locks.</p>
+<p>There is another approach that is often simpler and more efficient.</p>
+<p>Instead of reading a balance, checking it in PHP, and then updating it, let the database perform the check and update in a single statement.</p>
+<p>The database executes the update conditionally.</p>
+<p>The key part is that the condition and update happen in one database statement.</p>
+<p>If two requests attempt to withdraw 80 from a balance of 100:.</p>
+<p>This is an example of using the database's atomic upgrade capabilities instead of implementing a read-modify-write operation in application code.</p>
+<p>A useful rule: If your business operation can be expressed as a conditional SQL update, consider doing that before introducing explicit row locking.</p>
+<p>Of course, if the operation involves multiple records or more complex business rules, you may still need a transaction.</p>
+<p>Pessimistic locking assumes that conflicts may happen and locks the resource before modifying it.</p>
+<p>Optimistic locking takes a different approach.</p>
+<p>It assumes conflicts are relatively uncommon and detects whether another transaction has modified the record since it was read.</p>
+<p>A common implementation uses a version column.</p>
+<p>Imagine our products table has:.</p>
+<p>Every successful update increments the version.</p>
+<p>Two requests read the same product and both receive version 5.</p>
+<p>Request A updates the product first:.</p>
+<p>Recent findings suggest that the revision succeeds. The version becomes 6.</p>
+<p>Request B then tries to upgrade using version 5:.</p>
+<p id="sec-mid-2112">No rows are updated because the version is now 6.</p>
+<p>The application knows that another request modified the record.</p>
+<p>A simple implementation looks like this:.</p>
+<p>Here, $currentVersion is the version that was originally read.</p>
+<p>The notable part is that checking the version and updating the record happen in the same SQL statement.</p>
+<p>For example, editing product details, updating configuration, or modifying documents can be good candidates.</p>
+<p>According to recent reports, unlike pessimistic locking, optimistic locking doesn't prevent concurrent reads. It detects conflicting writes.</p>
+<p>Not every race condition involves updating an existing record.</p>
+<p>Sometimes the problem is inserting duplicate data.</p>
+<p>Imagine a user can redeem a coupon only once.</p>
+<p>A naive implementation might look like this:.</p>
+<p>This looks reasonable, but it contains a race condition.</p>
+<p>Two requests can both check for an existing redemption before either inserts a record.</p>
+<p>Both requests see that no redemption exists.</p>
+<p>The solution is to enforce the rule at the database level.</p>
+<p>Now the database guarantees that the same user cannot redeem the same coupon twice.</p>
+<p>Even if two requests attempt the insertion simultaneously, only one can succeed.</p>
+<p>The other receives a unique constraint violation.</p>
+<p>You can catch that exception and handle it as an already-redeemed case.</p>
+<p>Never rely exclusively on an application-level exists() check to enforce uniqueness.</p>
+<p>The database should be the final authority for constraints that must always hold.</p>
+<p>This principle also applies to idempotency keys, unique payment references, and other business identifiers.</p>
+<p>Concurrency control introduces another problem: deadlocks.</p>
+<p>A deadlock happens when two transactions hold locks that the other transaction needs.</p>
+<p>Neither transaction can continue.</p>
+<p>Database engines can detect deadlocks and abort one of the transactions so the other can proceed.</p>
+<p>Laravel provides a convenient retry mechanism:.</p>
+<p>Laravel will retry the transaction when a deadlock occurs, up to the configured number of attempts.</p>
+<p>But there are a few things worth considering.</p>
+<p>If multiple operations need the same records, try to acquire locks in a consistent order.</p>
+<p>For example, when transferring money between two accounts, always lock the account with the smaller ID first.</p>
+<p>This reduces the likelihood of two transactions acquiring the same locks in opposite orders.</p>
+<p>Avoid doing things like these inside a transaction:.</p>
+<p>Long-running transactions hold locks longer and increase contention.</p>
+<p>There is also an important detail when using Laravel's transaction retry mechanism:.</p>
+<p>The transaction closure may execute more than once.</p>
+<p>Therefore, avoid placing non-idempotent external side effects inside a retryable transaction.</p>
+<p>For example, sending a payment request to an external provider inside the closure could result in duplicate requests if the transaction is retried.</p>
+<p>Keep the transaction focused on database work. For reliable external side effects, consider patterns such as the transactional outbox.</p>
+<p>There isn't one concurrency-control strategy that fits every situation.</p>
+<p>The right choice depends on what you're protecting and how frequently conflicts occur.</p>
+<p>These mechanisms are not mutually exclusive.</p>
+<p>For example, a financial operation might use:.</p>
+<p>Each mechanism protects a different part of the business operation.</p>
+<p>One of the most important lessons in building reliable applications is that correct code doesn't always produce correct results when executed concurrently.</p>
+<p>A transaction is essential, but it isn't a universal solution to concurrency problems.</p>
+<p>When multiple requests can access the same data, you need to think about:.</p>
+<p>Recent findings suggest that the database is more than a place to store data. It is also responsible for enforcing the consistency rules your application depends on.</p>
+<p id="sec-end-2112">Sources indicate that don't just make your operations transactional. Make them concurrency-safe.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="nrla-set-to-legally-challenge-government-over-landlord-database-1631.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">NRLA set to legally challenge government over landlord database</a></li><li><a href="tech-report-eye-newsflash-nrla-threatens-legal-action-over-landlo-1375.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: EYE NEWSFLASH! NRLA threatens legal action over landlord database</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/raadparsa/database-transactions-are-not-enough-understanding-race-conditions-in-laravel-1ld4" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-why-230-days-of-agent-silence-was-really-a-bug-2113.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2113. Industry News: Why 230 Days of Agent Silence Was Really</a></div>
+        <div><a href="vertical-slices-in-fastapi-one-folder-per-use-case-one-shared-por-2111.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2111. Vertical Slices in FastAPI: One Folder per Use Case, On &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="beyond-laravel-queues-building-reliable-background-processing-2109.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2109. Beyond Laravel Queues: Building Reliable Background Processing
+        </a>
+        
+        <a href="latest-update-the-lowest-quality-title-race-in-years-man-city-and-2001.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2001. Latest Update: The lowest-quality title race in years? Man City and Co stumble again
+        </a>
+        
+        <a href="back-in-the-race-dodge-debuts-latest-2027-dodge-charger-srt-nasca-1810.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1810. Back in the Race: Dodge Debuts Latest 2027 Dodge Charger SRT NASCAR Cup Series Car
+        </a>
+        
+        <a href="nrla-set-to-legally-challenge-government-over-landlord-database-1631.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1631. NRLA set to legally challenge government over landlord database
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-what-jensen-huang-told-the-senate-key-notes-on-chin-2121.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2121. Latest Update: What Jensen Huang Told the Senate: Key Notes on China, Chip Smuggling, and Nvidia</a></li><li style="margin-bottom:5px;"><a href="its-a-slump-not-a-crash-2120.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2120. It’s a slump not a crash</a></li><li style="margin-bottom:5px;"><a href="tech-report-california-insurance-commissioner-warns-insurers-over-2119.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2119. Tech Report: California Insurance Commissioner Warns Insurers Over LA Wildfire Lawsuit Deadlines</a></li><li style="margin-bottom:5px;"><a href="tech-report-voli-last-minute-a-partire-da-10-euro-le-mete-pi-econ-2118.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2118. Tech Report: Voli last minute a partire da 10 euro, le mete più economiche a gennaio (da prenotare ora)</a></li><li style="margin-bottom:5px;"><a href="migliori-vini-italiani-sotto-i-25-euro-i-premiati-dalla-guida-ber-2117.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2117. Migliori vini italiani sotto i 25 euro, i premiati dalla guida Berebene 2027</a></li><li style="margin-bottom:5px;"><a href="scadenze-fiscali-dal-7-dicembre-al-13-dicembre-2026-tutti-i-pagam-2116.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2116. Scadenze fiscali dal 7 dicembre al 13 dicembre 2026, tutti i pagamenti e le date</a></li><li style="margin-bottom:5px;"><a href="pensione-estera-e-flat-tax-al-7-i-vantaggi-del-regime-per-il-mezz-2115.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2115. Pensione estera e flat tax al 7%, i vantaggi del regime per il Mezzogiorno estesi al TFR</a></li><li style="margin-bottom:5px;"><a href="tech-report-ero-senior-manager-ma-in-italia-sarei-dovuto-ripartir-2114.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2114. Tech Report: “Ero senior manager, ma in Italia sarei dovuto ripartire dal back office. In Svezia mi hanno dato possibilità per me incredibili”</a></li><li style="margin-bottom:5px;"><a href="industry-news-why-230-days-of-agent-silence-was-really-a-bug-2113.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2113. Industry News: Why 230 Days of Agent Silence Was Really a Bug</a></li><li style="margin-bottom:5px;"><a href="database-transactions-are-not-enough-understanding-race-condition-2112.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2112. Database Transactions Are Not Enough: Understanding Race Conditions in Laravel</a></li><li style="margin-bottom:5px;"><a href="vertical-slices-in-fastapi-one-folder-per-use-case-one-shared-por-2111.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2111. Vertical Slices in FastAPI: One Folder per Use Case, One Shared Port Package</a></li><li style="margin-bottom:5px;"><a href="microsoft-makes-foundry-local-and-github-enterprise-local-general-2110.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2110. Microsoft Makes Foundry Local and GitHub Enterprise Local Generally Available on Azure Local</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js Sending Domain Setup Explained (DNS Onboarding With Customer Authority)</title>
+    <meta name="description" content="In a recent development, keep DNS writes and sending-domain verification in one onboarding flow, but let zone ownership decide who performs the writes. For">
+    <meta name="keywords" content="node, sending, domain, setup, explained, onboarding">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/nodejs-sending-domain-setup-explained-dns-onboarding-with-custome-2251.html">
+    <meta property="og:title" content="Node.js Sending Domain Setup Explained (DNS Onboarding With Customer Authority)">
+    <meta property="og:description" content="In a recent development, keep DNS writes and sending-domain verification in one onboarding flow, but let zone ownership decide who performs the writes. For">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq4992o788fubimc9d2z5.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/nodejs-sending-domain-setup-explained-dns-onboarding-with-custome-2251.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Node.js Sending Domain Setup Explained (DNS Onboarding With Customer Authority)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq4992o788fubimc9d2z5.png"], "datePublished": "2026-12-06T19:53:49", "dateModified": "2026-12-06T19:58:38.044271", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/nodejs-sending-domain-setup-explained-dns-onboarding-with-custome-2251.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Node.js Sending Domain Setup Explained (DNS Onboarding With Customer Authority)", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/nodejs-sending-domain-setup-explained-dns-onboarding-with-custome-2251.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Node.js Sending Domain Setup Explained (DNS Onboarding With Customer Authority)?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, keep DNS writes and sending-domain verification in one onboarding flow, but let zone ownership decide who performs the writes. For a B2B SaaS hostname cutover, a customer-controlled zone needs an instructions path; a platform-controlled zone can use an automated path. Both n"}}, {"@type": "Question", "name": "What are the key details about Node.js Sending Domain Setup Explained (DNS Onboarding With Customer Authority)?", "acceptedAnswer": {"@type": "Answer", "text": "TL;DR: Bundle DNS setup and mail verification behind one credential where you have authority to change the records. Read the sending domain's status back before activating it. A single onboarding step describes the customer's experience, not a promise that every underlying operation completes togeth"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-06T19:53:49">
+    <meta property="article:modified_time" content="2026-12-06T19:58:38.044271">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Node.js Sending Domain Setup Explained (DNS Onboarding With Customer Authority)">
+    <meta name="twitter:description" content="In a recent development, keep DNS writes and sending-domain verification in one onboarding flow, but let zone ownership decide who performs the writes. For">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq4992o788fubimc9d2z5.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Node.js Sending Domain Setup Explained (DNS Onboarding With Customer Authority)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 7 min read (1416 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Node.js Sending Domain Setup Explained (DNS Onboarding With Customer Authority)%20https://railfansday.github.io/artikelsemua1jam/artikel/nodejs-sending-domain-setup-explained-dns-onboarding-with-custome-2251.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Node.js Sending Domain Setup Explained (DNS Onboarding With Customer Authority)&url=https://railfansday.github.io/artikelsemua1jam/artikel/nodejs-sending-domain-setup-explained-dns-onboarding-with-custome-2251.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, keep DNS writes and sending-domain verification in one onboarding flow, but let zone ownership decide who performs the writes.</li><li style='margin-bottom:6px;'>TL;DR: Bundle DNS setup and mail verification behind one credential where you have authority to change the records.</li><li style='margin-bottom:6px;'>In a recent development, an LLM feature can produce a useful customer report and still leave onboarding unfinished if its sending domain isn't ready.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2251"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2251"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2251"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Node.js Sending Domain Setup Explained (DNS Onboarding With Customer Authority)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq4992o788fubimc9d2z5.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2251">In a recent development, keep DNS writes and sending-domain verification in one onboarding flow, but let zone ownership decide who performs the writes. For a B2B SaaS hostname cutover, a customer-controlled zone needs an instructions path; a platform-controlled zone can use an automated path. Both need the same activation gate and a retained rollback target.</p>
+<p>TL;DR: Bundle DNS setup and mail verification behind one credential where you have authority to change the records. Read the sending domain's status back before activating it. A single onboarding step describes the customer's experience, not a promise that every underlying operation completes together.</p>
+<p>In a recent development, an LLM feature can produce a useful customer report and still leave onboarding unfinished if its sending domain isn't ready. The practical concern here is delivery setup: don't spend another model call explaining a success screen that your application cannot substantiate. Keep the control decision in ordinary application logic.</p>
+<p>Recent findings suggest that ownership is the first branch. Suppose the proposed sending hostname is reports.customer.example, while reports.platform.example remains the current application-selected sender. These are illustrative names, not deployed domains. The customer may authorize your service to manage the required records, or may insist on entering them independently. Treat that choice as part of onboarding rather than an exception that support has to resolve later.</p>
+<p>One flow can coordinate DNS writes, request sending-domain verification, and read the sending domain's status back to drive the UI. Keep those responsibilities separate inside the flow. Record submission is evidence of an attempted change; the status read supplies the evidence used for activation. Neither is permission to modify an unrelated customer record.</p>
+<p>Sources indicate that for a platform-managed zone, the application can arrange the authorized DNS changes itself. For a customer-managed zone without delegated access, it should display the required records and wait for the customer's action. That customer still sees one onboarding task. Requiring them to grant broader access just to make the progress indicator look tidy would be a poor trade.</p>
+<p>Sources indicate that the data flow is deliberately small: capture the proposed hostname and current sender, choose automated writes or customer instructions, request verification after the record step, then read status and activate only when the application has positive evidence. Keep the previous sender in application state so the routing decision can be reversed. This is an application rollback blueprint; it does not imply that DNS changes and mail verification share a transaction.</p>
+<p>The following TypeScript program implements the local gate. Save it as onboarding.ts and run it with npx tsx onboarding.ts. It needs no credentials. The two cases represent alternative observations for the same proposed cutover, so they can be compared without modifying a live zone.</p>
+<p>It has been revealed that the boolean inputs belong to this application's model. They are not provider response fields. An integration must derive them from the documented record workflow and a fresh sending-domain status read; the example makes no claim about the spelling of a vendor's status values.</p>
+<p>The boundary matters more than the function's size. A successful write must not set sendingDomainVerified. A customer clicking “I've added the records” must not set it either. Those events can advance the record step and trigger verification, but activation still depends on reading status back. Otherwise, the program would encode the very assumption the onboarding flow is supposed to remove.</p>
+<p>In a recent development, there are two independent decisions here: who can change records, and whether the proposed sending domain is ready. Collapsing them into one “connected” flag makes it difficult to explain why the current hostname is still active. Keeping them separate also means a customer can complete the instructions path without handing over control of the zone.</p>
+<p>The network boundary can be exercised separately with this read-only status probe. Set INFRAI_API_ORIGIN to the service's API origin, INFRAI_API_KEY to your credential, and SENDING_DOMAIN to the registered domain. It prints the returned JSON for inspection; it does not guess which response field means verified. Wire that mapping into the local gate only after checking the response schema.</p>
+<p>This probe makes at most 3 requests and sets a 15-second timeout on each request. It performs no DNS write and cannot activate a sender. The previous sender stays selected until application logic explicitly changes it.</p>
+<p id="sec-mid-2251">Evaluate Cloudflare DNS, Amazon Route 53, and Resend as real alternatives in the workflow, while keeping the comparison's scope explicit. Cloudflare DNS and Route 53 belong in the zone-management discussion; Resend belongs in the sending-domain discussion. A DNS choice alone does not answer how the application will interpret mail verification. A sending-domain choice alone does not answer who may edit the customer's DNS.</p>
+<p>The useful comparison is the integration you would actually ship:.</p>
+<p>According to recent reports, there is no basis here to rank those products on measured latency, verification speed, or deliverability. In particular, switching a customer's DNS provider just to reduce the number of integration adapters needs its own justification. An existing provider relationship can matter more than making your backend look uniform.</p>
+<p>Infrai is another option when authorized DNS writes and sending-domain verification should sit behind one credential and one REST API, with no SDK required: its self-describing API has a public, unauthenticated discovery surface that supplies request and response schemas plus runnable examples, so adding a capability starts with reading its definition instead of learning another SDK. Its documented idempotency convention is a separate advantage for a workflow that may need retries; check the selected capability's declaration before relying on deduplication.</p>
+<p>This REST API can be called over plain HTTP with no SDK to install; its runnable examples cover 10 languages, including TypeScript. That helps keep this onboarding adapter independent of the SDK used for the application's LLM features.</p>
+<p>The trade-off is zone authority. A unified API is not a fit for automating records that a customer insists on managing independently; keep their existing DNS workflow and use the sending-domain service for verification instead. That bundle fits the automated branch. It does not eliminate the instructions branch for customers who want to write their own records. The benefit is coordinating the steps in one integration, with the domain status driving the UI; customer authority remains a product decision.</p>
+<p>Retrying the flow and undoing a cutover solve different problems. A retry attempts to complete the intended setup. A rollback changes the application's active sender back to the retained previous value. Design both deliberately, because “try again” is a weak substitute for knowing which hostname the application will use next.</p>
+<p>Industry observers note that for writes, use the provider's supported idempotency mechanism and keep the logical operation stable across retries. Honor rate-limit guidance and use bounded backoff. After a retry, read status again. The application should reconcile the observed state before changing its active sender, rather than inferring completion from the fact that a request was submitted twice.</p>
+<p>Recent findings suggest that retaining a hostname in a database is useful only if the previous sending setup remains usable. Before activating the proposed hostname, decide how long the previous setup must remain available and who may retire it. Reverting the application-selected sender does not undo mail already sent, and it should not be presented to a customer as restoring the entire DNS zone. Those are different scopes of action.</p>
+<p>For SPF, DKIM, and DMARC, use the relevant standards as the reference for authentication semantics. Don't reduce them to a generic “DNS passed” badge. The onboarding gate should express what was checked and which sending domain that evidence belongs to, without suggesting a guarantee about every recipient's handling of future messages.</p>
+<p>Industry observers note that before enabling the cutover, confirm the proposed hostname, the party authorized to edit its zone, and the retained previous sender. For customer-managed records, make sure the instructions remain accessible after the first visit. For automated records, retain enough application state to reconcile a retried operation. In both cases, request verification and read the sending-domain status back before switching the active sender.</p>
+<p>According to recent reports, then exercise the application rollback decision while the previous setup is still available. Define who can trigger that decision and what the UI will show afterward. Stop retries at a deliberate boundary and leave the customer with a concrete next action, such as completing the record instructions or waiting for another status check.</p>
+<p id="sec-end-2251">Ship the gate first. A single onboarding step is useful when it reduces coordination work while preserving the customer's control of their zone. The completion screen should follow the evidence.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="claude-code-setup-guide-december-2026-install-llm-gateways-and-cl-1039.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Claude Code setup guide (December 2026): install, LLM gateways and cloud providers</a></li><li><a href="latest-update-domain-money-review-a-cfp-of-your-own-for-3900-then-878.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Domain Money Review – A CFP of Your Own for $3,900, Then $2,900 a Year</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/yancysterling6529/nodejs-sending-domain-setup-explained-dns-onboarding-with-customer-authority-35o9" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="o-que-quebrou-quando-constru-um-agregador-de-preos-de-streaming-d-2252.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2252. O que quebrou quando construí um agregador de preços de</a></div>
+        <div><a href="como-implementar-um-processador-mips-32-bits-com-pipeline-de-5-es-2250.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2250. Como implementar um processador MIPS 32-bits com Pipeli &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-amex-platinum-airport-lounge-access-explained-which-l-2237.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2237. Tech Report: Amex Platinum Airport Lounge Access Explained: Which Lounges You Can Visit, How Many Guests You Can Bring
+        </a>
+        
+        <a href="tech-report-nodejs-sms-alerts-api-retire-2-collectors-safely-for--2065.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2065. Tech Report: Node.js SMS Alerts API — Retire 2 Collectors Safely for Media SaaS Notices
+        </a>
+        
+        <a href="spider-man-brand-new-day-over-120-easter-eggs-references-major-ca-2048.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2048. Spider-Man: Brand New Day - Over 120 Easter Eggs, References, & Major Cameos Explained
+        </a>
+        
+        <a href="nvidia-delays-10-q-report-investigates-ex-sales-chief-for-relatio-1754.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1754. Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="canadas-maltais-wins-world-cup-speed-skating-bronze-in-womens-mas-2277.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2277. Canada&#x27;s Maltais wins World Cup speed skating bronze in women&#x27;s mass start</a></li><li style="margin-bottom:5px;"><a href="federal-minister-approves-army-support-for-nunavut-power-outage-r-2276.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2276. Federal minister approves army support for Nunavut power outage response</a></li><li style="margin-bottom:5px;"><a href="industry-news-barrick-mine-in-pakistan-comes-under-attack-eight-e-2275.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2275. Industry News: Barrick mine in Pakistan comes under attack, eight employees killed</a></li><li style="margin-bottom:5px;"><a href="dozens-gather-in-montreal-to-commemorate-37th-anniversary-of-poly-2274.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2274. Dozens gather in Montreal to commemorate 37th anniversary of Polytechnique massacre</a></li><li style="margin-bottom:5px;"><a href="pacific-lime-and-cements-kido-hub-backs-png-push-to-diversify-eco-2273.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2273. Pacific Lime and Cement’s Kido hub backs PNG push to diversify economy</a></li><li style="margin-bottom:5px;"><a href="kristie-batten-heavy-rare-earths-aiming-to-keep-it-simple-at-subr-2272.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2272. Kristie Batten: Heavy Rare Earths aiming to keep it simple at Subron</a></li><li style="margin-bottom:5px;"><a href="why-collins-street-is-going-nuts-for-almonds-2271.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2271. Why Collins Street is going nuts for almonds</a></li><li style="margin-bottom:5px;"><a href="experts-bet-on-pre-christmas-rate-hold-despite-hotter-inflation-2270.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2270. Experts bet on pre-Christmas rate hold despite hotter inflation</a></li><li style="margin-bottom:5px;"><a href="annuities-safety-net-or-straitjacket-2269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2269. Annuities – Safety net or straitjacket?</a></li><li style="margin-bottom:5px;"><a href="structural-and-attitudinal-change-needed-for-self-regulation-2268.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2268. Structural and attitudinal change needed for self-regulation</a></li><li style="margin-bottom:5px;"><a href="elon-musks-robot-army-would-be-his-most-ambitious-strategy-yet-an-2267.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2267. Elon Musk’s robot army would be his most ambitious strategy yet. And maybe his biggest mistake</a></li><li style="margin-bottom:5px;"><a href="why-pedro-pascal-still-lives-in-airbnb-booked-for-two-weeks-in-20-2266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2266. Why Pedro Pascal still lives in Airbnb booked for two weeks in 2020</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

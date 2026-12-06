@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go App Logging API Contracts for Structured SaaS Incident Evidence</title>
+    <meta name="description" content="A B2B SaaS on-call needs a customer incident reconstructed before the next handoff. Start with structured application logs and a request ID carried through">
+    <meta name="keywords" content="logging, contracts, structured, saas, incident, evidence">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/go-app-logging-api-contracts-for-structured-saas-incident-evidenc-2255.html">
+    <meta property="og:title" content="Go App Logging API Contracts for Structured SaaS Incident Evidence">
+    <meta property="og:description" content="A B2B SaaS on-call needs a customer incident reconstructed before the next handoff. Start with structured application logs and a request ID carried through">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhubydbuvtw812evju6a2.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/go-app-logging-api-contracts-for-structured-saas-incident-evidenc-2255.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Go App Logging API Contracts for Structured SaaS Incident Evidence", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhubydbuvtw812evju6a2.png"], "datePublished": "2026-12-06T19:50:01", "dateModified": "2026-12-06T19:58:39.313073", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/go-app-logging-api-contracts-for-structured-saas-incident-evidenc-2255.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Go App Logging API Contracts for Structured SaaS Incident Evidence", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/go-app-logging-api-contracts-for-structured-saas-incident-evidenc-2255.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Go App Logging API Contracts for Structured SaaS Incident Evidence?", "acceptedAnswer": {"@type": "Answer", "text": "A B2B SaaS on-call needs a customer incident reconstructed before the next handoff. Start with structured application logs and a request ID carried through the work; buy searchable log storage unless operating a search cluster is already a platform responsibility. In an illustrative incident, a sepa"}}, {"@type": "Question", "name": "What are the key details about Go App Logging API Contracts for Structured SaaS Incident Evidence?", "acceptedAnswer": {"@type": "Answer", "text": "Short answer: choose an app logging API for searchable structured events tied to request IDs. Keep a trace ID when you have one, but require a tracing specialist if your acceptance test needs a distributed span tree. For a beginner team choosing between US and EU deployments, also require explicit e"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-06T19:50:01">
+    <meta property="article:modified_time" content="2026-12-06T19:58:39.313073">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Go App Logging API Contracts for Structured SaaS Incident Evidence">
+    <meta name="twitter:description" content="A B2B SaaS on-call needs a customer incident reconstructed before the next handoff. Start with structured application logs and a request ID carried through">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhubydbuvtw812evju6a2.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Go App Logging API Contracts for Structured SaaS Incident Evidence</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 7 min read (1429 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Go App Logging API Contracts for Structured SaaS Incident Evidence%20https://railfansday.github.io/artikelsemua1jam/artikel/go-app-logging-api-contracts-for-structured-saas-incident-evidenc-2255.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Go App Logging API Contracts for Structured SaaS Incident Evidence&url=https://railfansday.github.io/artikelsemua1jam/artikel/go-app-logging-api-contracts-for-structured-saas-incident-evidenc-2255.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A B2B SaaS on-call needs a customer incident reconstructed before the next handoff.</li><li style='margin-bottom:6px;'>Short answer: choose an app logging API for searchable structured events tied to request IDs.</li><li style='margin-bottom:6px;'>The page is the starting point for this walkthrough, not a claim about a measured incident.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2255"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2255"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2255"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Go App Logging API Contracts for Structured SaaS Incident Evidence" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhubydbuvtw812evju6a2.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2255">A B2B SaaS on-call needs a customer incident reconstructed before the next handoff. Start with structured application logs and a request ID carried through the work; buy searchable log storage unless operating a search cluster is already a platform responsibility. In an illustrative incident, a separate alerting system pages on failed customer requests, but the responder sees only a service name, a time window, and an error count. The missing piece is the evidence connecting those failures to the customer's operation.</p>
+<p>Short answer: choose an app logging API for searchable structured events tied to request IDs. Keep a trace ID when you have one, but require a tracing specialist if your acceptance test needs a distributed span tree. For a beginner team choosing between US and EU deployments, also require explicit evidence about regional processing and the data lifecycle before sending customer data; a convenient HTTP interface cannot settle those questions.</p>
+<p>The page is the starting point for this walkthrough, not a claim about a measured incident. Working backward from it changes the selection question: can the responder recover the operation's sequence, distinguish an authentication rejection from a failed background job, and explain what evidence is missing? A dashboard full of events is a weak substitute for that test.</p>
+<p>Consider a hypothetical customer export that crosses an HTTP handler and a background worker. An initial request event proves the operation entered the service; a handoff event records the operation identifier; a worker completion or failure event closes the sequence. The request ID distinguishes one HTTP attempt, while an application-defined operation ID connects work that outlives that attempt. These are proposed instrumentation fields, not a vendor's ingestion schema.</p>
+<p>The earlier signal should describe the customer-visible symptom. If requests are failing, the alerting system should evaluate that against the service's SLO. If scheduled work never starts, successful request logs tell the responder very little: a heartbeat monitor such as Healthchecks.io belongs at that boundary. Absence needs its own detector. Searching for failures cannot establish that a job ran.</p>
+<p>A second useful advantage is public discovery with request and response schemas and runnable examples, including Go. That gives the platform team a concrete integration artifact to review before adding credentials, and avoids inventing request fields from a marketing description. This matters most at the handoff from an application-owned event to provider-owned storage. The interface is plain HTTP with no SDK required, so the Go adapter can use the standard library rather than adding a provider-specific client dependency.</p>
+<p>The proposed production flow is application event, bounded delivery buffer, logging API, searchable evidence, and incident reconstruction. A separate alerting service evaluates symptoms and notifies the on-call. A tracing backend, when required, answers the span-tree questions. Each handoff needs an owner.</p>
+<p>Infrai fits the searchable structured-log role. Logs can carry trace_id and span_id for manual correlation; select a dedicated tracing product when the responder needs distributed tracing queries or a span tree. Keep notification rules and heartbeat detection with tools selected for those jobs. Treat these boundaries as requirements in the architecture review, because an ingest contract indicates little about whether somebody gets paged at the right moment.</p>
+<p>The application should emit the same local event vocabulary regardless of the selected backend.</p>
+<p>In a recent development, an adapter maps that vocabulary into the provider's documented request schema. If the provider changes, that adapter and its acceptance checks are the review surface; the handler should not acquire a fresh collection of vendor-specific branches.</p>
+<p>Regional eligibility is a separate gate. For US or EU customer data, ask for documentation covering processing location, subprocessors, retention, deletion obligations, and access controls. Require a demonstration of any export or subject-deletion workflow the business needs before adoption. No regional guarantee follows from the product description here, and no proposed retention window should become a contractual promise without evidence.</p>
+<p>Infrai's unified API uses a single API key across backend capabilities, so a team already using the platform can reuse its credential integration for logging. That reduces credential-management work; it doesn't remove the need to validate the evidence contract.</p>
+<p>The first change is small: make the event machine-readable and preserve the identifiers needed for reconstruction. Emit the actual request ID and an operation ID at the handler, worker handoff, and worker completion. Carry the operation ID in the job payload. Exclude credentials and unnecessary customer content. That is an application instrumentation decision; the ingest adapter must still follow the provider's documented request schema.</p>
+<p id="sec-mid-2255">In a recent development, then verify the other end of the boundary. This standalone Go program calls Infrai's log search API with an explicit GET, no invented filter parameters, a finite retry budget, and a request timeout. Set INFRAI_API_KEY in the environment, save the program as main.go, and run it with Go. It prints the actual response rather than assuming an undocumented result shape. The read is safe to retry; it creates no events.</p>
+<p>This is a contract check, not a full incident console. Test whether a responder can reconstruct the sequence using the emitted evidence and documented search behavior, rather than assuming a field is searchable because it appears in a JSON object. Don't make a production rollout depend on an imagined query parameter.</p>
+<p>It has been revealed that capacity planning starts before the delivery buffer fills. As a hypothetical sizing exercise, 100 requests per second with 3 events per request produces 300 events per second, before background jobs and retries. At that steady rate, a 60-second interruption creates 18,000 events of backlog. Those are arithmetic assumptions, not measured capacity or a vendor throughput claim; actual event sizes, peak traffic, and recovery drain rate determine the memory and delivery budget.</p>
+<p>Choose the overflow policy explicitly.</p>
+<p>Industry observers note that blocking requests protects log delivery at the expense of customer latency; dropping events protects request availability at the expense of reconstruction. A bounded buffer makes that trade-off visible. Track loss and backlog separately from application failures, or the incident record may look reassuring precisely when the delivery path is least reliable. In the export example, a missing worker completion event leaves two competing explanations: the work is unfinished, or the evidence was lost during delivery. The responder needs the buffer's loss signal to distinguish those possibilities before escalating an application incident. Instrumenting that signal is part of owning the logging pipeline, even when storage is managed.</p>
+<p>Keep request IDs in event records rather than using them as metric labels. Prometheus's instrumentation guidance warns about cardinality: the metric should describe the symptom at an operationally useful aggregation, while the log preserves the identifier used to investigate it.</p>
+<p>In a recent development, the useful comparison includes alternatives that solve different parts of the page-to-evidence path. Treating them as interchangeable would hide the work the platform team still owns. For specialist candidates such as Sentry and Datadog, make the reconstruction exercise determine scope rather than buying on the strength of a category name.</p>
+<p>Industry observers note that for beginner teams, the logging API route is easier than deploying a full ELK or OpenSearch stack. That advantage is operational scope, not proof of feature parity with premium hosted observability products. If integrated tracing is the deciding requirement, evaluate a specialist before committing to a log-only architecture; if search-cluster control is the requirement, self-hosting deserves a fair assessment.</p>
+<p>Run the same reconstruction exercise against the finalists. Use a failed request, an authentication rejection, and a background job, then ask the person who would take the page to explain the sequence. Check the regional and lifecycle requirements separately. A successful search demo cannot waive either of them.</p>
+<p>Return to the opening page. The instrumentation change should make its evidence actionable, but the earlier symptom signal still needs a threshold that reflects the SLO and the service's normal traffic. A raw error count can mean something very different during a traffic surge than during a quiet period; a tiny denominator can also make a failure ratio look dramatic. Review both before choosing the alert window.</p>
+<p>A threshold set too low spends on-call attention on recoverable noise and pulls the platform roadmap toward repeated investigation. Set it too high, and the customer may become the detector. Evaluate representative traffic and known failure cases, account for detection delay, and assign an owner to review false positives. The logging API helps explain the page; the alerting design determines whether the page was worth interrupting someone.</p>
+<p>References for the instrumentation guidance and comparison candidates:.</p>
+<p id="sec-end-2255">If the request-evidence boundary fits your system, start with the first-party structured app logging guide and check its contract against your reconstruction exercise.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-sms-otp-api-support-testing-app-templates-and-cance-2058.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: SMS OTP API Support: Testing App Templates and Cancel Semantics</a></li><li><a href="tech-report-nodejs-sms-alerts-api-retire-2-collectors-safely-for--2065.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Node.js SMS Alerts API — Retire 2 Collectors Safely for Media SaaS Notices</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/finnmorgan226/go-app-logging-api-contracts-for-structured-saas-incident-evidence-5ake" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="a-day-in-the-life-of-a-docsascode-workflow-2256.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2256. A Day in the Life of a DocsAsCode Workflow</a></div>
+        <div><a href="atlarix-15252-audio-the-model-hears-files-sent-as-they-are-and-pa-2254.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2254. Atlarix 15.25.2: Audio the Model Hears, Files Sent As T &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-nodejs-sms-alerts-api-retire-2-collectors-safely-for--2065.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2065. Tech Report: Node.js SMS Alerts API — Retire 2 Collectors Safely for Media SaaS Notices
+        </a>
+        
+        <a href="industry-news-sms-otp-api-support-testing-app-templates-and-cance-2058.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2058. Industry News: SMS OTP API Support: Testing App Templates and Cancel Semantics
+        </a>
+        
+        <a href="latest-update-schermo-fermo-su-android-blocco-app-e-sensori-da-te-2263.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2263. Latest Update: Schermo fermo su Android: blocco, app e sensori da testare
+        </a>
+        
+        <a href="putting-a-time-limit-on-batch-writes-in-a-plsql-api-1972.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1972. Putting a time limit on batch writes in a PL/SQL API
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="canadas-maltais-wins-world-cup-speed-skating-bronze-in-womens-mas-2277.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2277. Canada&#x27;s Maltais wins World Cup speed skating bronze in women&#x27;s mass start</a></li><li style="margin-bottom:5px;"><a href="federal-minister-approves-army-support-for-nunavut-power-outage-r-2276.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2276. Federal minister approves army support for Nunavut power outage response</a></li><li style="margin-bottom:5px;"><a href="industry-news-barrick-mine-in-pakistan-comes-under-attack-eight-e-2275.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2275. Industry News: Barrick mine in Pakistan comes under attack, eight employees killed</a></li><li style="margin-bottom:5px;"><a href="dozens-gather-in-montreal-to-commemorate-37th-anniversary-of-poly-2274.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2274. Dozens gather in Montreal to commemorate 37th anniversary of Polytechnique massacre</a></li><li style="margin-bottom:5px;"><a href="pacific-lime-and-cements-kido-hub-backs-png-push-to-diversify-eco-2273.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2273. Pacific Lime and Cement’s Kido hub backs PNG push to diversify economy</a></li><li style="margin-bottom:5px;"><a href="kristie-batten-heavy-rare-earths-aiming-to-keep-it-simple-at-subr-2272.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2272. Kristie Batten: Heavy Rare Earths aiming to keep it simple at Subron</a></li><li style="margin-bottom:5px;"><a href="why-collins-street-is-going-nuts-for-almonds-2271.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2271. Why Collins Street is going nuts for almonds</a></li><li style="margin-bottom:5px;"><a href="experts-bet-on-pre-christmas-rate-hold-despite-hotter-inflation-2270.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2270. Experts bet on pre-Christmas rate hold despite hotter inflation</a></li><li style="margin-bottom:5px;"><a href="annuities-safety-net-or-straitjacket-2269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2269. Annuities – Safety net or straitjacket?</a></li><li style="margin-bottom:5px;"><a href="structural-and-attitudinal-change-needed-for-self-regulation-2268.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2268. Structural and attitudinal change needed for self-regulation</a></li><li style="margin-bottom:5px;"><a href="elon-musks-robot-army-would-be-his-most-ambitious-strategy-yet-an-2267.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2267. Elon Musk’s robot army would be his most ambitious strategy yet. And maybe his biggest mistake</a></li><li style="margin-bottom:5px;"><a href="why-pedro-pascal-still-lives-in-airbnb-booked-for-two-weeks-in-20-2266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2266. Why Pedro Pascal still lives in Airbnb booked for two weeks in 2020</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O que quebrou quando construí um agregador de preços de streaming: decisões, falhas e custos do StreamingDB</title>
+    <meta name="description" content="Um estudo de caso sobre web scraping, processamento assíncrono, PostgreSQL e os desafios de manter dados de diferentes plataformas consistentes. Construir ">
+    <meta name="keywords" content="quebrou, quando, agregador, streaming, falhas, custos">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/o-que-quebrou-quando-constru-um-agregador-de-preos-de-streaming-d-2252.html">
+    <meta property="og:title" content="O que quebrou quando construí um agregador de preços de streaming: decisões, falhas e custos do StreamingDB">
+    <meta property="og:description" content="Um estudo de caso sobre web scraping, processamento assíncrono, PostgreSQL e os desafios de manter dados de diferentes plataformas consistentes. Construir ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs9sklmltmfnovnpr9nm9.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/o-que-quebrou-quando-constru-um-agregador-de-preos-de-streaming-d-2252.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "O que quebrou quando construí um agregador de preços de streaming: decisões, falhas e custos do StreamingDB", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs9sklmltmfnovnpr9nm9.png"], "datePublished": "2026-12-06T19:52:30", "dateModified": "2026-12-06T19:58:38.646056", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/o-que-quebrou-quando-constru-um-agregador-de-preos-de-streaming-d-2252.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "O que quebrou quando construí um agregador de preços de streaming: decisões, falhas e custos do StreamingDB", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/o-que-quebrou-quando-constru-um-agregador-de-preos-de-streaming-d-2252.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding O que quebrou quando construí um agregador de preços de streaming: decisões, fal?", "acceptedAnswer": {"@type": "Answer", "text": "Um estudo de caso sobre web scraping, processamento assíncrono, PostgreSQL e os desafios de manter dados de diferentes plataformas consistentes."}}, {"@type": "Question", "name": "What are the key details about O que quebrou quando construí um agregador de preços de streaming: decisões, fal?", "acceptedAnswer": {"@type": "Answer", "text": "Construir um agregador de serviços de streaming parece, inicialmente, um problema relativamente simples: consultar diferentes plataformas, obter seus preços e apresentar tudo em um único lugar."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-06T19:52:30">
+    <meta property="article:modified_time" content="2026-12-06T19:58:38.646056">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="O que quebrou quando construí um agregador de preços de streaming: decisões, falhas e custos do StreamingDB">
+    <meta name="twitter:description" content="Um estudo de caso sobre web scraping, processamento assíncrono, PostgreSQL e os desafios de manter dados de diferentes plataformas consistentes. Construir ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs9sklmltmfnovnpr9nm9.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>O que quebrou quando construí um agregador de preços de streaming: decisões, falhas e custos do StreamingDB</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 8 min read (1528 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=O que quebrou quando construí um agregador de preços de streaming: decisões, falhas e custos do StreamingDB%20https://railfansday.github.io/artikelsemua1jam/artikel/o-que-quebrou-quando-constru-um-agregador-de-preos-de-streaming-d-2252.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=O que quebrou quando construí um agregador de preços de streaming: decisões, falhas e custos do StreamingDB&url=https://railfansday.github.io/artikelsemua1jam/artikel/o-que-quebrou-quando-constru-um-agregador-de-preos-de-streaming-d-2252.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Um estudo de caso sobre web scraping, processamento assíncrono, PostgreSQL e os desafios de manter dados de diferentes plataformas consistentes.</li><li style='margin-bottom:6px;'>Construir um agregador de serviços de streaming parece, inicialmente, um problema relativamente simples: consultar diferentes plataformas, obter seus preços e apresentar tudo em um único lugar.</li><li style='margin-bottom:6px;'>Cada serviço possui sua própria estrutura de apresentação, nomenclatura de planos, condições comerciais e periodicidade de atualização.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2252"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2252"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2252"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="O que quebrou quando construí um agregador de preços de streaming: decisões, falhas e custos do StreamingDB" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs9sklmltmfnovnpr9nm9.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2252">Um estudo de caso sobre web scraping, processamento assíncrono, PostgreSQL e os desafios de manter dados de diferentes plataformas consistentes.</p>
+<p>Construir um agregador de serviços de streaming parece, inicialmente, um problema relativamente simples: consultar diferentes plataformas, obter seus preços e apresentar tudo em um único lugar.</p>
+<p>Na prática, o problema é muito maior.</p>
+<p>Cada serviço possui sua própria estrutura de apresentação, nomenclatura de planos, condições comerciais e periodicidade de atualização. Informações que parecem equivalentes nem sempre representam a mesma coisa.</p>
+<p>Foi nesse contexto que surgiu o StreamingDB: um projeto desenvolvido com o objetivo de centralizar informações do mercado de streaming e facilitar a comparação entre serviços.</p>
+<p>Durante seu desenvolvimento, algumas decisões importantes precisaram ser tomadas. Entre elas, a utilização de web scraping diretamente no backend, processamento por meio de workers e filas, armazenamento em PostgreSQL e manutenção de registros históricos de preços.</p>
+<p>Este artigo apresenta essas decisões, suas justificativas, as limitações encontradas e os custos envolvidos na manutenção do projeto.</p>
+<p>Mais do que apresentar uma aplicação funcionando, a proposta é discutir o que acontece quando precisamos transformar informações externas, heterogêneas e sujeitas a mudanças em dados confiáveis para o usuário.</p>
+<p>O primeiro desafio foi compreender que não existe um padrão universal para representar serviços de streaming.</p>
+<p>Uma plataforma pode oferecer um plano denominado Premium, enquanto outra utiliza uma nomenclatura completamente diferente para apresentar benefícios semelhantes.</p>
+<p>Além disso, existem diferenças relacionadas a:.</p>
+<p>Isso significa que simplesmente coletar um número e armazená-lo em um banco de dados não resolve o problema.</p>
+<p>É necessário compreender o contexto daquele valor.</p>
+<p>It has been revealed that outro fator importante foi a restrição de recursos. O StreamingDB é um projeto desenvolvido individualmente, com orçamento limitado e dependência de informações disponibilizadas por plataformas externas.</p>
+<p>Nesse cenário, a arquitetura precisava equilibrar três aspectos:.</p>
+<p>A escolha tecnológica precisava atender ao funcionamento atual sem criar uma estrutura operacional desnecessariamente complexa.</p>
+<p>A arquitetura adotada combina coleta diretamente no backend, processamento assíncrono com workers e filas e persistência em PostgreSQL.</p>
+<p>Em uma visão simplificada, o fluxo pode ser representado assim:.</p>
+<p>Fontes externas → Backend e scraping → Workers e filas → PostgreSQL → Disponibilização dos dados → StreamingDB.</p>
+<p>Cada etapa possui uma responsabilidade:.</p>
+<p>Industry observers note that uma decisão importante foi utilizar processamento assíncrono. Dessa maneira, a execução das tarefas de coleta não precisa depender diretamente de uma solicitação feita pelo usuário durante a navegação.</p>
+<p>Essa separação também permite organizar melhor o trabalho de atualização dos dados.</p>
+<p>Sources indicate that observação: o diagrama representa o fluxo lógico conhecido do projeto. Os detalhes de API, normalização e comunicação entre componentes precisam ser complementados com a implementação real.</p>
+<p>Esta é uma das partes mais importantes do desenvolvimento do StreamingDB.</p>
+<p>Industry observers note that as escolhas técnicas não foram feitas isoladamente. Elas precisaram considerar o contexto de um projeto individual, os custos e a necessidade de manter informações atualizadas.</p>
+<p>Existem diferentes maneiras de obter informações de serviços externos:.</p>
+<p>No StreamingDB, a abordagem escolhida foi realizar o scraping diretamente no backend.</p>
+<p>A decisão permite coletar informações diretamente das páginas das plataformas, sem depender exclusivamente da existência de uma API pública adequada.</p>
+<p>Entretanto, essa escolha apresenta um custo técnico importante: o scraping depende da estrutura das páginas externas.</p>
+<p>Uma alteração no HTML, nos seletores ou na maneira como determinado conteúdo é apresentado pode comprometer a coleta.</p>
+<p>Portanto, a escolha resolve um problema de acesso aos dados, mas cria uma responsabilidade adicional de manutenção.</p>
+<p>Outra decisão foi utilizar workers e filas para executar as tarefas de coleta.</p>
+<p>Uma alternativa seria realizar todas as operações de maneira síncrona, concentrando o processamento em uma única execução.</p>
+<p>Entretanto, essa abordagem poderia tornar o processamento mais difícil de organizar, especialmente conforme aumentasse o número de fontes consultadas.</p>
+<p>Com workers e filas, as tarefas podem ser organizadas e processadas de maneira assíncrona.</p>
+<p>Entre os benefícios dessa abordagem estão:.</p>
+<p>According to recent reports, O custo dessa decisão é a maior complexidade operacional. É necessário considerar o gerenciamento das tarefas, falhas de execução, reprocessamento e consistência dos resultados.</p>
+<p>O PostgreSQL foi escolhido como banco de dados do projeto.</p>
+<p>Uma característica importante da implementação é a manutenção de registros históricos de preços.</p>
+<p>Em vez de considerar apenas o preço mais recente, o sistema mantém registros que permitem acompanhar mudanças ao longo do tempo.</p>
+<p>Essa decisão é relevante porque o preço atual representa apenas um momento da trajetória comercial de determinado serviço.</p>
+<p>O histórico abre possibilidades para análises como:.</p>
+<p>O desafio passa a ser manter a relação entre o serviço, seu plano e os respectivos registros históricos de maneira consistente.</p>
+<p>A estratégia específica de cache ainda precisa ser documentada com base na implementação.</p>
+<p>É importante não confundir cache com histórico de preços: são mecanismos com objetivos diferentes.</p>
+<p>O histórico preserva informações de períodos anteriores. O cache busca reduzir o custo ou o tempo necessário para disponibilizar informações.</p>
+<p id="sec-mid-2252">Essa distinção é importante para qualquer sistema que trabalhe com dados externos sujeitos a atualizações.</p>
+<p>Uma das questões mais interessantes de um agregador é transformar informações diferentes em uma estrutura que permita comparação.</p>
+<p>Considere dois serviços hipotéticos:.</p>
+<p>Ambos podem apresentar preços mensais, mas possuem características e condições diferentes.</p>
+<p>Comparar apenas os valores seria insuficiente.</p>
+<p>Uma estrutura de dados precisa considerar informações como:.</p>
+<p>O objetivo é permitir que informações provenientes de fontes diferentes sejam consultadas de maneira consistente, sem perder suas características originais.</p>
+<p>Sources indicate that um cuidado importante: normalizar não significa transformar todos os planos em produtos equivalentes. Significa criar uma representação comum que preserve as diferenças relevantes.</p>
+<p>Essa distinção evita comparações enganosas e melhora a qualidade das informações apresentadas.</p>
+<p>O web scraping apresenta uma característica inevitável: o sistema depende de estruturas externas que não estão sob seu controle.</p>
+<p>Uma aplicação pode funcionar corretamente hoje e apresentar problemas amanhã, mesmo sem nenhuma alteração no seu próprio código.</p>
+<p>Existem três categorias de falhas que merecem atenção especial.</p>
+<p>Uma alteração na estrutura HTML de uma plataforma pode impedir que os seletores utilizados na coleta encontrem as informações esperadas.</p>
+<p>O resultado pode ser uma coleta incompleta ou uma falha de processamento.</p>
+<p>A prevenção exige mecanismos de validação e monitoramento da coleta.</p>
+<p>Outro problema possível é registrar duas vezes o mesmo plano.</p>
+<p>Isso pode acontecer quando uma identificação inconsistente faz com que o sistema interprete uma informação já existente como um novo registro.</p>
+<p>A solução exige critérios de identificação e controle de duplicidade.</p>
+<p>Um dos riscos mais importantes é armazenar um valor incorreto como se fosse um preço válido.</p>
+<p>Um campo vazio, uma falha de interpretação ou uma mudança na apresentação da página pode produzir informações incorretas.</p>
+<p>Por isso, é importante validar os resultados antes de atualizar os dados disponibilizados aos usuários.</p>
+<p>Sources indicate that nota de transparência: esses três cenários representam riscos técnicos do modelo de coleta. Para transformá-los em relatos de falhas reais do StreamingDB, é necessário documentar os incidentes efetivamente observados, suas causas e respectivas correções.</p>
+<p>Industry observers note that um produto não deve ser avaliado apenas pela sua arquitetura. Também precisamos compreender o custo de mantê-lo funcionando.</p>
+<p>Atualmente, o custo mensal informado para a infraestrutura do StreamingDB está na faixa de R$ 50 a R$ 100.</p>
+<p>Esse valor representa uma dimensão importante do projeto: manter uma aplicação que coleta e organiza informações externas sem depender de uma infraestrutura empresarial de grande porte.</p>
+<p>Entretanto, o custo financeiro é apenas uma parte da análise.</p>
+<p>Também é necessário acompanhar:.</p>
+<p>Esses indicadores ajudam a compreender se a arquitetura está cumprindo seu objetivo.</p>
+<p>Não seria correto apresentar números de desempenho ou confiabilidade sem medições reais.</p>
+<p>Por isso, esses indicadores devem ser levantados a partir dos registros da aplicação.</p>
+<p>O desenvolvimento do StreamingDB evidencia que construir um produto funcional e construir um produto confiável são desafios diferentes.</p>
+<p>Se fosse iniciar o projeto novamente, algumas preocupações receberiam atenção desde o início:.</p>
+<p>Observabilidade: acompanhar o comportamento das coletas, identificar falhas e compreender quando uma fonte deixa de fornecer informações corretamente.</p>
+<p>Validação dos dados: impedir que resultados incompletos ou inconsistentes sejam tratados automaticamente como informações válidas.</p>
+<p>Rastreabilidade: manter informações suficientes para compreender de onde veio determinado preço e quando ele foi coletado.</p>
+<p>Testes automatizados: verificar se alterações na estrutura de coleta comprometem o comportamento esperado.</p>
+<p>Controle de custos: acompanhar a relação entre quantidade de fontes, frequência de atualização e recursos consumidos.</p>
+<p>Industry observers note that O principal aprendizado é que a coleta representa apenas o início do problema. O trabalho contínuo está em garantir que os dados permaneçam úteis e confiáveis.</p>
+<p>O StreamingDB nasceu da proposta de centralizar informações de diferentes serviços de streaming, mas seu desenvolvimento trouxe desafios que vão além da construção de uma interface.</p>
+<p>O projeto exigiu decisões sobre coleta de dados, processamento assíncrono, armazenamento relacional e preservação de históricos.</p>
+<p>A experiência demonstra que trabalhar com informações externas exige atenção não apenas à obtenção dos dados, mas também à sua consistência, rastreabilidade e manutenção.</p>
+<p>Três aprendizados ficam como resultado desse desenvolvimento:.</p>
+<p>O StreamingDB continua sendo um projeto de evolução técnica e de produto.</p>
+<p>E fica uma pergunta para outros desenvolvedores:.</p>
+<p>Em um agregador que depende de informações externas, você priorizaria uma arquitetura de scraping resiliente ou buscaria estabelecer integrações oficiais com as plataformas, mesmo que isso limitasse a quantidade de fontes disponíveis?</p>
+<p id="sec-end-2252">Projeto: StreamingDB
+Desenvolvedor: IamThiagoIT
+Aplicação: https://streamingdb.vercel.app/
+GitHub: https://github.com/IamThiago-IT.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="atreju-e-pi-libri-pi-liberi-altro-che-scontro-frontale-c-sempre-c-1337.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Atreju e Più libri Più liberi, altro che scontro frontale: c’è sempre convergenza quando si parla del potere</a></li><li><a href="heated-rivalry-officially-secures-its-long-term-future-on-streami-2225.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">&#x27;Heated Rivalry&#x27; Officially Secures Its Long-Term Future on Streaming</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/iamthiago/o-que-quebrou-quando-construi-um-agregador-de-precos-de-streaming-decisoes-falhas-e-custos-do-5h10" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="developers-use-ai-tools-more-than-ever-what-separates-the-ones-wh-2253.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2253. Developers use AI tools more than ever. What separates </a></div>
+        <div><a href="nodejs-sending-domain-setup-explained-dns-onboarding-with-custome-2251.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2251. Node.js Sending Domain Setup Explained (DNS Onboarding  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="heated-rivalry-officially-secures-its-long-term-future-on-streami-2225.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2225. 'Heated Rivalry' Officially Secures Its Long-Term Future on Streaming
+        </a>
+        
+        <a href="industry-news-christopher-nolans-historical-masterpiece-officiall-2219.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2219. Industry News: Christopher Nolan’s Historical Masterpiece Officially Becomes a 40-Day Streaming Sensation
+        </a>
+        
+        <a href="my-weekend-watchlist-5-best-new-movies-streaming-on-netflix-prime-1824.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1824. My weekend watchlist: 5 best new movies streaming on Netflix, Prime Video, Paramount+ and more this weekend
+        </a>
+        
+        <a href="10-netflix-original-shows-that-became-streaming-smashes-after-one-1490.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1490. 10 Netflix Original Shows That Became Streaming Smashes After One Season
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="canadas-maltais-wins-world-cup-speed-skating-bronze-in-womens-mas-2277.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2277. Canada&#x27;s Maltais wins World Cup speed skating bronze in women&#x27;s mass start</a></li><li style="margin-bottom:5px;"><a href="federal-minister-approves-army-support-for-nunavut-power-outage-r-2276.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2276. Federal minister approves army support for Nunavut power outage response</a></li><li style="margin-bottom:5px;"><a href="industry-news-barrick-mine-in-pakistan-comes-under-attack-eight-e-2275.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2275. Industry News: Barrick mine in Pakistan comes under attack, eight employees killed</a></li><li style="margin-bottom:5px;"><a href="dozens-gather-in-montreal-to-commemorate-37th-anniversary-of-poly-2274.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2274. Dozens gather in Montreal to commemorate 37th anniversary of Polytechnique massacre</a></li><li style="margin-bottom:5px;"><a href="pacific-lime-and-cements-kido-hub-backs-png-push-to-diversify-eco-2273.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2273. Pacific Lime and Cement’s Kido hub backs PNG push to diversify economy</a></li><li style="margin-bottom:5px;"><a href="kristie-batten-heavy-rare-earths-aiming-to-keep-it-simple-at-subr-2272.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2272. Kristie Batten: Heavy Rare Earths aiming to keep it simple at Subron</a></li><li style="margin-bottom:5px;"><a href="why-collins-street-is-going-nuts-for-almonds-2271.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2271. Why Collins Street is going nuts for almonds</a></li><li style="margin-bottom:5px;"><a href="experts-bet-on-pre-christmas-rate-hold-despite-hotter-inflation-2270.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2270. Experts bet on pre-Christmas rate hold despite hotter inflation</a></li><li style="margin-bottom:5px;"><a href="annuities-safety-net-or-straitjacket-2269.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2269. Annuities – Safety net or straitjacket?</a></li><li style="margin-bottom:5px;"><a href="structural-and-attitudinal-change-needed-for-self-regulation-2268.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2268. Structural and attitudinal change needed for self-regulation</a></li><li style="margin-bottom:5px;"><a href="elon-musks-robot-army-would-be-his-most-ambitious-strategy-yet-an-2267.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2267. Elon Musk’s robot army would be his most ambitious strategy yet. And maybe his biggest mistake</a></li><li style="margin-bottom:5px;"><a href="why-pedro-pascal-still-lives-in-airbnb-booked-for-two-weeks-in-20-2266.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2266. Why Pedro Pascal still lives in Airbnb booked for two weeks in 2020</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

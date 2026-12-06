@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Engineering the Netflix Way with AWS FIS</title>
+    <meta name="description" content="&quot;Netflix invented chaos engineering by murdering production servers. Here's the same discipline on AWS — a complete, guard-railed Fault Injection Service e">
+    <meta name="keywords" content="killed, server, tuesday, purpose, chaos, engineering">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-i-killed-a-server-at-207-pm-on-a-tuesday-on-purpose-2066.html">
+    <meta property="og:title" content="Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Engineering the Netflix Way with AWS FIS">
+    <meta property="og:description" content="&quot;Netflix invented chaos engineering by murdering production servers. Here's the same discipline on AWS — a complete, guard-railed Fault Injection Service e">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F47f0duciq2swmir18vnx.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-i-killed-a-server-at-207-pm-on-a-tuesday-on-purpose-2066.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Engineering the Netflix Way with ", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F47f0duciq2swmir18vnx.png"], "datePublished": "2026-12-05T23:55:08", "dateModified": "2026-12-06T00:05:38.183788", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-i-killed-a-server-at-207-pm-on-a-tuesday-on-purpose-2066.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Engineering the Netflix Way with ", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-i-killed-a-server-at-207-pm-on-a-tuesday-on-purpose-2066.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Eng?", "acceptedAnswer": {"@type": "Answer", "text": "\"Netflix invented chaos engineering by murdering production servers. Here's the same discipline on AWS — a complete, guard-railed Fault Injection Service experiment you can run this afternoon for less than a coffee, plus the game-day playbook to make it a habit.\"."}}, {"@type": "Question", "name": "What are the key details about Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Eng?", "acceptedAnswer": {"@type": "Answer", "text": "At 2:07 PM on a Tuesday, with twenty requests per second flowing through my load balancer, I terminated one third of my fleet. Deliberately. In writing. With a stop condition armed and a hypothesis on the table."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T23:55:08">
+    <meta property="article:modified_time" content="2026-12-06T00:05:38.183788">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Engineering the Netflix Way with AWS FIS">
+    <meta name="twitter:description" content="&quot;Netflix invented chaos engineering by murdering production servers. Here's the same discipline on AWS — a complete, guard-railed Fault Injection Service e">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F47f0duciq2swmir18vnx.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Engineering the Netflix Way with AWS FIS</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 9 min read (1762 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Engineering the Netflix Way with AWS FIS%20https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-i-killed-a-server-at-207-pm-on-a-tuesday-on-purpose-2066.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Engineering the Netflix Way with AWS FIS&url=https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-i-killed-a-server-at-207-pm-on-a-tuesday-on-purpose-2066.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>"Netflix invented chaos engineering by murdering production servers.</li><li style='margin-bottom:6px;'>At 2:07 PM on a Tuesday, with twenty requests per second flowing through my load balancer, I terminated one third of my fleet.</li><li style='margin-bottom:6px;'>Ninety seconds later, the system had healed itself.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2066"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2066"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2066"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Engineering the Netflix Way with AWS FIS" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F47f0duciq2swmir18vnx.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2066">"Netflix invented chaos engineering by murdering production servers. Here's the same discipline on AWS — a complete, guard-railed Fault Injection Service experiment you can run this afternoon for less than a coffee, plus the game-day playbook to make it a habit.".</p>
+<p>At 2:07 PM on a Tuesday, with twenty requests per second flowing through my load balancer, I terminated one third of my fleet. Deliberately. In writing. With a stop condition armed and a hypothesis on the table.</p>
+<p>Ninety seconds later, the system had healed itself. Zero failed requests. A latency blip you'd miss if you blinked. And — this is the part that matters — proof, not hope, that my architecture could take the hit.</p>
+<p>This article is about how I did it, and how you can too, using the discipline Netflix invented and the guardrails AWS now gives you for free.</p>
+<p>Recent findings suggest that TL;DR — Netflix built resilience by breaking production on purpose; AWS Fault Injection Service makes that safe for the rest of us. Below: a complete, guard-railed experiment (terminate one instance behind an ALB, prove zero 5xx), the harder latency-injection sequel, a 60-minute game-day playbook, and the four mistakes to avoid. Total cost: under a dollar.</p>
+<p>In a recent development, in 2011, Netflix released a tool whose only job was to randomly kill production instances during business hours. Chaos Monkey sounded like a prank. It was actually a doctrine:.</p>
+<p>Industry observers note that failure is inevitable. Therefore the only honest way to build a system that survives failure is to fail constantly, on purpose, while engineers are awake, watching, and able to act.</p>
+<p>The Simian Army grew from there — Chaos Gorilla kills availability zones, Chaos Kong kills entire regions. But the monkey was the message: your "highly available" architecture is untested theory until the day it fails at 3 a.m. on a Saturday. Netflix simply decided to move the exam to a time of their choosing.</p>
+<p>Fifteen years later, the discipline has five principles (per the Principles of Chaos Engineering):.</p>
+<p>According to recent reports, the mindset is the hard part. The tooling used to be the other hard part — hand-rolled terminate-instances scripts fired by cron and crossed fingers. That's over now.</p>
+<p>Recent findings suggest that at QCon London 2026, Yinka Omole gave a talk — The Hidden Power of Boring Problems — built around a deceptively simple pair of graphs. Chase tools, and every restart returns your leverage to zero. Go deep on problems, and each context builds on what you already know; the curve only bends upward.</p>
+<p>Failure is the boringest problem in software. It was boring when WhatsApp served 450 million people and 50 billion messages a day with 32 engineers — by betting on Erlang, a language designed at Ericsson in the 1980s for telecom switches needing 99.999% uptime, where isolated processes crash without taking the rest down. It was boring when Amazon Prime Video's team moved a workload off fashionable serverless orchestration and onto plain ECS — cutting costs 90% — because they'd gone deep enough on their actual constraint (data transfer through S3, not compute) to see it clearly.</p>
+<p>In a recent development, chaos engineering is what "going deep on the problem of failure" looks like as a practice. Every experiment builds on the last: the steady states you've already defined, the dashboards you now trust, the failure modes you've already watched happen in daylight. Nothing resets. That's the compound interest of boring work — and it's why a team running one small experiment a month will quietly lap a team that re-platforms twice a year chasing leverage that evaporates on contact.</p>
+<p>AWS FIS is a fully managed chaos engineering service, and its real contribution isn't the faults — it's the guardrails. Three properties make it defensible to run experiments in environments where a bash script would get you fired:.</p>
+<p>According to recent reports, faults cover the realistic failure spectrum: EC2 termination, ECS task stops, RDS failover, API throttling, network latency/packet loss, CPU/disk/IO exhaustion via SSM, and full AZ impairment scenarios. Pricing is per action-minute — everything in this article costs well under a dollar.</p>
+<p>"With one of three instances terminated, the ALB drains the failed target, the remaining instances absorb 20 req/s without breaching p99 &lt; 300ms or producing sustained 5xx, and the ASG restores capacity within five minutes.".</p>
+<p>Notice it's falsifiable. If the p99 breaches, the hypothesis dies. That rigour is what separates chaos engineering from chaos.</p>
+<p>Industry observers note that tag the instances chaos:ready=true. Everything FIS does in this experiment is scoped to that tag. Nothing else in your account is addressable.</p>
+<p>Sources indicate that any web server will do. Minimal user-data for the demo fleet:.</p>
+<p>Two CloudWatch alarms on the target group:.</p>
+<p>The stop alarm is one CLI call (adjust the dimensions to your target group):.</p>
+<p>No traffic, no signal. hey keeps 20 concurrent requests flowing:.</p>
+<p>Recent findings suggest that watch the dashboard for a minute. Flat green. That is your steady state — and now it's a measured fact, not a feeling.</p>
+<p>Two lines deserve your attention:.</p>
+<p id="sec-mid-2066">The template references FISExperimentRole — create it once, and keep it tight. Trust policy:.</p>
+<p>Then grant only what this experiment needs — ec2:DescribeInstances, ec2:TerminateInstances scoped to tagged resources, and cloudwatch:DescribeAlarms. Least privilege isn't a footnote here; it's one of the guardrails you're demonstrating.</p>
+<p>The FIS console flips the action to running, then completed. The CloudWatch dashboard tells a four-act story in about ninety seconds:.</p>
+<p>Here's a representative run from my lab (yours will vary — that's the point of measuring):.</p>
+<p>Sources indicate that hypothesis: confirmed. Not with a shrug and a "should be fine" — with data, at 2:07 PM on a Tuesday, on purpose.</p>
+<p>Sources indicate that and if your numbers don't look like this? If you see a 5xx spike, or a latency cliff, or a five-minute gap before the ASG reacts? That's not a failed experiment — that's the best possible outcome. You just found a resilience gap on a quiet afternoon instead of during your next launch. Maybe your health-check interval is too slow. Maybe your ASG scaling policy lags. Maybe your app holds state it shouldn't. File the ticket, fix it, re-run the experiment, watch it go green.</p>
+<p>That loop — hypothesise, inject, observe, fix, re-verify — is chaos engineering. Everything else is tooling.</p>
+<p>Industry observers note that chaos engineers tidy up. Kill hey, delete the experiment template and the stop alarm, scale the ASG back down:.</p>
+<p>Total damage for the whole exercise: roughly the price of a coffee — minus the coffee.</p>
+<p>It has been revealed that killing instances is the gateway drug. It's also, frankly, the easy mode — modern load balancers and ASGs were built for it. The failures that ruin on-call rotations are partial failures: the dependency that doesn't error, it hangs. The AZ that isn't down, it's degraded. The database that's answering, just very, very slowly.</p>
+<p>According to recent reports, FIS handles these via network actions. Here's latency injection — 500ms of added delay to every outbound call from one instance, for three minutes:.</p>
+<p>Now the interesting question: does your system degrade gracefully, or does latency cascade? This is where you find out whether your timeouts are shorter than your dependencies' timeouts, whether your retries have backoff and jitter, and whether your circuit breakers actually trip. In my experience, this experiment fails on the first run far more often than the instance kill — and it's worth ten times more. A component that dies is obvious. A component that slows takes everything down with it, politely, one thread pool at a time.</p>
+<p>Netflix's own evolution tells the same story: they moved beyond killing instances to ChAP (Chaos Automation Platform), which injects latency and errors into specific RPC calls for a canary slice of users — because by then, whole-instance failure was already a solved problem for them. Solve the easy failure first, then earn the hard ones.</p>
+<p>Work down the list. Each row you clear buys you sleep.</p>
+<p>In a recent development, one experiment is a demo. A recurring practice is a discipline. Here's the game-day format that works — steal it:.</p>
+<p>In a recent development, monthly is enough to change a team's culture. Quarterly is better than never. The rule that matters: the experiment template and the write-up live in the repo, next to the code they test.</p>
+<p>In a recent development, then automate it. A FIS experiment invoked from your pipeline (via Step Functions or CodePipeline) on every major release turns resilience from a calendar event into an invariant. That's the end-state Netflix reached — chaos that runs itself, continuously, because nobody has to remember.</p>
+<p>If you need to justify this to leadership, you don't have to argue from Netflix's authority — argue from AWS's own. The Reliability Pillar explicitly calls for testing reliability through failure injection and game days: chaos engineering is a named best practice under the pillar's testing guidance, alongside runbooks and DR drills. Framing your first game day as "closing a Well-Architected gap" tends to unlock calendar time remarkably fast.</p>
+<p>Everything above compresses into a 15-minute lightning talk, and it's a crowd-pleaser because it has a live demo with real stakes:.</p>
+<p>The takeaway slide writes itself: "Hope is not a strategy. Hypotheses are.".</p>
+<p>Netflix didn't become resilient because they had Chaos Monkey. They became resilient because they built a culture where breaking things on purpose, in daylight, was safer than leaving them unbroken by accident. FIS hands you the same tooling for pocket change. The practices — steady states, hypotheses, stop conditions, game days, automation — are the part you have to build, and they're also the part that makes you a better engineer, not just a busier one. And unlike the next fashionable tool, none of it resets to zero: every experiment you run compounds into the engineer, and the system, you actually want.</p>
+<p>It has been revealed that so: tag one instance this week. Write one hypothesis. Run one experiment. And write up what happened — especially if something surprised you. That's the content our community is hungry for: honest, hands-on, and slightly dangerous-looking while being impeccably safe.</p>
+<p>Now if you'll excuse me, I have a 2:07 PM appointment with an EC2 instance.</p>
+<p>Recent findings suggest that alam is an AWS Community Builder writing about cloud operations, resilience, and breaking things responsibly. More at:.</p>
+<p id="sec-end-2066">Found this useful? Follow for the next one in the series — we're going to inject 500ms of latency into a service mesh and watch the circuit breakers earn their keep.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="claude-code-phone-notifications-5-ways-compared-one-way-two-way-f-2063.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Claude Code phone notifications: 5 ways compared (one-way, two-way, free and paid)</a></li><li><a href="latest-update-no-mans-sky-boss-assures-eager-fans-planet-sim-ligh-1486.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: No Man&#x27;s Sky boss assures eager fans planet sim Light No Fire is still on the way, but the studio isn&#x27;t showing &quot;anything latest just yet&quot;</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/aws-builders/i-killed-a-server-at-207-pm-on-a-tuesday-on-purpose-chaos-engineering-the-netflix-way-with-aws-2ham" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="vibe-coding-era-is-it-always-useful-2067.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2067. Vibe coding era, is it always useful?</a></div>
+        <div><a href="tech-report-nodejs-sms-alerts-api-retire-2-collectors-safely-for--2065.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2065. Tech Report: Node.js SMS Alerts API — Retire 2 Collecto &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="claude-code-phone-notifications-5-ways-compared-one-way-two-way-f-2063.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2063. Claude Code phone notifications: 5 ways compared (one-way, two-way, free and paid)
+        </a>
+        
+        <a href="ai-driven-junior-skill-depletion-threatens-the-senior-engineering-2059.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2059. AI-Driven Junior Skill Depletion Threatens the Senior Engineering Pipeline
+        </a>
+        
+        <a href="anya-taylor-joys-billion-dollar-sci-fi-hit-officially-arrives-on--2038.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2038. Anya Taylor-Joy’s Billion-Dollar Sci-Fi Hit Officially Arrives on Netflix
+        </a>
+        
+        <a href="mauricio-pochettino-blames-premier-league-for-leny-yoro-injury-ma-2005.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2005. Mauricio Pochettino blames Premier League for Leny Yoro injury: Man United boss claims rush to start match after protest chaos and bus blockade put players' safety at risk
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-id-buy-and-hold-ivv-and-this-asx-etf-for-10-years-2075.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2075. Why I&#x27;d buy and hold IVV and this ASX ETF for 10 years</a></li><li style="margin-bottom:5px;"><a href="breaking-this-critic-claims-strategy-could-face-a-cash-shortfall--2074.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2074. Breaking: This Critic Claims Strategy Could Face a Cash Shortfall by 2028</a></li><li style="margin-bottom:5px;"><a href="industry-news-strategys-bitcoin-paper-losses-hit-record-255b-as-t-2073.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2073. Industry News: Strategy’s Bitcoin Paper Losses Hit Record $25.5B as Trump Media Meets Margin Call</a></li><li style="margin-bottom:5px;"><a href="bitcoin-could-quantum-proof-80-of-its-supply-in-4-hours-analyst-s-2072.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2072. Bitcoin Could Quantum-Proof 80% of Its Supply in 4 Hours, Analyst Says</a></li><li style="margin-bottom:5px;"><a href="industry-news-ai-models-from-anthropic-and-openai-found-weaknesse-2071.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2071. Industry News: AI models from Anthropic and OpenAI found weaknesses in some of the ways data is protected online</a></li><li style="margin-bottom:5px;"><a href="addio-a-marlyne-barrett-la-star-di-chicago-med-morta-a-48-anni-2070.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2070. Addio a Marlyne Barrett, la star di &quot;Chicago Med&quot; morta a 48 anni</a></li><li style="margin-bottom:5px;"><a href="industry-news-lotello-senza-maschera-della-scala-e-il-paradosso-d-2069.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2069. Industry News: L&#x27;Otello senza maschera della Scala e il paradosso delle (alcune) regie moderne</a></li><li style="margin-bottom:5px;"><a href="42-sites-one-20-bill-2068.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2068. 42 sites, one $20 bill</a></li><li style="margin-bottom:5px;"><a href="vibe-coding-era-is-it-always-useful-2067.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2067. Vibe coding era, is it always useful?</a></li><li style="margin-bottom:5px;"><a href="latest-update-i-killed-a-server-at-207-pm-on-a-tuesday-on-purpose-2066.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2066. Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Engineering the Netflix Way with AWS FIS</a></li><li style="margin-bottom:5px;"><a href="tech-report-nodejs-sms-alerts-api-retire-2-collectors-safely-for--2065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2065. Tech Report: Node.js SMS Alerts API — Retire 2 Collectors Safely for Media SaaS Notices</a></li><li style="margin-bottom:5px;"><a href="industry-news-a-chat-assistant-that-answers-from-the-shops-own-pr-2064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2064. Industry News: A chat assistant that answers from the shop&#x27;s own price list (and notes &quot;I don&#x27;t know&quot; when the price isn&#x27;t there)</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

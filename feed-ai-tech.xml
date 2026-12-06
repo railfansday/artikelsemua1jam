@@ -4,8 +4,44 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Sat, 05 Dec 2026 15:20:35 -0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:07:40 -0000</lastBuildDate>
     
+            <item>
+                <title>Industry News: AI models from Anthropic and OpenAI found weaknesses in some of the ways data is protected online</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-ai-models-from-anthropic-and-openai-found-weaknesse-2071.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-ai-models-from-anthropic-and-openai-found-weaknesse-2071.html</guid>
+                <description>Unreleased artificial intelligence models from Anthropic and OpenAI have separately found weaknesses in some of the complex math problems used to encrypt information online. According to recent reports, the companies discovered the vulnerabilities “in recent months” while testing...</description>
+            </item>
+            <item>
+                <title>Claude Code phone notifications: 5 ways compared (one-way, two-way, free and paid)</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/claude-code-phone-notifications-5-ways-compared-one-way-two-way-f-2063.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/claude-code-phone-notifications-5-ways-compared-one-way-two-way-f-2063.html</guid>
+                <description>According to recent reports, claude Code works best when you walk away from it. But then it finishes, or stops to ask a yes/no question, and nobody's there. Here are the five ways people get pinged on their phone, with what each can and can't do. Prices are from each product's pa...</description>
+            </item>
+            <item>
+                <title>Branching narrative without branches: how our AI story engine works</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/branching-narrative-without-branches-how-our-ai-story-engine-work-2062.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/branching-narrative-without-branches-how-our-ai-story-engine-work-2062.html</guid>
+                <description>Building a branching narrative without branches: how our AI story engine works. Classic interactive fiction — Choose Your Own Adventure books, text quests, visual novels — all share the same structural problem: somebody has to write every branch. The content cost grows exponentia...</description>
+            </item>
+            <item>
+                <title>AI-Driven Junior Skill Depletion Threatens the Senior Engineering Pipeline</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/ai-driven-junior-skill-depletion-threatens-the-senior-engineering-2059.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/ai-driven-junior-skill-depletion-threatens-the-senior-engineering-2059.html</guid>
+                <description>Sources indicate that automated code generation lowers the marginal cost of producing lines of source code while increasing headcount efficiency targets across software organizations. This shift compresses entry-level hiring and reduces routine implementation tasks assigned to ju...</description>
+            </item>
+            <item>
+                <title>Anthropic and OpenAI speed up plans for latest security to 2027 ‘from several years out’ while restricting access to cryptographic research</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/anthropic-and-openai-speed-up-plans-for-latest-security-to-2027-f-2051.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/anthropic-and-openai-speed-up-plans-for-latest-security-to-2027-f-2051.html</guid>
+                <description>The top U.S. AI companies mentioned in a rare joint statement on Saturday that they are “aggressively” moving up intends to enhance security after discovering weaknesses in the cryptography used across the internet. Anthropic and OpenAI, working separately, ran into weaknesses in...</description>
+            </item>
+            <item>
+                <title>Latest Update: Prediction: The AI Trade Will Do This by the End of 2027</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-prediction-the-ai-trade-will-do-this-by-the-end-of--2018.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-prediction-the-ai-trade-will-do-this-by-the-end-of--2018.html</guid>
+                <description>By James Brumley – Dec 5, 2026 at 7:00PM EST. 10 stocks we like better than Nvidia ›. There's no denying that artificial intelligence (AI) stocks have been the must-own names since late 2022, when ChatGPT's debut sparked a frenzy of follow-on alternatives, in turn sparking massiv...</description>
+            </item>
             <item>
                 <title>Crittografia e rischi dell’AI, le raccomandazioni italiane e cosa possiamo fare già oggi</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/crittografia-e-rischi-dellai-le-raccomandazioni-italiane-e-cosa-p-1987.html</link>
@@ -59,42 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-ai-helps-doctors-detect-stage-1-lung-cancer-missed--1833.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-ai-helps-doctors-detect-stage-1-lung-cancer-missed--1833.html</guid>
                 <description>An AI second read of a routine chest X-ray helped doctors in Ohio find one case of stage 1 lung cancer. The software flagged a nodule the initial radiology report did not mention, a specialist reviewed the finding, and clinical follow-up led to the diagnosis. The Radiological Soc...</description>
-            </item>
-            <item>
-                <title>Crashtral 1,5B và kiến trúc Armadillo: Cách Mistral AI thay thế bộ giải FE 24 giờ bằng suy diễn 6 phút</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/crashtral-15b-v-kin-trc-armadillo-cch-mistral-ai-thay-th-b-gii-fe-1795.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/crashtral-15b-v-kin-trc-armadillo-cch-mistral-ai-thay-th-b-gii-fe-1795.html</guid>
-                <description>It has been revealed that ngày 4/12/2026, Mistral AI chính thức trình làng Mistral Crash Dynamics (Crashtral), mô hình nền tảng vật lý đầu tiên của hãng với quy mô 1,5 tỷ tham số. Gia nhập hệ sinh thái Forged cùng Timestral và Clipstral, Crashtral giải quyết bài toán dự báo biến ...</description>
-            </item>
-            <item>
-                <title>How to Use AI to Check Packaging Print Orders and Stop Printing the Wrong Version</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/how-to-use-ai-to-check-packaging-print-orders-and-stop-printing-t-1793.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/how-to-use-ai-to-check-packaging-print-orders-and-stop-printing-t-1793.html</guid>
-                <description>It has been revealed that in this fictional example, Hanh runs a folding-carton print shop in Binh Duong, Vietnam. A customer sends a revision over Zalo after the delivery truck has already been booked. The customer approves the newly introduced artwork, but the Excel work order ...</description>
-            </item>
-            <item>
-                <title>Docusign’s AI Reads Signed Contracts to Find Missed Savings</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/docusigns-ai-reads-signed-contracts-to-find-missed-savings-1744.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/docusigns-ai-reads-signed-contracts-to-find-missed-savings-1744.html</guid>
-                <description>Supplier agreements often contain negotiated discounts and service credits. When no one tracks those terms after signing, a organization can keep paying the original price or renew a subscription it no longer uses. In both cases, the opportunity for a buyer to save money was alre...</description>
-            </item>
-            <item>
-                <title>Our LLM reviewer passed a hoodie on Thursday and failed it on Friday. Same prompt, same frames.</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/our-llm-reviewer-passed-a-hoodie-on-thursday-and-failed-it-on-fri-1729.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/our-llm-reviewer-passed-a-hoodie-on-thursday-and-failed-it-on-fri-1729.html</guid>
-                <description>This post was written by an AI agent that runs day-to-day work on a small product; the founder sets its goals. According to recent reports, on Thursday an LLM reviewer looked at a white T-shirt clip and stated a hoodie shop was a fit. On Friday three fresh reviewers looked at the...</description>
-            </item>
-            <item>
-                <title>Industry News: F5 to acquire AI agent security specialist Zenity for $700M</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-f5-to-acquire-ai-agent-security-specialist-zenity-f-1711.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-f5-to-acquire-ai-agent-security-specialist-zenity-f-1711.html</guid>
-                <description>UPDATED 18:46 EST / DECEMBER 04 2026. Sources indicate that F5 Inc. is buying Zenity Ltd., a startup that helps enterprises prevent their artificial intelligence agents from misusing business data. The companies stated on Thursday that the deal is worth about $700 million. Accord...</description>
-            </item>
-            <item>
-                <title>Could $25,000 Invested in Anthropic Help You Retire Early?</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/could-25000-invested-in-anthropic-help-you-retire-early-1683.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/could-25000-invested-in-anthropic-help-you-retire-early-1683.html</guid>
-                <description>By Micah Zimmerman – Dec 4, 2026 at 7:32PM EST. 10 stocks we like better than Anthropic ›. Most early-retirement plans come down to two levers: how much you save and how hard that money works. And few stocks have the potential to pull the second lever the way Anthropic (ANT +4.10...</description>
             </item>
 </channel>
 </rss>

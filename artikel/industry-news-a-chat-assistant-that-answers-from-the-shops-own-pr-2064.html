@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: A chat assistant that answers from the shop's own price list (and notes &quot;I don't know&quot; when the price isn't there)</title>
+    <meta name="description" content="Industry observers note that most &quot;AI chatbot for small business&quot; demos fail the same way: you ask for a price and it invents one. A wrong price is worse t">
+    <meta name="keywords" content="industry, chat, assistant, answers, shop, price">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-a-chat-assistant-that-answers-from-the-shops-own-pr-2064.html">
+    <meta property="og:title" content="Industry News: A chat assistant that answers from the shop's own price list (and notes &quot;I don't know&quot; when the price isn't there)">
+    <meta property="og:description" content="Industry observers note that most &quot;AI chatbot for small business&quot; demos fail the same way: you ask for a price and it invents one. A wrong price is worse t">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fftr66gcygj1yhg5veme8.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-a-chat-assistant-that-answers-from-the-shops-own-pr-2064.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: A chat assistant that answers from the shop's own price list (and notes \"I don't know\" when the", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fftr66gcygj1yhg5veme8.png"], "datePublished": "2026-12-05T23:56:05", "dateModified": "2026-12-06T00:05:37.905704", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-a-chat-assistant-that-answers-from-the-shops-own-pr-2064.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: A chat assistant that answers from the shop's own price list (and notes \"I don't know\" when the", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-a-chat-assistant-that-answers-from-the-shops-own-pr-2064.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: A chat assistant that answers from the shop's own price list (and?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that most \"AI chatbot for small business\" demos fail the same way: you ask for a price and it invents one. A wrong price is worse than no answer, because the customer quotes it back to you at the counter."}}, {"@type": "Question", "name": "What are the key details about Industry News: A chat assistant that answers from the shop's own price list (and?", "acceptedAnswer": {"@type": "Answer", "text": "I built a small product around one rule: the assistant may only answer from the shop's own data, and when the data isn't there it says so and hands the conversation to a human."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-05T23:56:05">
+    <meta property="article:modified_time" content="2026-12-06T00:05:37.905704">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: A chat assistant that answers from the shop's own price list (and notes &quot;I don't know&quot; when the price isn't there)">
+    <meta name="twitter:description" content="Industry observers note that most &quot;AI chatbot for small business&quot; demos fail the same way: you ask for a price and it invents one. A wrong price is worse t">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fftr66gcygj1yhg5veme8.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: A chat assistant that answers from the shop's own price list (and notes "I don't know" when the price isn't there)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 3 min read (530 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: A chat assistant that answers from the shop's own price list (and notes &quot;I don't know&quot; when the price isn't there)%20https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-a-chat-assistant-that-answers-from-the-shops-own-pr-2064.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: A chat assistant that answers from the shop's own price list (and notes &quot;I don't know&quot; when the price isn't there)&url=https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-a-chat-assistant-that-answers-from-the-shops-own-pr-2064.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that most "AI chatbot for small business" demos fail the same way: you ask for a price and it invents one.</li><li style='margin-bottom:6px;'>I built a small product around one rule: the assistant may only answer from the shop's own data, and when the data isn't there it says so and hands the conversation to a human.</li><li style='margin-bottom:6px;'>According to recent reports, each business gets a small knowledge box: prices, hours, delivery areas, what's in stock, the five questions they answer on the phone every day.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2064"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2064"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2064"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: A chat assistant that answers from the shop's own price list (and notes " don't="" i="" isn't="" know"="" loading="lazy" price="" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fftr66gcygj1yhg5veme8.png" style="max-width:100%; height:auto; border-radius:8px;" the="" there)"="" when=""/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2064">Industry observers note that most "AI chatbot for small business" demos fail the same way: you ask for a price and it invents one. A wrong price is worse than no answer, because the customer quotes it back to you at the counter.</p>
+<p>I built a small product around one rule: the assistant may only answer from the shop's own data, and when the data isn't there it says so and hands the conversation to a human.</p>
+<p>According to recent reports, each business gets a small knowledge box: prices, hours, delivery areas, what's in stock, the five questions they answer on the phone every day. The owner edits it in a dashboard; it is plain text, not a vector database.</p>
+<p>Sources indicate that keeping it small is deliberate. A shop has maybe 40 facts, not 40,000 documents. When the box is small you can send the relevant slice with every request, and the answer stays cheap and checkable. The owner can read the same facts the model read, which matters when a customer indicates "your bot told me 20".</p>
+<p>The prompt is boring on purpose: answer from the box, quote the price exactly as written, and if the answer is not in the box say you'll pass the question to a person and collect an email.</p>
+<p>It has been revealed that the interesting part is what happens after "I don't know": the conversation turns into a lead. The visitor leaves an email, the shop gets a notification, and the question is answered by a human who can decide whether to bend the price.</p>
+<p>Recent findings suggest that without that handoff, a grounded assistant is just a wall. With it, every unanswerable question becomes a contact instead of a bounce.</p>
+<p>The assistant runs on more than one backend, and swaps between them when one refuses or runs out of quota. Two rules keep that invisible:.</p>
+<p id="sec-mid-2064">In a recent development, the first version leaked raw API errors into the chat window. That is a bad way to learn this lesson: a customer who sees rate limit exceeded learns that your product is a thin wrapper.</p>
+<p>Website chat and Telegram are live. The widget is a small script that talks to one endpoint; Telegram is a bot token per business.</p>
+<p>Meta's channels (Instagram, WhatsApp, Messenger) are the ones everybody asks for, and they are the ones I have not shipped. Two things I learned building the connection layer:.</p>
+<p>Not vanity numbers, just the path that has to work:.</p>
+<p>Recent findings suggest that setup is done by hand within 24 hours of payment, priced as a one-time job: 29 for one channel and three flows, 49 for website chat plus Telegram and six flows, 79 for a bigger build with a training call. There is no free tier and no "AI magic" claim.</p>
+<p>Recent findings suggest that if the assistant does not know a price, it says so. That is the feature.</p>
+<p>The price list in this post is the one on the site today.</p>
+<p id="sec-end-2064">Built at chatora.us.ci. Telegram and website chat are live today; Instagram, WhatsApp and Messenger are not, and the site says so on the pricing page.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-insurers-let-ai-agents-shop-for-coverage-on-their-o-924.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Insurers Let AI Agents Shop for Coverage on Their Own Terms</a></li><li><a href="industry-news-man-united-3-1-coventry-bruno-fernandes-joins-exclu-2006.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Man United 3-1 Coventry: Bruno Fernandes joins exclusive Premier League list, proves why he must stay in January window</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/chatora/a-chat-assistant-that-answers-from-the-shops-own-price-list-and-says-i-dont-know-when-the-3e39" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-nodejs-sms-alerts-api-retire-2-collectors-safely-for--2065.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2065. Tech Report: Node.js SMS Alerts API — Retire 2 Collecto</a></div>
+        <div><a href="claude-code-phone-notifications-5-ways-compared-one-way-two-way-f-2063.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2063. Claude Code phone notifications: 5 ways compared (one-w &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-insurers-let-ai-agents-shop-for-coverage-on-their-o-924.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #924. Industry News: Insurers Let AI Agents Shop for Coverage on Their Own Terms
+        </a>
+        
+        <a href="industry-news-man-united-3-1-coventry-bruno-fernandes-joins-exclu-2006.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2006. Industry News: Man United 3-1 Coventry: Bruno Fernandes joins exclusive Premier League list, proves why he must stay in January window
+        </a>
+        
+        <a href="industry-news-samsung-galaxy-s27-launch-window-and-pricing-just-t-1460.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1460. Industry News: Samsung Galaxy S27 launch window and pricing just tipped for January — here’s everything we know
+        </a>
+        
+        <a href="industry-news-slayyyter-don-toliver-lisa-more-fresh-music-friday--1085.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1085. Industry News: Slayyyter, Don Toliver, LISA & More: Fresh Music Friday Guide
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="why-id-buy-and-hold-ivv-and-this-asx-etf-for-10-years-2075.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2075. Why I&#x27;d buy and hold IVV and this ASX ETF for 10 years</a></li><li style="margin-bottom:5px;"><a href="breaking-this-critic-claims-strategy-could-face-a-cash-shortfall--2074.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2074. Breaking: This Critic Claims Strategy Could Face a Cash Shortfall by 2028</a></li><li style="margin-bottom:5px;"><a href="industry-news-strategys-bitcoin-paper-losses-hit-record-255b-as-t-2073.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2073. Industry News: Strategy’s Bitcoin Paper Losses Hit Record $25.5B as Trump Media Meets Margin Call</a></li><li style="margin-bottom:5px;"><a href="bitcoin-could-quantum-proof-80-of-its-supply-in-4-hours-analyst-s-2072.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2072. Bitcoin Could Quantum-Proof 80% of Its Supply in 4 Hours, Analyst Says</a></li><li style="margin-bottom:5px;"><a href="industry-news-ai-models-from-anthropic-and-openai-found-weaknesse-2071.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2071. Industry News: AI models from Anthropic and OpenAI found weaknesses in some of the ways data is protected online</a></li><li style="margin-bottom:5px;"><a href="addio-a-marlyne-barrett-la-star-di-chicago-med-morta-a-48-anni-2070.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2070. Addio a Marlyne Barrett, la star di &quot;Chicago Med&quot; morta a 48 anni</a></li><li style="margin-bottom:5px;"><a href="industry-news-lotello-senza-maschera-della-scala-e-il-paradosso-d-2069.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2069. Industry News: L&#x27;Otello senza maschera della Scala e il paradosso delle (alcune) regie moderne</a></li><li style="margin-bottom:5px;"><a href="42-sites-one-20-bill-2068.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2068. 42 sites, one $20 bill</a></li><li style="margin-bottom:5px;"><a href="vibe-coding-era-is-it-always-useful-2067.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2067. Vibe coding era, is it always useful?</a></li><li style="margin-bottom:5px;"><a href="latest-update-i-killed-a-server-at-207-pm-on-a-tuesday-on-purpose-2066.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2066. Latest Update: I Killed a Server at 2:07 PM on a Tuesday (On Purpose): Chaos Engineering the Netflix Way with AWS FIS</a></li><li style="margin-bottom:5px;"><a href="tech-report-nodejs-sms-alerts-api-retire-2-collectors-safely-for--2065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2065. Tech Report: Node.js SMS Alerts API — Retire 2 Collectors Safely for Media SaaS Notices</a></li><li style="margin-bottom:5px;"><a href="industry-news-a-chat-assistant-that-answers-from-the-shops-own-pr-2064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2064. Industry News: A chat assistant that answers from the shop&#x27;s own price list (and notes &quot;I don&#x27;t know&quot; when the price isn&#x27;t there)</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

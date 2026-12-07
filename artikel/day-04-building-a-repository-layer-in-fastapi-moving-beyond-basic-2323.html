@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 04: Building a Repository Layer in FastAPI: Moving Beyond Basic API Endpoints</title>
+    <meta name="description" content="Day 4 of my journey towards becoming fluent in Cloud + AI Application Engineering. In the previous article, I built my first POST endpoint using FastAPI an">
+    <meta name="keywords" content="building, repository, layer, fastapi, moving, beyond">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/day-04-building-a-repository-layer-in-fastapi-moving-beyond-basic-2323.html">
+    <meta property="og:title" content="Day 04: Building a Repository Layer in FastAPI: Moving Beyond Basic API Endpoints">
+    <meta property="og:description" content="Day 4 of my journey towards becoming fluent in Cloud + AI Application Engineering. In the previous article, I built my first POST endpoint using FastAPI an">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frpkt70848obbuj86soc9.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/day-04-building-a-repository-layer-in-fastapi-moving-beyond-basic-2323.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Day 04: Building a Repository Layer in FastAPI: Moving Beyond Basic API Endpoints", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frpkt70848obbuj86soc9.png"], "datePublished": "2026-12-07T06:33:24", "dateModified": "2026-12-07T06:37:06.827299", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/day-04-building-a-repository-layer-in-fastapi-moving-beyond-basic-2323.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Day 04: Building a Repository Layer in FastAPI: Moving Beyond Basic API Endpoints", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/day-04-building-a-repository-layer-in-fastapi-moving-beyond-basic-2323.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Day 04: Building a Repository Layer in FastAPI: Moving Beyond Basic API Endpoint?", "acceptedAnswer": {"@type": "Answer", "text": "Day 4 of my journey towards becoming fluent in Cloud + AI Application Engineering."}}, {"@type": "Question", "name": "What are the key details about Day 04: Building a Repository Layer in FastAPI: Moving Beyond Basic API Endpoint?", "acceptedAnswer": {"@type": "Answer", "text": "In the previous article, I built my first POST endpoint using FastAPI and Pydantic. The API could accept an incident, validate the incoming JSON request, and return a structured response."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-07T06:33:24">
+    <meta property="article:modified_time" content="2026-12-07T06:37:06.827299">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Day 04: Building a Repository Layer in FastAPI: Moving Beyond Basic API Endpoints">
+    <meta name="twitter:description" content="Day 4 of my journey towards becoming fluent in Cloud + AI Application Engineering. In the previous article, I built my first POST endpoint using FastAPI an">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frpkt70848obbuj86soc9.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Day 04: Building a Repository Layer in FastAPI: Moving Beyond Basic API Endpoints</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 5 min read (1077 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Day 04: Building a Repository Layer in FastAPI: Moving Beyond Basic API Endpoints%20https://railfansday.github.io/artikelsemua1jam/artikel/day-04-building-a-repository-layer-in-fastapi-moving-beyond-basic-2323.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Day 04: Building a Repository Layer in FastAPI: Moving Beyond Basic API Endpoints&url=https://railfansday.github.io/artikelsemua1jam/artikel/day-04-building-a-repository-layer-in-fastapi-moving-beyond-basic-2323.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Day 4 of my journey towards becoming fluent in Cloud + AI Application Engineering.</li><li style='margin-bottom:6px;'>In the previous article, I built my first POST endpoint using FastAPI and Pydantic.</li><li style='margin-bottom:6px;'>Industry observers note that the application was still handling its data operations in a very basic way.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2323"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2323"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2323"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Day 04: Building a Repository Layer in FastAPI: Moving Beyond Basic API Endpoints" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frpkt70848obbuj86soc9.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2323">Day 4 of my journey towards becoming fluent in Cloud + AI Application Engineering.</p>
+<p>In the previous article, I built my first POST endpoint using FastAPI and Pydantic. The API could accept an incident, validate the incoming JSON request, and return a structured response.</p>
+<p>However, there was an vital limitation.</p>
+<p>Industry observers note that the application was still handling its data operations in a very basic way. As the application grows, putting data storage, business logic, and HTTP request handling together can make the code difficult to maintain and test.</p>
+<p>For Day 4, I focused on a fundamental backend engineering concept:.</p>
+<p>Separating data access responsibilities from business logic using the Repository Pattern.</p>
+<p>The practical objective was to improve my Incident Management API so that it could store incidents in memory and retrieve them through GET endpoints.</p>
+<p>Consider a simple application where an API endpoint directly manages incident data.</p>
+<p>Initially, this might seem perfectly acceptable:.</p>
+<p>But imagine that the application eventually needs to support:.</p>
+<p>If the API endpoint directly handles storage operations, changing the storage mechanism can require modifications across multiple parts of the application.</p>
+<p>This creates unnecessary dependencies.</p>
+<p>The Repository Pattern addresses this problem by isolating data access operations behind a dedicated component.</p>
+<p>Instead of making the API responsible for storing and retrieving data, we delegate those responsibilities to a repository.</p>
+<p>Each layer has a distinct responsibility:.</p>
+<p>This separation makes the application easier to extend and test.</p>
+<p>For this exercise, I deliberately avoided introducing a database.</p>
+<p>Instead, I implemented a Python dictionary as the temporary storage mechanism.</p>
+<p>Because I wanted to understand the responsibilities of a repository independently of database configuration, SQL queries, and ORM concepts.</p>
+<p>The repository maintains two crucial attributes:.</p>
+<p>The dictionary uses the incident ID as its key.</p>
+<p>This makes retrieving a particular incident by ID straightforward.</p>
+<p>The repository also provides methods for saving and retrieving incidents.</p>
+<p>The important design principle is that the service layer does not need to know how the repository stores the records.</p>
+<p>It only needs to interact with the repository's methods.</p>
+<p>A useful distinction: This is temporary in-memory storage. Records disappear when the application process restarts. It is suitable for learning and testing the repository abstraction, but not for durable production storage.</p>
+<p>After implementing the repository, I focused on the application's retrieval operations.</p>
+<p>The API needed to support two important use cases:.</p>
+<p>returns the incidents currently stored in the repository.</p>
+<p>The repository retrieves the stored records, while the service layer coordinates the operation.</p>
+<p>The repository uses the supplied ID to look up the corresponding dictionary entry.</p>
+<p>If the incident exists, it returns the record.</p>
+<p>If it does not exist, the service layer handles the missing-record condition.</p>
+<p>Sources indicate that this introduced an crucial application-design concept: a missing resource is not necessarily an application failure. It is an expected business condition that the API should handle appropriately.</p>
+<p>Another notable learning from Day 4 was the distinction between path parameters and query parameters.</p>
+<p>Although both are passed through the URL, they serve different purposes.</p>
+<p>A path parameter identifies a specific resource.</p>
+<p>Here, 1001 identifies the incident.</p>
+<p>In FastAPI, it can be declared as:.</p>
+<p>FastAPI recognizes incident_id as a path parameter and converts it to an integer.</p>
+<p>A query parameter provides additional information to control or filter a request.</p>
+<p>Here, severity=HIGH is a query parameter.</p>
+<p id="sec-mid-2323">It allows clients to retrieve incidents matching a particular severity.</p>
+<p>In FastAPI, a parameter that is not part of the declared URL path is interpreted as a query parameter.</p>
+<p>The default value None makes the filter optional.</p>
+<p>returns incidents matching the HIGH severity.</p>
+<p>This is particularly useful in real-world applications where users need to search and filter large collections of records.</p>
+<p>One of the most valuable concepts I explored was the responsibility of the service layer.</p>
+<p>A repository should know how to retrieve or save data.</p>
+<p>A service should know what the application needs to do with that data.</p>
+<p>For example, when retrieving an incident:.</p>
+<p>The service coordinates the operation and handles application-level rules.</p>
+<p>This separation becomes increasingly important when the application grows to include:.</p>
+<p>These are examples of responsibilities that can be developed in the service and related application layers without making the router responsible for everything.</p>
+<p>Building an API is only one part of backend engineering.</p>
+<p>We also need to verify that its components behave as expected.</p>
+<p>For Day 4, I implemented repository-level unit tests.</p>
+<p>The tests focused on these scenarios:.</p>
+<p>These tests helped validate the repository's core responsibilities independently of the HTTP layer.</p>
+<p>For example, the repository should generate:.</p>
+<p>The tests verified that the repository behaved consistently.</p>
+<p>Testing individual components helps narrow down the source of a failure.</p>
+<p>This is one reason automated unit tests are valuable in maintainable application development.</p>
+<p>Day 4 was less about adding more endpoints and more about improving the application's internal design.</p>
+<p>Different application components should have clearly defined responsibilities.</p>
+<p>Data access should be isolated from application and HTTP logic.</p>
+<p>A Python dictionary can be useful for understanding storage abstraction before introducing a database.</p>
+<p>Useful for identifying a particular resource.</p>
+<p>Useful for filtering and controlling retrieval operations.</p>
+<p>Provides a dedicated place for application logic.</p>
+<p>Testing individual components makes it easier to identify defects and maintain code quality.</p>
+<p>The implementation on Day 4 was intentionally simple.</p>
+<p>It was a learning implementation, not a production-ready architecture.</p>
+<p>A real incident management platform would require additional considerations:.</p>
+<p>I find this distinction vital.</p>
+<p>Understanding a concept through a small implementation is valuable, but we must also understand what changes when the same concept is used in a real production environment.</p>
+<p>The next stage of my learning journey will focus on improving the application further.</p>
+<p>The Incident Management API will gradually evolve from a simple in-memory implementation into a database-backed application.</p>
+<p>Later, I initiative to explore cloud-native application development and AI engineering capabilities, using this project as the foundation.</p>
+<p>The long-term vision is to build an incident management platform that can eventually support AI-assisted troubleshooting and incident analysis.</p>
+<p>One thing I am realizing through this journey is that becoming a better software engineer is not just about learning new frameworks or programming languages.</p>
+<p>It is equally crucial to understand why applications are structured in particular ways.</p>
+<p>Sources indicate that A simple GET endpoint can teach us much more than retrieving data. It can introduce separation of concerns, abstraction, maintainability, testing, and application architecture.</p>
+<p id="sec-end-2323">Recent findings suggest that day 4 completed. Moving one step closer to building production-oriented cloud and AI applications.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="beyond-laravel-queues-building-reliable-background-processing-2109.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Beyond Laravel Queues: Building Reliable Background Processing</a></li><li><a href="gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/mmurali/day-04-building-a-repository-layer-in-fastapi-moving-beyond-basic-api-endpoints-ick" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-the-model-as-a-monitor-2324.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2324. Industry News: The Model as a Monitor</a></div>
+        <div><a href="business-process-digitization-services-replacing-paper-registers--2322.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2322. Business Process Digitization Services: Replacing Paper &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="beyond-laravel-queues-building-reliable-background-processing-2109.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2109. Beyond Laravel Queues: Building Reliable Background Processing
+        </a>
+        
+        <a href="gmail-api-message-bodies-are-base64url-decode-bodydata-once-check-1837.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1837. Gmail API message bodies are Base64URL: decode body.data once, check it against body.size, and know when format=RAW needs a second layer
+        </a>
+        
+        <a href="industry-news-90-day-fiancs-matilda-was-called-out-over-past-comm-810.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #810. Industry News: 90 Day Fiancé’s Matilda Was Called Out Over Past Comments About Niles Moving To Ghana
+        </a>
+        
+        <a href="crypto-chart-of-the-day-bitcoin-bounces-but-the-damage-is-far-fro-2354.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2354. Crypto chart of the day: Bitcoin bounces but the damage is far from undone
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-elon-musks-pitch-to-uber-drivers-stop-driving-start-o-2357.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2357. Tech Report: Elon Musk’s pitch to Uber drivers: stop driving, start owning</a></li><li style="margin-bottom:5px;"><a href="breaking-phoenix-contact-grows-significantly-and-invests-in-blomb-2356.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2356. Breaking: Phoenix Contact grows significantly and invests in Blomberg and international locations</a></li><li style="margin-bottom:5px;"><a href="breaking-china-us-friendship-event-revisits-wartime-rescue-highli-2355.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2355. Breaking: China-US friendship event revisits wartime rescue, highlights enduring ties</a></li><li style="margin-bottom:5px;"><a href="crypto-chart-of-the-day-bitcoin-bounces-but-the-damage-is-far-fro-2354.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2354. Crypto chart of the day: Bitcoin bounces but the damage is far from undone</a></li><li style="margin-bottom:5px;"><a href="ifx-expo-dubai-and-the-trading-festival-unite-the-trading-industr-2353.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2353. iFX EXPO Dubai and The Trading Festival Unite the Trading Industry in March 2027</a></li><li style="margin-bottom:5px;"><a href="latest-update-brazils-5-million-retail-investors-offer-opportunit-2352.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2352. Latest Update: Brazil&#x27;s 5 Million Retail Investors Offer Opportunity for Offshore Brokers, but Trust Is Key</a></li><li style="margin-bottom:5px;"><a href="apertum-blockchain-defies-market-pressure-as-aptm-surges-over-10--2351.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2351. Apertum Blockchain Defies Market Pressure as $APTM Surges Over 10% Amid Global Crypto Market Volatility</a></li><li style="margin-bottom:5px;"><a href="resources-top-5-santana-climbs-on-nz-draft-approval-odyssey-to-se-2350.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2350. Resources Top 5: Santana climbs on NZ draft approval, Odyssey to sell Tuckanarra stake</a></li><li style="margin-bottom:5px;"><a href="closing-bell-banks-kill-the-asx-streak-goldies-carry-on-regardles-2349.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2349. Closing Bell: Banks kill the ASX streak, goldies carry on regardless</a></li><li style="margin-bottom:5px;"><a href="ignore-the-naysayers-winter-wonderland-is-a-great-london-night-ou-2348.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2348. Ignore the naysayers, Winter Wonderland is a great London night out</a></li><li style="margin-bottom:5px;"><a href="breaking-why-are-young-canadians-struggling-to-find-jobs-while-se-2347.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2347. Breaking: Why are young Canadians struggling to find jobs while seniors work longer?</a></li><li style="margin-bottom:5px;"><a href="gales-a-lake-pkaki-fire-and-fallen-trees-test-the-south-island-ag-2346.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2346. Gales, a Lake Pūkaki fire and fallen trees test the South Island again</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

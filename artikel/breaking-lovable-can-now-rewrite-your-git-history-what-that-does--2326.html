@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Lovable can now rewrite your Git history. What that does to your repo</title>
+    <meta name="description" content="Sources indicate that on 2 December 2026 Lovable added a way to remove files from a project's Git history. The project owner can strip out two kinds of fil">
+    <meta name="keywords" content="lovable, rewrite, history, does, repo">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/breaking-lovable-can-now-rewrite-your-git-history-what-that-does--2326.html">
+    <meta property="og:title" content="Breaking: Lovable can now rewrite your Git history. What that does to your repo">
+    <meta property="og:description" content="Sources indicate that on 2 December 2026 Lovable added a way to remove files from a project's Git history. The project owner can strip out two kinds of fil">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Frescuemysites.com%2Fblog-cards%2Frescuemysites%2Flovable-git-history-cleanup-rewrites-repo-december-2026-linkedin.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/breaking-lovable-can-now-rewrite-your-git-history-what-that-does--2326.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Lovable can now rewrite your Git history. What that does to your repo", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Frescuemysites.com%2Fblog-cards%2Frescuemysites%2Flovable-git-history-cleanup-rewrites-repo-december-2026-linkedin.png"], "datePublished": "2026-12-07T06:31:20", "dateModified": "2026-12-07T06:37:07.517295", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/breaking-lovable-can-now-rewrite-your-git-history-what-that-does--2326.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Lovable can now rewrite your Git history. What that does to your repo", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/breaking-lovable-can-now-rewrite-your-git-history-what-that-does--2326.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Lovable can now rewrite your Git history. What that does to your repo?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that on 2 December 2026 Lovable added a way to remove files from a project's Git history. The project owner can strip out two kinds of file: files over the Git provider's size limit (100 MB on GitHub, which rejects any push that contains one) and files that were already deleted from"}}, {"@type": "Question", "name": "What are the key details about Breaking: Lovable can now rewrite your Git history. What that does to your repo?", "acceptedAnswer": {"@type": "Answer", "text": "This fixes a real and annoying failure. Someone drops a video or a database dump into the project, the sync to GitHub stops with Files too large to sync, they delete the file, and the sync still fails, because deleting a file doesn't remove it from history. Until now there was no way out from inside"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-07T06:31:20">
+    <meta property="article:modified_time" content="2026-12-07T06:37:07.517295">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Lovable can now rewrite your Git history. What that does to your repo">
+    <meta name="twitter:description" content="Sources indicate that on 2 December 2026 Lovable added a way to remove files from a project's Git history. The project owner can strip out two kinds of fil">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Frescuemysites.com%2Fblog-cards%2Frescuemysites%2Flovable-git-history-cleanup-rewrites-repo-december-2026-linkedin.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Lovable can now rewrite your Git history. What that does to your repo</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 3 min read (633 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Lovable can now rewrite your Git history. What that does to your repo%20https://railfansday.github.io/artikelsemua1jam/artikel/breaking-lovable-can-now-rewrite-your-git-history-what-that-does--2326.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Lovable can now rewrite your Git history. What that does to your repo&url=https://railfansday.github.io/artikelsemua1jam/artikel/breaking-lovable-can-now-rewrite-your-git-history-what-that-does--2326.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that on 2 December 2026 Lovable added a way to remove files from a project's Git history.</li><li style='margin-bottom:6px;'>This fixes a real and annoying failure.</li><li style='margin-bottom:6px;'>The button lives under More → Developer → Git: Check history counts large and deleted files, Review history lists them.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2326"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2326"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2326"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Lovable can now rewrite your Git history. What that does to your repo" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Frescuemysites.com%2Fblog-cards%2Frescuemysites%2Flovable-git-history-cleanup-rewrites-repo-december-2026-linkedin.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2326">Sources indicate that on 2 December 2026 Lovable added a way to remove files from a project's Git history. The project owner can strip out two kinds of file: files over the Git provider's size limit (100 MB on GitHub, which rejects any push that contains one) and files that were already deleted from the project but still sit in old commits. When the cleanup finishes, Lovable pushes the rewritten history to your connected GitHub, GitLab or Bitbucket repository. It costs no credits. The docs are blunt about the rest: "You cannot undo the cleanup".</p>
+<p>This fixes a real and annoying failure. Someone drops a video or a database dump into the project, the sync to GitHub stops with Files too large to sync, they delete the file, and the sync still fails, because deleting a file doesn't remove it from history. Until now there was no way out from inside Lovable. Now there is, and it is a full history rewrite with all the usual consequences. Worth knowing what you are clicking before you click it.</p>
+<p>The button lives under More → Developer → Git: Check history counts large and deleted files, Review history lists them. Only the project owner sees the button; other members get the error and have to ask. You pick one or both groups, tick I understand my Git history will be rewritten, and start it. Lovable says it can take several minutes, and on some projects the first cleanup can wait up to 13 hours before it runs.</p>
+<p>Three things change inside Lovable itself:.</p>
+<p>Sources indicate that your repository has its own copy of the history, so Lovable has to push the rewrite there. What it does depends on the state of the synced branch, and this is where the docs deserve a careful read:.</p>
+<p id="sec-mid-2326">According to recent reports, git refuses the force-push if the synced branch moved after the cleanup, and if someone pushes to it first the commands disappear and you start over with Check history. So if you have a teammate, a CI job or an agent that pushes to the synced branch, pause it for the duration.</p>
+<p>Recent findings suggest that everything GitHub states about rewritten history applies here as well. Anyone with an older clone still has the old commits and can push them back with an innocent git pull and git push. They should clone again. Branch protection that blocks force-pushes has to be relaxed for the moment you finish the cleanup. Open pull requests against the rewritten branch can lose their diffs and comments, and anything that pins a commit SHA (a deploy, a release tag, a link in an glitch) now points at a commit that is no longer on the branch.</p>
+<p>The second group, "files deleted from the project", is where people will be tempted to use this as a security tool. Someone committed .env in week one, deleted it in week two, and now the cleanup offers to wipe it from history. Do it if you like, but don't treat it as the fix. Lovable's docs don't say anything about secrets. GitHub's do: revoke or rotate the exposed secret first, because rewriting history doesn't reach other people's clones, forks, cached views that are still reachable by commit hash, or pull request references. If the repository was ever public, or anyone cloned it, assume the key is out.</p>
+<p>Open More → Developer → Git and click Check history. It only counts; it changes nothing. If it finds large files, decide whether you need them before you remove them. If it finds deleted files, look at their names. Anything that looks like .env, a key file or a database dump goes on the rotate list before it goes in the cleanup.</p>
+<p id="sec-end-2326">First published on RescueMySites.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="democrats-retook-congress-history-claims-this-is-what-the-stock-m-470.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Democrats Retook Congress. History Claims This Is What the Stock Market Does in 2027.</a></li><li><a href="nvidia-is-down-35-from-its-high-history-suggests-a-5000-investmen-301.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Nvidia Is Down 35% From Its High. History Suggests a $5,000 Investment Made Now Will Be Worth This Much by 2027.</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/eric_culus/lovable-can-now-rewrite-your-git-history-what-that-does-to-your-repo-o2l" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-dalle-pioniere-del-1959-alle-oltre-17mila-agenti-di-2327.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2327. Industry News: Dalle pioniere del 1959 alle oltre 17mil</a></div>
+        <div><a href="why-your-144hz-monitor-reports-60hz-in-the-browser-and-how-to-fix-2325.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2325. Why Your 144Hz Monitor Reports 60Hz in the Browser (and &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="democrats-retook-congress-history-claims-this-is-what-the-stock-m-470.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #470. Democrats Retook Congress. History Claims This Is What the Stock Market Does in 2027.
+        </a>
+        
+        <a href="nvidia-is-down-35-from-its-high-history-suggests-a-5000-investmen-301.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #301. Nvidia Is Down 35% From Its High. History Suggests a $5,000 Investment Made Now Will Be Worth This Much by 2027.
+        </a>
+        
+        <a href="breaking-tv-rights-bein-sports-does-not-convince-2286.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2286. Breaking: TV rights, beIN Sports does not convince!
+        </a>
+        
+        <a href="industry-news-the-stock-market-is-doing-something-for-only-the-8t-2203.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2203. Industry News: The Stock Market Is Doing Something for Only the 8th Time in 76 Years, and History Says It's Clear What Comes Next for Stocks
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-elon-musks-pitch-to-uber-drivers-stop-driving-start-o-2357.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2357. Tech Report: Elon Musk’s pitch to Uber drivers: stop driving, start owning</a></li><li style="margin-bottom:5px;"><a href="breaking-phoenix-contact-grows-significantly-and-invests-in-blomb-2356.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2356. Breaking: Phoenix Contact grows significantly and invests in Blomberg and international locations</a></li><li style="margin-bottom:5px;"><a href="breaking-china-us-friendship-event-revisits-wartime-rescue-highli-2355.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2355. Breaking: China-US friendship event revisits wartime rescue, highlights enduring ties</a></li><li style="margin-bottom:5px;"><a href="crypto-chart-of-the-day-bitcoin-bounces-but-the-damage-is-far-fro-2354.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2354. Crypto chart of the day: Bitcoin bounces but the damage is far from undone</a></li><li style="margin-bottom:5px;"><a href="ifx-expo-dubai-and-the-trading-festival-unite-the-trading-industr-2353.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2353. iFX EXPO Dubai and The Trading Festival Unite the Trading Industry in March 2027</a></li><li style="margin-bottom:5px;"><a href="latest-update-brazils-5-million-retail-investors-offer-opportunit-2352.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2352. Latest Update: Brazil&#x27;s 5 Million Retail Investors Offer Opportunity for Offshore Brokers, but Trust Is Key</a></li><li style="margin-bottom:5px;"><a href="apertum-blockchain-defies-market-pressure-as-aptm-surges-over-10--2351.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2351. Apertum Blockchain Defies Market Pressure as $APTM Surges Over 10% Amid Global Crypto Market Volatility</a></li><li style="margin-bottom:5px;"><a href="resources-top-5-santana-climbs-on-nz-draft-approval-odyssey-to-se-2350.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2350. Resources Top 5: Santana climbs on NZ draft approval, Odyssey to sell Tuckanarra stake</a></li><li style="margin-bottom:5px;"><a href="closing-bell-banks-kill-the-asx-streak-goldies-carry-on-regardles-2349.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2349. Closing Bell: Banks kill the ASX streak, goldies carry on regardless</a></li><li style="margin-bottom:5px;"><a href="ignore-the-naysayers-winter-wonderland-is-a-great-london-night-ou-2348.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2348. Ignore the naysayers, Winter Wonderland is a great London night out</a></li><li style="margin-bottom:5px;"><a href="breaking-why-are-young-canadians-struggling-to-find-jobs-while-se-2347.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2347. Breaking: Why are young Canadians struggling to find jobs while seniors work longer?</a></li><li style="margin-bottom:5px;"><a href="gales-a-lake-pkaki-fire-and-fallen-trees-test-the-south-island-ag-2346.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2346. Gales, a Lake Pūkaki fire and fallen trees test the South Island again</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

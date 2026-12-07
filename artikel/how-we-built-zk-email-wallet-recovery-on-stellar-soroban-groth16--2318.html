@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How We Built ZK Email Wallet Recovery on Stellar Soroban (Groth16 + DKIM)</title>
+    <meta name="description" content="According to recent reports, TL;DR: Losing a mobile device shouldn't mean permanently losing self-custodial assets, nor should recovery require trusting a ">
+    <meta name="keywords" content="built, email, wallet, recovery, stellar, soroban">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/how-we-built-zk-email-wallet-recovery-on-stellar-soroban-groth16--2318.html">
+    <meta property="og:title" content="How We Built ZK Email Wallet Recovery on Stellar Soroban (Groth16 + DKIM)">
+    <meta property="og:description" content="According to recent reports, TL;DR: Losing a mobile device shouldn't mean permanently losing self-custodial assets, nor should recovery require trusting a ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5fkwsxty1ze3184dyamu.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/how-we-built-zk-email-wallet-recovery-on-stellar-soroban-groth16--2318.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How We Built ZK Email Wallet Recovery on Stellar Soroban (Groth16 + DKIM)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5fkwsxty1ze3184dyamu.png"], "datePublished": "2026-12-07T06:34:59", "dateModified": "2026-12-07T06:37:05.078397", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/how-we-built-zk-email-wallet-recovery-on-stellar-soroban-groth16--2318.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How We Built ZK Email Wallet Recovery on Stellar Soroban (Groth16 + DKIM)", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/how-we-built-zk-email-wallet-recovery-on-stellar-soroban-groth16--2318.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How We Built ZK Email Wallet Recovery on Stellar Soroban (Groth16 + DKIM)?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, TL;DR: Losing a mobile device shouldn't mean permanently losing self-custodial assets, nor should recovery require trusting a custodian. In swiftex_recovery_contracts, we built a Soroban smart contract vault (sparekey) paired with an on-chain Groth16 verifier (zkverifier"}}, {"@type": "Question", "name": "What are the key details about How We Built ZK Email Wallet Recovery on Stellar Soroban (Groth16 + DKIM)?", "acceptedAnswer": {"@type": "Answer", "text": "Our goal in the SwiftEx GitHub recovery architecture was simple: no third party ever holds a key, and a relayer can delay a recovery, but can never redirect it."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-07T06:34:59">
+    <meta property="article:modified_time" content="2026-12-07T06:37:05.078397">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How We Built ZK Email Wallet Recovery on Stellar Soroban (Groth16 + DKIM)">
+    <meta name="twitter:description" content="According to recent reports, TL;DR: Losing a mobile device shouldn't mean permanently losing self-custodial assets, nor should recovery require trusting a ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5fkwsxty1ze3184dyamu.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How We Built ZK Email Wallet Recovery on Stellar Soroban (Groth16 + DKIM)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 2 min read (350 words, 📖 Standard, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How We Built ZK Email Wallet Recovery on Stellar Soroban (Groth16 + DKIM)%20https://railfansday.github.io/artikelsemua1jam/artikel/how-we-built-zk-email-wallet-recovery-on-stellar-soroban-groth16--2318.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How We Built ZK Email Wallet Recovery on Stellar Soroban (Groth16 + DKIM)&url=https://railfansday.github.io/artikelsemua1jam/artikel/how-we-built-zk-email-wallet-recovery-on-stellar-soroban-groth16--2318.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, TL;DR: Losing a mobile device shouldn't mean permanently losing self-custodial assets, nor should recovery require trusting a custodian.</li><li style='margin-bottom:6px;'>Our goal in the SwiftEx GitHub recovery architecture was simple: no third party ever holds a key, and a relayer can delay a recovery, but can never redirect it.</li><li style='margin-bottom:6px;'>The destination Stellar address is extracted directly from the DKIM-signed email subject, verified on-chain via a Groth16 proof over BN254.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2318"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2318"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2318"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How We Built ZK Email Wallet Recovery on Stellar Soroban (Groth16 + DKIM)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5fkwsxty1ze3184dyamu.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2318">According to recent reports, TL;DR: Losing a mobile device shouldn't mean permanently losing self-custodial assets, nor should recovery require trusting a custodian. In swiftex_recovery_contracts, we built a Soroban smart contract vault (sparekey) paired with an on-chain Groth16 verifier (zkverifier) that lets Stellar owners recover assets to a latest wallet using a DKIM-signed email and a zero-knowledge proof.</p>
+<p>Most recovery mechanisms fall into two traps:.</p>
+<p>Our goal in the SwiftEx GitHub recovery architecture was simple: no third party ever holds a key, and a relayer can delay a recovery, but can never redirect it.</p>
+<p>The destination Stellar address is extracted directly from the DKIM-signed email subject, verified on-chain via a Groth16 proof over BN254.</p>
+<p>The recovery flow splits responsibility between two Soroban contracts:.</p>
+<p>sparekey stores the user's salted email commitment and standing asset allowance, then enforces a cancellable timelock before any funds move:.</p>
+<p id="sec-mid-2318">zkverifier verifies Groth16 proofs over BN254 using Soroban's native pairing host functions. The verifying key is baked in at build time, and verify_proof rejects non-canonical public inputs before executing the pairing check.</p>
+<p>You can clone the contracts and run the full test suite with Stellar CLI and Cargo:.</p>
+<p>The 38 unit tests on sparekey cover registration edge cases, invalid proofs and non-base32 email subjects, nullifier replay protection (an email cannot recover twice, even after a cancelled attempt), timelock boundary execution, floor-preserving sweeps, admin bounds, and pack_address round-trip serialization.</p>
+<p>Both contracts (SpareKey and zkVerifier) are right now deployed and testable on Stellar Testnet (Test SDF Network ; September 2015). As noted in the repository, the Groth16 trusted setup is a development ceremony and the contracts have not yet undergone a production mainnet audit.</p>
+<p>On the product side, this Soroban recovery research complements our live non-custodial multi-chain stack at SwiftEx Exchange and SwiftEx Wallet (Stellar SDEX + 6 EVM networks with W3C WebAuthn passkeys and Clear Signing).</p>
+<p id="sec-end-2318">Question for Soroban &amp; ZK builders: For production account recovery on Stellar, do you prefer a longer on-chain timelock with single-email DKIM proofs, or combining multiple independent DKIM/OAuth guardians with a shorter delay? Let us know in the comments!</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="how-tottenham-built-on-chelsea-win-to-suffocate-arsenal-in-north--2168.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How Tottenham built on Chelsea win to suffocate Arsenal in north London derby</a></li><li><a href="i-built-4-tiny-npm-packages-for-indian-developers-1841.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I built 4 tiny npm packages for Indian developers</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/swiftex/how-we-built-zk-email-wallet-recovery-on-stellar-soroban-groth16-dkim-2558" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-running-100-multiplayer-browser-games-on-one-platfo-2319.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2319. Latest Update: Running 100+ multiplayer browser games o</a></div>
+        <div><a href="cleansparks-annual-report-highlights-a-quarter-that-worked-and-a--2317.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2317. CleanSpark&#x27;s annual report highlights a quarter that wo &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-tottenham-built-on-chelsea-win-to-suffocate-arsenal-in-north--2168.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2168. How Tottenham built on Chelsea win to suffocate Arsenal in north London derby
+        </a>
+        
+        <a href="i-built-4-tiny-npm-packages-for-indian-developers-1841.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1841. I built 4 tiny npm packages for Indian developers
+        </a>
+        
+        <a href="ascms-eshkenazi-says-ai-built-on-bad-processes-and-data-wont-work-1624.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1624. ASCM’s Eshkenazi says AI built on bad processes and data won’t work
+        </a>
+        
+        <a href="latest-update-ive-been-trying-to-plan-my-apps-since-i-was-13-so-i-1568.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1568. Latest Update: I've been trying to plan my apps since I was 13, so I built the tool
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-elon-musks-pitch-to-uber-drivers-stop-driving-start-o-2357.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2357. Tech Report: Elon Musk’s pitch to Uber drivers: stop driving, start owning</a></li><li style="margin-bottom:5px;"><a href="breaking-phoenix-contact-grows-significantly-and-invests-in-blomb-2356.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2356. Breaking: Phoenix Contact grows significantly and invests in Blomberg and international locations</a></li><li style="margin-bottom:5px;"><a href="breaking-china-us-friendship-event-revisits-wartime-rescue-highli-2355.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2355. Breaking: China-US friendship event revisits wartime rescue, highlights enduring ties</a></li><li style="margin-bottom:5px;"><a href="crypto-chart-of-the-day-bitcoin-bounces-but-the-damage-is-far-fro-2354.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2354. Crypto chart of the day: Bitcoin bounces but the damage is far from undone</a></li><li style="margin-bottom:5px;"><a href="ifx-expo-dubai-and-the-trading-festival-unite-the-trading-industr-2353.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2353. iFX EXPO Dubai and The Trading Festival Unite the Trading Industry in March 2027</a></li><li style="margin-bottom:5px;"><a href="latest-update-brazils-5-million-retail-investors-offer-opportunit-2352.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2352. Latest Update: Brazil&#x27;s 5 Million Retail Investors Offer Opportunity for Offshore Brokers, but Trust Is Key</a></li><li style="margin-bottom:5px;"><a href="apertum-blockchain-defies-market-pressure-as-aptm-surges-over-10--2351.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2351. Apertum Blockchain Defies Market Pressure as $APTM Surges Over 10% Amid Global Crypto Market Volatility</a></li><li style="margin-bottom:5px;"><a href="resources-top-5-santana-climbs-on-nz-draft-approval-odyssey-to-se-2350.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2350. Resources Top 5: Santana climbs on NZ draft approval, Odyssey to sell Tuckanarra stake</a></li><li style="margin-bottom:5px;"><a href="closing-bell-banks-kill-the-asx-streak-goldies-carry-on-regardles-2349.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2349. Closing Bell: Banks kill the ASX streak, goldies carry on regardless</a></li><li style="margin-bottom:5px;"><a href="ignore-the-naysayers-winter-wonderland-is-a-great-london-night-ou-2348.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2348. Ignore the naysayers, Winter Wonderland is a great London night out</a></li><li style="margin-bottom:5px;"><a href="breaking-why-are-young-canadians-struggling-to-find-jobs-while-se-2347.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2347. Breaking: Why are young Canadians struggling to find jobs while seniors work longer?</a></li><li style="margin-bottom:5px;"><a href="gales-a-lake-pkaki-fire-and-fallen-trees-test-the-south-island-ag-2346.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2346. Gales, a Lake Pūkaki fire and fallen trees test the South Island again</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

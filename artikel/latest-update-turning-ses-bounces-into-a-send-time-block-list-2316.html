@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Turning SES bounces into a send-time block list</title>
+    <meta name="description" content="Sending at scale does not stop when mail leaves Simple Email Service. Permanent bounces hurt reputation and waste work if those addresses stay in eligibili">
+    <meta name="keywords" content="turning, bounces, send, time, block, list">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-turning-ses-bounces-into-a-send-time-block-list-2316.html">
+    <meta property="og:title" content="Latest Update: Turning SES bounces into a send-time block list">
+    <meta property="og:description" content="Sending at scale does not stop when mail leaves Simple Email Service. Permanent bounces hurt reputation and waste work if those addresses stay in eligibili">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmcmjlmwfnxa4qmm6dajz.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-turning-ses-bounces-into-a-send-time-block-list-2316.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Turning SES bounces into a send-time block list", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmcmjlmwfnxa4qmm6dajz.png"], "datePublished": "2026-12-07T06:35:40", "dateModified": "2026-12-07T06:37:04.156964", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-turning-ses-bounces-into-a-send-time-block-list-2316.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Turning SES bounces into a send-time block list", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-turning-ses-bounces-into-a-send-time-block-list-2316.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Turning SES bounces into a send-time block list?", "acceptedAnswer": {"@type": "Answer", "text": "Sending at scale does not stop when mail leaves Simple Email Service. Permanent bounces hurt reputation and waste work if those addresses stay in eligibility lists. The goal is to capture bounce feedback, keep a durable block list, and refuse sends at the messaging API before traffic reaches SMTP or"}}, {"@type": "Question", "name": "What are the key details about Latest Update: Turning SES bounces into a send-time block list?", "acceptedAnswer": {"@type": "Answer", "text": "The send path already lived in a JavaScript service on EC2 (PM2, CodeDeploy). That stack is fine for GraphQL and SMTP, but a poor home for a long-lived queue consumer. The design adds event-driven components alongside messaging: configuration set, SNS, SQS, a bounce processor Lambda, and a shared Mo"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-07T06:35:40">
+    <meta property="article:modified_time" content="2026-12-07T06:37:04.156964">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Turning SES bounces into a send-time block list">
+    <meta name="twitter:description" content="Sending at scale does not stop when mail leaves Simple Email Service. Permanent bounces hurt reputation and waste work if those addresses stay in eligibili">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmcmjlmwfnxa4qmm6dajz.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Turning SES bounces into a send-time block list</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 3 min read (667 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Turning SES bounces into a send-time block list%20https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-turning-ses-bounces-into-a-send-time-block-list-2316.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Turning SES bounces into a send-time block list&url=https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-turning-ses-bounces-into-a-send-time-block-list-2316.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sending at scale does not stop when mail leaves Simple Email Service.</li><li style='margin-bottom:6px;'>The send path already lived in a JavaScript service on EC2 (PM2, CodeDeploy).</li><li style='margin-bottom:6px;'>Outbound mail uses a SES configuration set so bounces become events.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2316"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2316"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2316"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Turning SES bounces into a send-time block list" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmcmjlmwfnxa4qmm6dajz.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2316">Sending at scale does not stop when mail leaves Simple Email Service. Permanent bounces hurt reputation and waste work if those addresses stay in eligibility lists. The goal is to capture bounce feedback, keep a durable block list, and refuse sends at the messaging API before traffic reaches SMTP or SES again.</p>
+<p>The send path already lived in a JavaScript service on EC2 (PM2, CodeDeploy). That stack is fine for GraphQL and SMTP, but a poor home for a long-lived queue consumer. The design adds event-driven components alongside messaging: configuration set, SNS, SQS, a bounce processor Lambda, and a shared Mongo collection the API reads on every send.</p>
+<p>Outbound mail uses a SES configuration set so bounces become events. Those events publish to SNS, land in SQS, and a Lambda upserts blocked addresses into emailBlockList in MongoDB—the same database the messaging service already uses. On the next send attempt, the API looks up the recipient email in that collection and stops before calling SES.</p>
+<p>Recent findings suggest that each stored row is keyed by email. Replays or duplicate events upgrade the same document rather than multiplying rows. The guard is read-only from messaging’s perspective: the bounce processor writes; resolvers and the emailer read.</p>
+<p>Two decisions framed how we built this without folding bounce handling into the existing Node deployment.</p>
+<p>Industry observers note that we needed something to consume SQS (fed by SNS) for bounce processing. The alternative was the AWS SDK inside the same Node application on EC2 or Docker—another PM2 worker polling the queue.</p>
+<p>Recent findings suggest that we chose Lambda. Long-running consumers on the messaging hosts add operational noise: visibility timeouts, scale-out of the fleet, and coupling bounce deploys to CodeDeploy. Lambda keeps bounce processing off the send path machines.</p>
+<p id="sec-mid-2316">It has been revealed that we needed CDK for SNS, SQS, Lambda, and a TypeScript handler. Options included putting CDK and the consumer inside the messaging repo, a CDK-only repo with bounce logic still in PM2, or piggybacking on the bulk-send Lambda repository.</p>
+<p>We chose a separate repository for infrastructure and the bounce processor, with Mongo shared between messaging (owner of the schema for day-to-day sends) and the Lambda (writer to emailBlockList). That bought a fast TypeScript/CDK slice and a simple deploy story without mixing JavaScript and TypeScript builds in one CodeDeploy unit.</p>
+<p>The accepted cost is two repos, one database: migrations and ownership of emailBlockList need a clear line—messaging defines how sends behave; the processor only upserts bounce-driven blocks.</p>
+<p>The diagram and sections above follow the component picture from the design doc (SNS, SQS, Lambda, database). In production we did not provision SQS. The CDK stack wires the bounce SNS topic to the handler with a direct Lambda subscription—SES bounce events still hit SNS; the processor runs as a Lambda triggered from that topic instead of from a queue.</p>
+<p>Recent findings suggest that we dropped the queue because the action per event is small: parse the SES JSON, validate a permanent bounce, upsert one email in Mongo. There is no multi-step saga and little fan-out. Bounce volume is typically tiny next to send volume, so a buffer queue did not buy much operational leverage.</p>
+<p>According to recent reports, what we give up without SQS: queue depth as a backlog signal, and the usual poison-message loop (DLQ after max receives). For this handler, Lambda errors and duration in CloudWatch plus SES/SNS metrics were enough. SQS still makes sense when processing is slow, bursty, or must sit in a queue for hours—we did not need that here.</p>
+<p>The handler still behaves like the runtime table describes: upsert by email, permanent bounces only, same emailBlockList the API consults before send.</p>
+<p id="sec-end-2316">Bounce handling is a closed loop: events write blocks, the send path reads blocks. SNS, SQS, and Lambda keep bounce work off EC2; a dedicated repo keeps it off the messaging deploy train. List hygiene on the way out and block-list enforcement on the way back in protect reputation together—not either one alone.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-tom-hiddleston-officially-joins-reboot-of-one-of-th-2222.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Tom Hiddleston Officially Joins Reboot of One of the Most Beloved Fantasy Stories of All Time</a></li><li><a href="industry-news-the-15-best-dateline-episodes-of-all-time-ranked-2217.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: The 15 Best Dateline Episodes Of All Time, Ranked</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/joungpark/turning-ses-bounces-into-a-send-time-block-list-1gak" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="cleansparks-annual-report-highlights-a-quarter-that-worked-and-a--2317.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2317. CleanSpark&#x27;s annual report highlights a quarter that wo</a></div>
+        <div><a href="keep-screen-reader-evidence-and-retests-under-one-finding-id-2315.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2315. Keep screen reader evidence and retests under one findi &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="crypto-chart-of-the-day-bitcoin-bounces-but-the-damage-is-far-fro-2354.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2354. Crypto chart of the day: Bitcoin bounces but the damage is far from undone
+        </a>
+        
+        <a href="latest-update-tom-hiddleston-officially-joins-reboot-of-one-of-th-2222.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2222. Latest Update: Tom Hiddleston Officially Joins Reboot of One of the Most Beloved Fantasy Stories of All Time
+        </a>
+        
+        <a href="industry-news-the-15-best-dateline-episodes-of-all-time-ranked-2217.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2217. Industry News: The 15 Best Dateline Episodes Of All Time, Ranked
+        </a>
+        
+        <a href="breaking-gta-6-gave-steam-a-weaker-november-than-the-previous-yea-2216.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2216. Breaking: GTA 6 gave Steam a weaker November than the previous year for the first time ever and 83% of new Steam games failed to crack 10 concurrent players, but it's still on track for a record-breaking 2026
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-elon-musks-pitch-to-uber-drivers-stop-driving-start-o-2357.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2357. Tech Report: Elon Musk’s pitch to Uber drivers: stop driving, start owning</a></li><li style="margin-bottom:5px;"><a href="breaking-phoenix-contact-grows-significantly-and-invests-in-blomb-2356.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2356. Breaking: Phoenix Contact grows significantly and invests in Blomberg and international locations</a></li><li style="margin-bottom:5px;"><a href="breaking-china-us-friendship-event-revisits-wartime-rescue-highli-2355.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2355. Breaking: China-US friendship event revisits wartime rescue, highlights enduring ties</a></li><li style="margin-bottom:5px;"><a href="crypto-chart-of-the-day-bitcoin-bounces-but-the-damage-is-far-fro-2354.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2354. Crypto chart of the day: Bitcoin bounces but the damage is far from undone</a></li><li style="margin-bottom:5px;"><a href="ifx-expo-dubai-and-the-trading-festival-unite-the-trading-industr-2353.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2353. iFX EXPO Dubai and The Trading Festival Unite the Trading Industry in March 2027</a></li><li style="margin-bottom:5px;"><a href="latest-update-brazils-5-million-retail-investors-offer-opportunit-2352.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2352. Latest Update: Brazil&#x27;s 5 Million Retail Investors Offer Opportunity for Offshore Brokers, but Trust Is Key</a></li><li style="margin-bottom:5px;"><a href="apertum-blockchain-defies-market-pressure-as-aptm-surges-over-10--2351.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2351. Apertum Blockchain Defies Market Pressure as $APTM Surges Over 10% Amid Global Crypto Market Volatility</a></li><li style="margin-bottom:5px;"><a href="resources-top-5-santana-climbs-on-nz-draft-approval-odyssey-to-se-2350.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2350. Resources Top 5: Santana climbs on NZ draft approval, Odyssey to sell Tuckanarra stake</a></li><li style="margin-bottom:5px;"><a href="closing-bell-banks-kill-the-asx-streak-goldies-carry-on-regardles-2349.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2349. Closing Bell: Banks kill the ASX streak, goldies carry on regardless</a></li><li style="margin-bottom:5px;"><a href="ignore-the-naysayers-winter-wonderland-is-a-great-london-night-ou-2348.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2348. Ignore the naysayers, Winter Wonderland is a great London night out</a></li><li style="margin-bottom:5px;"><a href="breaking-why-are-young-canadians-struggling-to-find-jobs-while-se-2347.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2347. Breaking: Why are young Canadians struggling to find jobs while seniors work longer?</a></li><li style="margin-bottom:5px;"><a href="gales-a-lake-pkaki-fire-and-fallen-trees-test-the-south-island-ag-2346.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2346. Gales, a Lake Pūkaki fire and fallen trees test the South Island again</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

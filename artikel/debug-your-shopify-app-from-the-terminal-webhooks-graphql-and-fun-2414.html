@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Your Shopify App From the Terminal: Webhooks, GraphQL, and Functions with shopify app logs</title>
+    <meta name="description" content="According to recent reports, your app worked fine in development. Then a merchant reports that orders aren't syncing, a discount isn't applying, or a webho">
+    <meta name="keywords" content="debug, shopify, terminal, webhooks, graphql, functions">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/debug-your-shopify-app-from-the-terminal-webhooks-graphql-and-fun-2414.html">
+    <meta property="og:title" content="Debug Your Shopify App From the Terminal: Webhooks, GraphQL, and Functions with shopify app logs">
+    <meta property="og:description" content="According to recent reports, your app worked fine in development. Then a merchant reports that orders aren't syncing, a discount isn't applying, or a webho">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fg2kal7oxc1s9hqrn6wr6.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/debug-your-shopify-app-from-the-terminal-webhooks-graphql-and-fun-2414.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Debug Your Shopify App From the Terminal: Webhooks, GraphQL, and Functions with shopify app logs", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fg2kal7oxc1s9hqrn6wr6.png"], "datePublished": "2026-12-08T01:13:48", "dateModified": "2026-12-08T01:27:17.300394", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/debug-your-shopify-app-from-the-terminal-webhooks-graphql-and-fun-2414.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Debug Your Shopify App From the Terminal: Webhooks, GraphQL, and Functions with shopify app logs", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/debug-your-shopify-app-from-the-terminal-webhooks-graphql-and-fun-2414.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Debug Your Shopify App From the Terminal: Webhooks, GraphQL, and Functions with ?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, your app worked fine in development. Then a merchant reports that orders aren't syncing, a discount isn't applying, or a webhook-driven flow has silently stopped. The old debugging loop meant opening the Dev Dashboard, clicking through log tables, and copying request IDs"}}, {"@type": "Question", "name": "What are the key details about Debug Your Shopify App From the Terminal: Webhooks, GraphQL, and Functions with ?", "acceptedAnswer": {"@type": "Answer", "text": "This guide demonstrates how to use it to debug the three failures app developers run into most often in production: failed webhooks, bad GraphQL calls, and failing Functions."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T01:13:48">
+    <meta property="article:modified_time" content="2026-12-08T01:27:17.300394">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Debug Your Shopify App From the Terminal: Webhooks, GraphQL, and Functions with shopify app logs">
+    <meta name="twitter:description" content="According to recent reports, your app worked fine in development. Then a merchant reports that orders aren't syncing, a discount isn't applying, or a webho">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fg2kal7oxc1s9hqrn6wr6.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Debug Your Shopify App From the Terminal: Webhooks, GraphQL, and Functions with shopify app logs</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 5 min read (1064 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Debug Your Shopify App From the Terminal: Webhooks, GraphQL, and Functions with shopify app logs%20https://railfansday.github.io/artikelsemua1jam/artikel/debug-your-shopify-app-from-the-terminal-webhooks-graphql-and-fun-2414.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Debug Your Shopify App From the Terminal: Webhooks, GraphQL, and Functions with shopify app logs&url=https://railfansday.github.io/artikelsemua1jam/artikel/debug-your-shopify-app-from-the-terminal-webhooks-graphql-and-fun-2414.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, your app worked fine in development.</li><li style='margin-bottom:6px;'>This guide demonstrates how to use it to debug the three failures app developers run into most often in production: failed webhooks, bad GraphQL calls, and failing Functions.</li><li style='margin-bottom:6px;'>In a recent development, the command lists your app's recent historical logs (the same records you see in the Dev Dashboard) and then exits.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2414"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2414"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2414"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Debug Your Shopify App From the Terminal: Webhooks, GraphQL, and Functions with shopify app logs" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fg2kal7oxc1s9hqrn6wr6.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2414">According to recent reports, your app worked fine in development. Then a merchant reports that orders aren't syncing, a discount isn't applying, or a webhook-driven flow has silently stopped. The old debugging loop meant opening the Dev Dashboard, clicking through log tables, and copying request IDs back into your terminal. Shopify CLI 5.2, released in December 2026, adds a shopify app logs command that brings those same logs (webhook deliveries, GraphQL Admin API requests, and Shopify Function runs) into your terminal, where you can filter and script them.</p>
+<p>This guide demonstrates how to use it to debug the three failures app developers run into most often in production: failed webhooks, bad GraphQL calls, and failing Functions.</p>
+<p>In a recent development, the command lists your app's recent historical logs (the same records you see in the Dev Dashboard) and then exits. By default it returns up to 20 records from the past hour across all log types.</p>
+<p>This "list history, then exit" behavior matters. Shopify CLI 5.0 removed the earlier shopify app logs command that streamed Function logs live. If you want a live stream while you develop, keep using shopify app dev. The upcoming command is for looking back at what happened in production while you weren't watching.</p>
+<p>Three things to know before you start:.</p>
+<p>Sources indicate that without flags, you get the 20 most recent records from the past hour across every log type, shown oldest first. That works as a quick smoke test, but real debugging calls for filters.</p>
+<p>Use --type to select a log type, and repeat the flag to select more than one:.</p>
+<p>--since takes a duration such as 30m, 6h, or 24h, or a whole-second RFC 3339 timestamp. --until takes an RFC 3339 timestamp and defaults to now. A window can be up to one day long, and it must start within the past seven days. --limit returns up to 1,000 records.</p>
+<p>Without --sort, retrieval is faster and cheaper, but when the command hits the limit, you get an arbitrary subset of records, shown oldest first. Add --sort timestamp --order desc when you specifically need the newest matches; sorting then happens server-side before the limit is applied.</p>
+<p>According to recent reports, A merchant claims orders have stopped syncing. Start by pulling failed webhook deliveries for the relevant topic over the past day:.</p>
+<p>Industry observers note that each filter accepts a single exact value, and multiple filters are combined with AND. You can narrow further by HTTP status code or store:.</p>
+<p>One gotcha: every filter requires a --type that it applies to. --topic works only with --type webhook, so running shopify app logs --topic orders/create on its own fails with an error that tells you exactly that. Likewise, combining filters from different types returns nothing — --type webhook --type graphql --topic orders/create --operation-name MyQuery matches no records, because a record can't be both a webhook delivery and a GraphQL request.</p>
+<p>Once you've narrowed things down, check the usual causes in this order:.</p>
+<p id="sec-mid-2414">When a mutation fails in production, you usually have either an operation name or a request ID from your own logs. Both are filters:.</p>
+<p>You can also filter by operation type (query or mutation) and by recorded result status:.</p>
+<p>This is the fastest way to answer "Did my app actually send that mutation, and what did Shopify return?" without adding temporary logging to production and waiting for the bug to recur.</p>
+<p>Industry observers note that function runs are the hardest to debug blind, because failures happen inside Shopify's runtime rather than on your server. Filter by the Function's handle:.</p>
+<p>In a recent development, if you have more than one Function, you can use --target to filter by execution target instead. When a Function that worked yesterday starts failing, the run logs tell you whether the input changed (a latest cart shape, an unexpected metafield value) or the Function itself is throwing errors. Those call for very different fixes.</p>
+<p>Recent findings suggest that add --json to get a single JSON object containing the records along with ordering, limitations, and throttleStatus fields. Every record has timestamp, type, and shopMyshopifyDomain, and most types also have resultStatus; other fields depend on the log type. Run --json-schema to print the full output schema before you write scripts against it.</p>
+<p>Two details that matter for scripts:.</p>
+<p>The command runs on a shared credit budget: one budget per organization, covering all of your apps and CLI sessions in that organization.</p>
+<p>Sources indicate that the time window, the filters, and --limit don't change the cost. A throttled search costs nothing, and neither does a search whose filters can't match any of the selected types. However, a search spends its credits as soon as it starts, even if it later fails with a timeout. Pace your scripts and coding agents accordingly: leave out --sort unless you need the oldest or newest matches, read throttleStatus in the JSON output, and slow down before currentlyAvailable drops to the cost of your next search. After a rate-limited error, wait the number of seconds given in error.details.retryAfterSeconds before retrying; if you retry sooner, the request will fail again.</p>
+<p>In a recent development, when the command fails, it exits with a nonzero status. With --json, the error object includes a machine-readable error.code — invalid-argument, authentication-required, forbidden, rate-limited, query-timeout, sorted-query-too-large, log-query-failed, logs-api-unavailable, or invalid-response — along with error.details, which may contain a requestId to share when you contact Shopify about a failure.</p>
+<p>Here's the loop I now use when a production issue comes in:.</p>
+<p>The Dev Dashboard is still the right place for browsing logs and sharing links with teammates. But when you already have a hypothesis (a topic, an operation name, a Function handle, or a request ID), the CLI can test it in seconds, from the same terminal where you'll write the fix.</p>
+<p>It has been revealed that shopify app logs doesn't add newly introduced data; it removes the friction between you and the data you already have. The logs were always in the Dev Dashboard. Now they're one command away, filterable by exactly the thing you're investigating, and exportable as JSON for the scripts and agents that triage incidents with you.</p>
+<p id="sec-end-2414">Update to Shopify CLI 5.2, run shopify app logs --help to see every filter for each log type, and next time a merchant reports a silent failure, start in the terminal instead of the browser.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="whats-the-best-reels-blocker-app-on-iphone-and-android-5-compared-2410.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">What&#x27;s the best Reels blocker app on iPhone and Android? 5 compared (2026)</a></li><li><a href="lai-minaccia-di-travolgere-lapp-store-apple-ha-un-piano-per-salva-2335.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">L’AI minaccia di travolgere l’App Store, Apple ha un piano per salvarsi</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/unreact_saito/debug-your-shopify-app-from-the-terminal-webhooks-graphql-and-functions-with-shopify-app-logs-4i0i" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="qa-superteam-open-source-qa-skills-for-ai-coding-agents-that-ship-2415.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2415. QA Superteam: Open-source QA skills for AI coding agent</a></div>
+        <div><a href="breaking-vae-architecture-explained-how-training-and-data-generat-2413.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2413. Breaking: VAE Architecture Explained: How Training and  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="whats-the-best-reels-blocker-app-on-iphone-and-android-5-compared-2410.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2410. What's the best Reels blocker app on iPhone and Android? 5 compared (2026)
+        </a>
+        
+        <a href="lai-minaccia-di-travolgere-lapp-store-apple-ha-un-piano-per-salva-2335.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2335. L’AI minaccia di travolgere l’App Store, Apple ha un piano per salvarsi
+        </a>
+        
+        <a href="latest-update-schermo-fermo-su-android-blocco-app-e-sensori-da-te-2263.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2263. Latest Update: Schermo fermo su Android: blocco, app e sensori da testare
+        </a>
+        
+        <a href="go-app-logging-api-contracts-for-structured-saas-incident-evidenc-2255.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2255. Go App Logging API Contracts for Structured SaaS Incident Evidence
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="proposed-tax-increase-sits-at-1493-as-calgary-city-council-contin-2460.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2460. Proposed tax increase sits at 14.93% as Calgary city council continues marathon debate</a></li><li style="margin-bottom:5px;"><a href="toronto-zoo-mourns-death-of-puppe-north-americas-oldest-sumatran--2459.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2459. Toronto Zoo mourns death of Puppe, North America’s oldest Sumatran orangutan, at 59</a></li><li style="margin-bottom:5px;"><a href="latest-update-transit-police-give-all-clear-for-trains-to-resume--2458.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2458. Latest Update: Transit police give all-clear for trains to resume in Metro Vancouver</a></li><li style="margin-bottom:5px;"><a href="deadly-attack-in-pakistan-could-force-barrick-to-sell-reko-diq-pr-2457.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2457. Deadly attack in Pakistan could force Barrick to sell Reko Diq project, analysts say</a></li><li style="margin-bottom:5px;"><a href="federal-government-to-give-parks-canada-extra-40m-impact-on-jobs--2456.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2456. Federal government to give Parks Canada extra $40M, impact on jobs unknown</a></li><li style="margin-bottom:5px;"><a href="watch-bidens-inaugural-poet-blames-white-supremacy-after-black-te-2455.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2455. Watch: Biden&#x27;s Inaugural Poet Blames &quot;White Supremacy&quot; After Black Teens Stomp Brooklyn Chef To Death</a></li><li style="margin-bottom:5px;"><a href="china-expands-space-diplomacy-with-first-foreign-astronaut-missio-2454.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2454. China expands space diplomacy with first foreign astronaut mission into orbit. The Moon could be next</a></li><li style="margin-bottom:5px;"><a href="why-are-wisetech-global-shares-plunging-more-than-7-2453.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2453. Why are WiseTech Global shares plunging more than 7%?</a></li><li style="margin-bottom:5px;"><a href="greenberg-traurig-strengthens-its-abu-dhabi-offering-with-a-new-o-2452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2452. Greenberg Traurig Strengthens Its Abu Dhabi Offering with a New Office in ADGM, Al Maryah Island</a></li><li style="margin-bottom:5px;"><a href="life-time-announces-pricing-of-public-offering-of-8500000-shares--2451.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2451. Life Time Announces Pricing of Public Offering of 8,500,000 Shares of Common Stock</a></li><li style="margin-bottom:5px;"><a href="growing-commercial-adoption-of-ubigro-cover-reflects-rising-deman-2450.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2450. Growing Commercial Adoption of UbiGro® Cover Reflects Rising Demand for Passive Greenhouse Light Solutions</a></li><li style="margin-bottom:5px;"><a href="buy-hold-sell-bhp-bendigo-bank-wisetech-shares-2449.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2449. Buy, hold, sell: BHP, Bendigo Bank, WiseTech shares</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

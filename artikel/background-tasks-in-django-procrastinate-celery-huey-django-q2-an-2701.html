@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Tasks in Django: Procrastinate, Celery, Huey, Django-Q2, and Django Tasks</title>
+    <meta name="description" content="In web applications, not every piece of work needs to finish during an HTTP request. Sending notifications, processing documents, generating reports, or in">
+    <meta name="keywords" content="background, tasks, django, procrastinate, celery, huey">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/background-tasks-in-django-procrastinate-celery-huey-django-q2-an-2701.html">
+    <meta property="og:title" content="Background Tasks in Django: Procrastinate, Celery, Huey, Django-Q2, and Django Tasks">
+    <meta property="og:description" content="In web applications, not every piece of work needs to finish during an HTTP request. Sending notifications, processing documents, generating reports, or in">
+    <meta property="og:image" content="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/background-tasks-in-django-procrastinate-celery-huey-django-q2-an-2701.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Background Tasks in Django: Procrastinate, Celery, Huey, Django-Q2, and Django Tasks", "image": ["https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg"], "datePublished": "2026-12-08T17:43:15", "dateModified": "2026-12-08T17:48:34.982859", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/background-tasks-in-django-procrastinate-celery-huey-django-q2-an-2701.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Background Tasks in Django: Procrastinate, Celery, Huey, Django-Q2, and Django Tasks", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/background-tasks-in-django-procrastinate-celery-huey-django-q2-an-2701.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Background Tasks in Django: Procrastinate, Celery, Huey, Django-Q2, and Django T?", "acceptedAnswer": {"@type": "Answer", "text": "In web applications, not every piece of work needs to finish during an HTTP request. Sending notifications, processing documents, generating reports, or integrating with external services can take time and fail for reasons outside our control. Putting this work on a queue lets us respond to users wi"}}, {"@type": "Question", "name": "What are the key details about Background Tasks in Django: Procrastinate, Celery, Huey, Django-Q2, and Django T?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, at RoboNFSe, I have had a good experience using Procrastinate for background tasks: it works very well for what we need. In this article, I explain what I like about it and compare its approach with other options in the Django ecosystem: Celery, Huey, Django-Q2, and the "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T17:43:15">
+    <meta property="article:modified_time" content="2026-12-08T17:48:34.982859">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Background Tasks in Django: Procrastinate, Celery, Huey, Django-Q2, and Django Tasks">
+    <meta name="twitter:description" content="In web applications, not every piece of work needs to finish during an HTTP request. Sending notifications, processing documents, generating reports, or in">
+    <meta name="twitter:image" content="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Background Tasks in Django: Procrastinate, Celery, Huey, Django-Q2, and Django Tasks</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 5 min read (1025 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Background Tasks in Django: Procrastinate, Celery, Huey, Django-Q2, and Django Tasks%20https://railfansday.github.io/artikelsemua1jam/artikel/background-tasks-in-django-procrastinate-celery-huey-django-q2-an-2701.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Background Tasks in Django: Procrastinate, Celery, Huey, Django-Q2, and Django Tasks&url=https://railfansday.github.io/artikelsemua1jam/artikel/background-tasks-in-django-procrastinate-celery-huey-django-q2-an-2701.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In web applications, not every piece of work needs to finish during an HTTP request.</li><li style='margin-bottom:6px;'>According to recent reports, at RoboNFSe, I have had a good experience using Procrastinate for background tasks: it works very well for what we need.</li><li style='margin-bottom:6px;'>This is not a contest to find one universal winner.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2701"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2701"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2701"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Background Tasks in Django: Procrastinate, Celery, Huey, Django-Q2, and Django Tasks" loading="lazy" src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2701">In web applications, not every piece of work needs to finish during an HTTP request. Sending notifications, processing documents, generating reports, or integrating with external services can take time and fail for reasons outside our control. Putting this work on a queue lets us respond to users without making them wait for the entire process, while giving the system a way to retry when something goes wrong.</p>
+<p>According to recent reports, at RoboNFSe, I have had a good experience using Procrastinate for background tasks: it works very well for what we need. In this article, I explain what I like about it and compare its approach with other options in the Django ecosystem: Celery, Huey, Django-Q2, and the official Django Tasks framework.</p>
+<p>This is not a contest to find one universal winner. The best tool depends on the database you already operate, your workload, the features you need, and how much infrastructure you want to manage.</p>
+<p>A background task is not just “running a function in another thread.” In production, we need work to survive the end of a request and, ideally, process restarts. We also need to know whether it ran, handle failures, limit concurrency, and decide what to do when attempts fail.</p>
+<p>A common workflow looks like this:.</p>
+<p>According to recent reports, the queue and worker live outside the request lifecycle. This decouples web response time from processing time—but it also means tasks must be designed to run independently and safely when retried.</p>
+<p>Sources indicate that procrastinate is a task queue for Python that uses PostgreSQL as its backend. Instead of requiring a separate broker such as Redis or RabbitMQ, it stores jobs in PostgreSQL and runs them in its own workers.</p>
+<p>In a recent development, this is a particularly good fit for Django applications that already use PostgreSQL and want to keep their infrastructure lean. The integration provides management commands, Django migrations, and access to the ORM from tasks. The library also includes features such as scheduling, periodic tasks, priorities, cancellation, retries, and locks.</p>
+<p>A task can be defined in tasks.py:.</p>
+<p>It can then be enqueued, for example, from a view:.</p>
+<p>It has been revealed that in an async view, the corresponding call is await generate_report.defer_async(...). The worker runs as a separate process, for example with python manage.py procrastinate worker.</p>
+<p>Recent findings suggest that this example is intentionally simple; app configuration and migrations follow the Django integration documentation. Notice also that the task receives the record's ID, not the entire object. If the queue is busy, the object's state may change before the task starts. Fetching the record when the task runs avoids working with serialized data that may already be out of date.</p>
+<p id="sec-mid-2701">Procrastinate's main attraction is also its defining characteristic: the queue lives in PostgreSQL.</p>
+<p>According to recent reports, if PostgreSQL is already central to your application, this can mean fewer components to install, monitor, and maintain. Jobs also live in a system the team already knows, and PostgreSQL's operational tools remain relevant for backups, connections, and performance.</p>
+<p>There is a trade-off: the queue shares resources with the application database. High job volumes, heavy queries, or increased concurrency need to be sized and monitored. You also need to manage completed-job retention, migrations, and the number of connections. If queue traffic grows significantly, this coupling may become less convenient.</p>
+<p>At RoboNFSe, many customers continuously query Brazilian electronic service invoices (NFS-e). The platform retrieves those invoices from government agencies and delivers them to customers' systems. This creates a high volume of work, with many tasks running continuously. In this real-world, sustained workload, Procrastinate has worked very well for us. That hands-on experience is why I recommend considering it, while recognizing that every project has its own workload and operational profile.</p>
+<p>Sources indicate that the main difference is scope: Django Tasks, introduced in Django 6.0, defines an official API for declaring, enqueuing, and tracking tasks—for example, with @task and .enqueue()—and lets backends implement the execution mechanism. Django's built-in backends are ImmediateBackend, which runs the task during the call, and DummyBackend, which does not run it; both are intended for development and testing, not as production queues.</p>
+<p>Because it is upcoming and depends on an external backend to provide a worker and durable queue, I would still consider Django Tasks an experimental option for production workloads. The official API can be useful for standardizing the interface, but the selected backend's maturity, features, and operations need to be evaluated separately. If the goal is a complete PostgreSQL-based solution, Procrastinate takes a different approach: it already includes the queue and workers, along with Django integration.</p>
+<p>These are guidelines, not hard boundaries. Before deciding, I would validate version compatibility, support for the required features, and how the tool behaves under a workload similar to the real one.</p>
+<p>None of these options is free from operational costs. Here are the main limitations I would consider:.</p>
+<p>Recent findings suggest that A reliable queue cannot fix a poorly designed task. A few practices help with any of these tools:.</p>
+<p>Sources indicate that for teams using Django with PostgreSQL, Procrastinate is worth evaluating. Using a database that is already part of the application as the queue can reduce the need to add a broker, while Django integration keeps the development workflow familiar.</p>
+<p>It has been revealed that at RoboNFSe, this choice has worked very well for our background tasks. Still, that does not make Procrastinate the right option for every project: Celery may be a better fit when a broader distributed-processing ecosystem is the main requirement; Huey is worth considering when simplicity and storage flexibility are priorities; Django-Q2 is an alternative with strong Django integration; and Django Tasks may appeal to teams that want to try the official API and choose their own backend.</p>
+<p id="sec-end-2701">Recent findings suggest that my recommendation is to start with operational requirements, not popularity or a single benchmark: What services does the team already run? How many tasks do you expect to process? How will you observe failures? What scheduling or execution controls do you need? With those answers—and a test using a realistic workload—it becomes much easier to choose the right queue.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="beyond-laravel-queues-building-reliable-background-processing-2109.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Beyond Laravel Queues: Building Reliable Background Processing</a></li><li><a href="exclusive-yardstik-debuts-embedded-background-checks-for-platform-532.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Exclusive: Yardstik debuts Embedded background checks for platforms, names former Okta exec CTO</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/leogregianin/background-tasks-in-django-procrastinate-celery-huey-django-q2-and-django-tasks-41j9" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="weighing-rebootless-kernel-cve-mitigations-against-overhead-and-c-2702.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2702. Weighing Rebootless Kernel CVE Mitigations Against Over</a></div>
+        <div><a href="creamed-spinach-is-twice-as-flavorful-when-you-add-this-rich-ingr-2700.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2700. Creamed Spinach Is Twice As Flavorful When You Add This &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="beyond-laravel-queues-building-reliable-background-processing-2109.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2109. Beyond Laravel Queues: Building Reliable Background Processing
+        </a>
+        
+        <a href="exclusive-yardstik-debuts-embedded-background-checks-for-platform-532.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #532. Exclusive: Yardstik debuts Embedded background checks for platforms, names former Okta exec CTO
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="despite-reports-pentagon-plans-to-sideline-canada-military-sees-n-2793.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2793. Despite reports Pentagon plans to sideline Canada, military sees no changes: McGuinty</a></li><li style="margin-bottom:5px;"><a href="retailers-peg-back-ftse-100-as-us-rate-call-looms-2792.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2792. Retailers peg back FTSE 100 as US rate call looms</a></li><li style="margin-bottom:5px;"><a href="canadas-curling-champions-named-best-male-team-at-olympic-awards-2791.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2791. Canada&#x27;s curling champions named best male team at Olympic Awards</a></li><li style="margin-bottom:5px;"><a href="tech-report-chatgpt-wrote-violent-stories-for-tumbler-ridge-bc-sh-2790.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2790. Tech Report: ChatGPT wrote violent stories for Tumbler Ridge, B.C., shooter</a></li><li style="margin-bottom:5px;"><a href="americans-admire-canadas-athletes-music-but-not-its-food-2789.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2789. Americans admire Canada&#x27;s athletes, music — but not its food</a></li><li style="margin-bottom:5px;"><a href="is-bell-down-thousands-of-canadians-reporting-cell-service-outage-2788.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2788. Is Bell down? Thousands of Canadians reporting cell service outages</a></li><li style="margin-bottom:5px;"><a href="time-crowns-nathan-fielder-its-entertainer-of-the-year-2787.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2787. Time crowns Nathan Fielder its entertainer of the year</a></li><li style="margin-bottom:5px;"><a href="tech-report-avalanche-in-alberta-kills-quebec-man-27-climbing-in--2786.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2786. Tech Report: Avalanche in Alberta kills Quebec man, 27, climbing in Rocky Mountains</a></li><li style="margin-bottom:5px;"><a href="rcmp-watchdog-condemns-likely-unlawful-operations-by-bc-unit-poli-2785.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2785. RCMP watchdog condemns &#x27;likely unlawful&#x27; operations by B.C. unit policing resource extraction protests</a></li><li style="margin-bottom:5px;"><a href="us-prosecutors-accuse-chinese-executive-of-working-with-megaspeed-2784.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2784. U.S. prosecutors accuse Chinese executive of working with Megaspeed to divert Nvidia chips to China</a></li><li style="margin-bottom:5px;"><a href="breaking-family-of-mikmaw-woman-killed-in-nova-scotia-is-calling--2783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2783. Breaking: Family of Mi’kmaw woman killed in Nova Scotia is calling for independent review</a></li><li style="margin-bottom:5px;"><a href="glencore-pledges-400-million-to-reduce-emissions-at-horne-smelter-2782.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2782. Glencore pledges $400 million to reduce emissions at Horne Smelter in Quebec</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

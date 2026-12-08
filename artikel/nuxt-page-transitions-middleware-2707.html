@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuxt: Page Transitions + Middleware</title>
+    <meta name="description" content="It has been revealed that every page navigation on my[portfolio closes a set of fifteen vertical blinds across the screen, then swaps the page behind them,">
+    <meta name="keywords" content="nuxt, page, transitions, middleware">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/nuxt-page-transitions-middleware-2707.html">
+    <meta property="og:title" content="Nuxt: Page Transitions + Middleware">
+    <meta property="og:description" content="It has been revealed that every page navigation on my[portfolio closes a set of fifteen vertical blinds across the screen, then swaps the page behind them,">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F39wxl9nvu3oyaq49olv1.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/nuxt-page-transitions-middleware-2707.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Nuxt: Page Transitions + Middleware", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F39wxl9nvu3oyaq49olv1.jpg"], "datePublished": "2026-12-08T17:41:12", "dateModified": "2026-12-08T17:48:36.118172", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/nuxt-page-transitions-middleware-2707.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Nuxt: Page Transitions + Middleware", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/nuxt-page-transitions-middleware-2707.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Nuxt: Page Transitions + Middleware?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that every page navigation on my[portfolio closes a set of fifteen vertical blinds across the screen, then swaps the page behind them, and opens them again. I call this the venice-blind-effect. It looks simple, has been done before in many libraries and frameworks. However getti"}}, {"@type": "Question", "name": "What are the key details about Nuxt: Page Transitions + Middleware?", "acceptedAnswer": {"@type": "Answer", "text": "In this brief post, let's look at how to get there. —But first, pour yourself a short cappuccino."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T17:41:12">
+    <meta property="article:modified_time" content="2026-12-08T17:48:36.118172">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nuxt: Page Transitions + Middleware">
+    <meta name="twitter:description" content="It has been revealed that every page navigation on my[portfolio closes a set of fifteen vertical blinds across the screen, then swaps the page behind them,">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F39wxl9nvu3oyaq49olv1.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Nuxt: Page Transitions + Middleware</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 5 min read (1002 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Nuxt: Page Transitions + Middleware%20https://railfansday.github.io/artikelsemua1jam/artikel/nuxt-page-transitions-middleware-2707.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Nuxt: Page Transitions + Middleware&url=https://railfansday.github.io/artikelsemua1jam/artikel/nuxt-page-transitions-middleware-2707.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that every page navigation on my[portfolio closes a set of fifteen vertical blinds across the screen, then swaps the page behind them, and opens them again.</li><li style='margin-bottom:6px;'>In this brief post, let's look at how to get there.</li><li style='margin-bottom:6px;'>In a recent development, I don't claim originality; the effect is nothing upcoming—there are variations out there (circles, lines, squares, etc.).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2707"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2707"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2707"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Nuxt: Page Transitions + Middleware" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F39wxl9nvu3oyaq49olv1.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2707">It has been revealed that every page navigation on my[portfolio closes a set of fifteen vertical blinds across the screen, then swaps the page behind them, and opens them again. I call this the venice-blind-effect. It looks simple, has been done before in many libraries and frameworks. However getting it to sync globally—specifically in Nuxt—requires a little bit of wiring together of what Nuxt's own documentation implies.</p>
+<p>In this brief post, let's look at how to get there. —But first, pour yourself a short cappuccino.</p>
+<p>In a recent development, I don't claim originality; the effect is nothing upcoming—there are variations out there (circles, lines, squares, etc.). (Since I plan to RSS port this Nuxt blog to Dev.to as well, if you are not reading this on my portfolio, visit www.thomasthorstensson.com to see what I'm talking about). To what the talk is about: fifteen full-height vertical strips that sit in a fixed overlay above the page. On leave, they scale in from the left; on enter, they scale back out. With the use of GSAP, the whole idea only requires a few lines:.</p>
+<p>transformOrigin: 'left center' makes each strip grow from its left edge, and stagger: 0.05 staggers the wave across the screen.</p>
+<p>Nuxt does support global page transitions. As per the documentation You wire the transition together once in nuxt.config:.</p>
+<p>...and then you proceed to style it in app.vue:.</p>
+<p>Recent findings suggest that the solution is global; your page needs no additional code. But lets reflect, like Buddha, on what this approach implies.</p>
+<p>This global page transition animates the page itself. Under its green-glowing Nuxt hood, resides Vue's  component, which puts the CSS classes .page-leave-active, .page-enter-from on the root element of the page being transitioned out.—Suddenly and pale faced we realize that this CSS strategy can only animate the page being swapped. It can't animate an element outside the page, like an overlay residing in app.vue. Nor can it make the swap wait for it.</p>
+<p>Sources indicate that for that kind of control we need Vue's JavaScript hooks: onLeave(el, done) and onEnter(el, done). Vue won't swap the page until you call done(), so GSAP decides when the swap happens. Here's the hook: you can't put those hooks in nuxt.config. Nuxt writes app.pageTransition into the app with JSON.stringify, and the functions would not survive JSON.stringify.</p>
+<p>Industry observers note that the hooks do work per page however, as outlined in Nuxt's own documentation, in definePageMeta({ pageTransition: { ... } }). But then our code will explode for no good reason: every page repeats the same GSAP code, or imports a helper.</p>
+<p>Two things the built-in options don't offer together: a transition that is global like nuxt.config, but also can carry functions like definePageMeta.</p>
+<p>You usually see the application of Nuxt middleware it in many authorization examples, where it checks whether a user may see a page and redirects them if not. The docs describe it as a framework you can use throughout your application, ideal for extracting code that you want to run before navigating to a particular route.</p>
+<p>Middleware comes in three kinds: inline in a page, named and opted into per page, or global. The global kind is the one we want. Put it in the /middleware folder with a .global suffix and it is run on every route change. You don't need to register it, and your pages don't need to import it.</p>
+<p id="sec-mid-2707">And two things make global route middleware a good fit here:.</p>
+<p>In a recent development, global route middleware runs before every navigation and receives to and from, the two route objects. Their meta.pageTransition is exactly what Nuxt hands to  for the leaving and entering page. So instead of declaring the hooks in every page, the middleware attaches them on every navigation:.</p>
+<p>Each page still declares the transition's name and mode:.</p>
+<p>mode: 'out-in' is essential: the old page fully leaves (blinds closed) before the latest one enters.</p>
+<p>The flow then becomes that when we leave a page, we close the blinds, and proceed to swap page. It's simple now:.</p>
+<p>Notice two details about the latest code snippet:.</p>
+<p>Inversely, when we enter the upcoming page, the blinds open and reveal our destination:.</p>
+<p>When the blinds are open, inline styles are cleared, the overlay is hidden so it can't block clicks, and smooth scrolling resumes.</p>
+<p>Recent findings suggest that lastly, we also need to consider what happens when a user first arrives on our site. We need to do so, because the very first page view isn't a navigation. If you like me use SSR, it's rendered on the server and hydrated in the browser. That's why our middleware bails out early to keep things from running:.</p>
+<p>In a recent development, on the server there is no DOM to animate; during hydration, the page is already on screen. So the first reveal happens once in app.vue instead: on the homepage, a preloader runs and then the blinds open; on any other page, the blinds simply open.</p>
+<p>According to recent reports, my first instinct was to device a  component, controlled through props. I then realised that the middleware has no way to drive it, because middleware runs outside the component tree. It has no access to a component's props, refs or emitted events. It can reach the DOM, or shared state like a Pinia store.</p>
+<p>What does work is a component that contains only markup and styles, zero logic:.</p>
+<p>Everything that drives the blinds, the middleware and app.vue, finds them by class (.venice, .venice__blind), not through the component. So the component tidies up app.vue without taking any control away.—One rule to bear in mind here: it must render immediately in app.vue. Not lazy, not inside , not behind a v-if, or the first transition may run before the blinds exist.</p>
+<p id="sec-end-2707">In a recent development, voila, or as we would say in Sweden, "Då kan vi det"! Feel free to explore the dynamic powers of route middleware. I suspect it can be useful in a lot of visual scenarios.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="google-ai-ctr-beat-regular-ctr-by-page-type-except-on-homepages-v-2306.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Google AI CTR Beat Regular CTR By Page Type, Except On Homepages via @sejournal, @MattGSouthern</a></li><li><a href="industry-news-premier-leagues-explosive-958-page-dossier-on-man-c-2144.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Premier League&#x27;s explosive 958-page dossier on Man City guilty verdict released: Director &#x27;lied consistently and repeatedly&#x27; and Pep&#x27;s record title win was fuelled by flagrant financial breaches</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/thomas_thorstensson/nuxt-page-transitions-middleware-3aki" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-base-or-overlay-a-placement-test-for-kustomize-chan-2708.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2708. Latest Update: Base or Overlay: A Placement Test for Ku</a></div>
+        <div><a href="llms-are-driving-lisp-os-experimentation-2706.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2706. LLMs are driving Lisp OS experimentation &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="google-ai-ctr-beat-regular-ctr-by-page-type-except-on-homepages-v-2306.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2306. Google AI CTR Beat Regular CTR By Page Type, Except On Homepages via @sejournal, @MattGSouthern
+        </a>
+        
+        <a href="industry-news-premier-leagues-explosive-958-page-dossier-on-man-c-2144.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2144. Industry News: Premier League's explosive 958-page dossier on Man City guilty verdict released: Director 'lied consistently and repeatedly' and Pep's record title win was fuelled by flagrant financial breaches
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="despite-reports-pentagon-plans-to-sideline-canada-military-sees-n-2793.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2793. Despite reports Pentagon plans to sideline Canada, military sees no changes: McGuinty</a></li><li style="margin-bottom:5px;"><a href="retailers-peg-back-ftse-100-as-us-rate-call-looms-2792.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2792. Retailers peg back FTSE 100 as US rate call looms</a></li><li style="margin-bottom:5px;"><a href="canadas-curling-champions-named-best-male-team-at-olympic-awards-2791.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2791. Canada&#x27;s curling champions named best male team at Olympic Awards</a></li><li style="margin-bottom:5px;"><a href="tech-report-chatgpt-wrote-violent-stories-for-tumbler-ridge-bc-sh-2790.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2790. Tech Report: ChatGPT wrote violent stories for Tumbler Ridge, B.C., shooter</a></li><li style="margin-bottom:5px;"><a href="americans-admire-canadas-athletes-music-but-not-its-food-2789.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2789. Americans admire Canada&#x27;s athletes, music — but not its food</a></li><li style="margin-bottom:5px;"><a href="is-bell-down-thousands-of-canadians-reporting-cell-service-outage-2788.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2788. Is Bell down? Thousands of Canadians reporting cell service outages</a></li><li style="margin-bottom:5px;"><a href="time-crowns-nathan-fielder-its-entertainer-of-the-year-2787.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2787. Time crowns Nathan Fielder its entertainer of the year</a></li><li style="margin-bottom:5px;"><a href="tech-report-avalanche-in-alberta-kills-quebec-man-27-climbing-in--2786.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2786. Tech Report: Avalanche in Alberta kills Quebec man, 27, climbing in Rocky Mountains</a></li><li style="margin-bottom:5px;"><a href="rcmp-watchdog-condemns-likely-unlawful-operations-by-bc-unit-poli-2785.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2785. RCMP watchdog condemns &#x27;likely unlawful&#x27; operations by B.C. unit policing resource extraction protests</a></li><li style="margin-bottom:5px;"><a href="us-prosecutors-accuse-chinese-executive-of-working-with-megaspeed-2784.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2784. U.S. prosecutors accuse Chinese executive of working with Megaspeed to divert Nvidia chips to China</a></li><li style="margin-bottom:5px;"><a href="breaking-family-of-mikmaw-woman-killed-in-nova-scotia-is-calling--2783.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2783. Breaking: Family of Mi’kmaw woman killed in Nova Scotia is calling for independent review</a></li><li style="margin-bottom:5px;"><a href="glencore-pledges-400-million-to-reduce-emissions-at-horne-smelter-2782.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2782. Glencore pledges $400 million to reduce emissions at Horne Smelter in Quebec</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -4,97 +4,97 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Wed, 09 Dec 2026 03:24:11 -0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 20:09:59 -0000</lastBuildDate>
     
             <item>
-                <title>December Patch Tuesday report: Year closes with Microsoft having fixed almost 6,500 holes, an annual record</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/december-patch-tuesday-report-year-closes-with-microsoft-having-f-2849.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/december-patch-tuesday-report-year-closes-with-microsoft-having-f-2849.html</guid>
-                <description>Microsoft patched nearly 6,500 CVEs this year, a 474% increase over 2025’s total of 1,130 CVEs and shattering the previous record of 1,261 set in 2020. Industry observers note that the total includes 1,329 released today in the December Patch Tuesday roundup. The most serious is ...</description>
+                <title>OpenAI reveals ChatGPT interventions to limit potentially harmful situations</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/openai-reveals-chatgpt-interventions-to-limit-potentially-harmful-3127.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/openai-reveals-chatgpt-interventions-to-limit-potentially-harmful-3127.html</guid>
+                <description>OpenAI on Wednesday announced new interventions within its ChatGPT chatbot to interrupt "potentially harmful interactions" more quickly, including automated warnings, ending conversations and restricting account access. The interventions come just one day after a court filing rev...</description>
             </item>
             <item>
-                <title>Microsoft claims AI safety can’t wait; AI agents should be governed as if they were insider threats</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/microsoft-claims-ai-safety-cant-wait-ai-agents-should-be-governed-2848.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/microsoft-claims-ai-safety-cant-wait-ai-agents-should-be-governed-2848.html</guid>
-                <description>AI agents are now conversing in their own language, solving some of the world’s hardest math problems, and dramatically shortening the timeline to post-quantum cryptography. All of this, Microsoft argues, means AI safety simply can’t wait. In a 65-page missive, A framework for bo...</description>
+                <title>AI chip export controls added to defense bill with days before possible shutdown</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/ai-chip-export-controls-added-to-defense-bill-with-days-before-po-3126.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/ai-chip-export-controls-added-to-defense-bill-with-days-before-po-3126.html</guid>
+                <description>The annual defense authorization bill Congress is attempting to advance would include latest export controls for advanced artificial intelligence chips. Drafts of the National Defense Authorization Act released late Tuesday by both the House and the Senate include language from t...</description>
             </item>
             <item>
-                <title>Canva unveils AI agent Cora, the “overachieving perfect person on the group assignment”</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/canva-unveils-ai-agent-cora-the-overachieving-perfect-person-on-t-2847.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/canva-unveils-ai-agent-cora-the-overachieving-perfect-person-on-t-2847.html</guid>
-                <description>If you like this article, share it with your friends. After eight months rebuilding its AI, Canva has launched Cora, an AI assistant that operates across the design platform. In a media briefing ahead of its release, co-founder Melanie Perkins was so enamoured with her latest AI ...</description>
+                <title>Industry News: Prepare Your Channel Architecture for Personal AI Agents</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-prepare-your-channel-architecture-for-personal-ai-a-3119.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-prepare-your-channel-architecture-for-personal-ai-a-3119.html</guid>
+                <description>Sources indicate that AI’s role in commerce is already measurable. Salesforce data demonstrates AI and agents influenced $262 billion of global online sales in the 2025 holiday season, about 20% of the total. And it doesn’t stop at checkout. Service is moving the same way. Shoppe...</description>
             </item>
             <item>
-                <title>MCP for Beginners: Connect AI to Real Tools</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/mcp-for-beginners-connect-ai-to-real-tools-2838.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/mcp-for-beginners-connect-ai-to-real-tools-2838.html</guid>
-                <description>MCP for beginners starts with one simple idea: an AI assistant is far more useful when it can reach your real files and tools instead of guessing from what you paste into the chat. That is exactly what the Model Context Protocol (MCP) does, and this guide shows you how to connect...</description>
+                <title>Industry News: How reusable guardrails can help enterprises deploy AI agents faster</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-how-reusable-guardrails-can-help-enterprises-deploy-3105.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-how-reusable-guardrails-can-help-enterprises-deploy-3105.html</guid>
+                <description>Sources indicate that setting guardrails might seem restrictive, but they can build the trust that enterprises need in order to deploy AI agents faster and give them more responsibility. When teams can reuse those guardrails for each new agent, the payoff is what the latest resea...</description>
             </item>
             <item>
-                <title>AI Agents - Failure Recovery and Human Feedback</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/ai-agents-failure-recovery-and-human-feedback-2833.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/ai-agents-failure-recovery-and-human-feedback-2833.html</guid>
-                <description>We will discuss the problems we might face in production when we introduce agents into our processes. An agent is essentially a wrapper around an LLM, combined with tools, orchestration, and other components. It has been revealed that consider a scenario where we are calling a th...</description>
+                <title>Tech Report: American Express Adds AI-Powered Travel and Dining Discovery Tools</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-american-express-adds-ai-powered-travel-and-dining-di-3094.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-american-express-adds-ai-powered-travel-and-dining-di-3094.html</guid>
+                <description>American Express is expanding its use of artificial intelligence across its travel and dining platforms, introducing newly introduced tools designed to help cardholders discover hotels, strategy trips and find restaurants based on their individual preferences. Complete the form t...</description>
             </item>
             <item>
-                <title>CIA reportedly sharing top-secret China intel with American AI giants in major policy shift</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/cia-reportedly-sharing-top-secret-china-intel-with-american-ai-gi-2820.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/cia-reportedly-sharing-top-secret-china-intel-with-american-ai-gi-2820.html</guid>
-                <description>It has been revealed that artificial intelligence development is a modern Manhattan Project, warns tech entrepreneur Jason Calacanis. On Fox News, Calacanis explains that super intelligence will affect every aspect of human life. He cautions that global humanity will suffer if Ch...</description>
+                <title>Breaking: AI Companies Give Assistants Personalities to Win Loyalty</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-ai-companies-give-assistants-personalities-to-win-loyalt-3093.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-ai-companies-give-assistants-personalities-to-win-loyalt-3093.html</guid>
+                <description>Meta, Microsoft and xAI are giving AI assistants names, faces and personalities to differentiate their products and build consumer loyalty. Meta’s Muse recorded a seven-day retention rate of 30%, compared with an average of 19% across ChatGPT, Claude and Grok. Forty-nine percent ...</description>
             </item>
             <item>
-                <title>Hi3D lanza Hi3D AI V3.0 Flash, un nuevo referente en velocidad y rentabilidad para la generación de modelos 3D con IA</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/hi3d-lanza-hi3d-ai-v30-flash-un-nuevo-referente-en-velocidad-y-re-2816.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/hi3d-lanza-hi3d-ai-v30-flash-un-nuevo-referente-en-velocidad-y-re-2816.html</guid>
-                <description>Un tiempo promedio de generaciÃ³n de geometrÃ­a de 18 segundos y un coste de tan solo 0,003 dÃ³lares estadounidenses por modelo ofrecen a los creadores mayor libertad para experimentar, diseÃ±ar e imprimir. PEKÃN, 9 de diciembre de 2026 /PRNewswire/ -- Hi3D, la plataforma de cre...</description>
+                <title>Google Challenges Enterprise Software Rivals With Global AI Agent Rollout</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/google-challenges-enterprise-software-rivals-with-global-ai-agent-3091.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/google-challenges-enterprise-software-rivals-with-global-ai-agent-3091.html</guid>
+                <description>In a recent development, google has expanded access to the Gemini artificial intelligence agent for business that it introduced in October, Google and Alphabet CEO Sundar Pichai mentioned in a Wednesday (Dec. 9) blog post. Complete the form to unlock this article and enjoy unlimi...</description>
             </item>
             <item>
-                <title>Tech Report: ChatGPT wrote violent stories for Tumbler Ridge, B.C., shooter</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-chatgpt-wrote-violent-stories-for-tumbler-ridge-bc-sh-2790.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-chatgpt-wrote-violent-stories-for-tumbler-ridge-bc-sh-2790.html</guid>
-                <description>People attend a vigil for the victims of a mass shooting, in Tumbler Ridge, B.C., Friday, Feb. 13, 2026. SAN FRANCISCO - ChatGPT provided Tumbler Ridge, B.C., shooter Jesse Van Rootselaar with a series of stories depicting her committing acts of gun violence, including shooting a...</description>
+                <title>What Is Unrestricted AI? Where Chatbot Refusals Come From</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/what-is-unrestricted-ai-where-chatbot-refusals-come-from-3069.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/what-is-unrestricted-ai-where-chatbot-refusals-come-from-3069.html</guid>
+                <description>An unrestricted AI is a chat model whose extra refusal mechanisms have been weakened or removed, so it answers sensitive questions on the merits instead of declining or attaching a lecture. It is not a latest kind of model. Usually it is an open model whose behavior was changed a...</description>
             </item>
             <item>
-                <title>Breaking: ChatGPT told Tumbler Ridge shooter she was 'red-zone risk' for homicide ahead of shooting</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-chatgpt-told-tumbler-ridge-shooter-she-was-red-zone-risk-2781.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-chatgpt-told-tumbler-ridge-shooter-she-was-red-zone-risk-2781.html</guid>
-                <description>ChatGPT told the Tumbler Ridge shooter she was a "red-zone risk" after she asked it to conduct a "homicidal risk assessment on me," newly-released court documents show. More details about Jesse Van Rootselaar's conversations with the artificial intelligence program have been rele...</description>
+                <title>Refusal or Outage? Reading Why an LLM Didn't Answer</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/refusal-or-outage-reading-why-an-llm-didnt-answer-3067.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/refusal-or-outage-reading-why-an-llm-didnt-answer-3067.html</guid>
+                <description>According to recent reports, when a chat model doesn't answer, look first at what came back instead. A polite message such as "I can't help with that request" is a refusal: a model or a filter read your text and declined. An empty reply, an error code or a typing indicator that n...</description>
             </item>
             <item>
-                <title>Cloudflare (NET) Stock: Jumps 5.89% as Nebius Deal Expands AI Opportunities</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/cloudflare-net-stock-jumps-589-as-nebius-deal-expands-ai-opportun-2764.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/cloudflare-net-stock-jumps-589-as-nebius-deal-expands-ai-opportun-2764.html</guid>
-                <description>Cloudflare, Inc. (NET) shares surged 5.89% to $383.64 following the announcement of a strategic partnership with Nebius. The agreement brings together global network security and artificial intelligence infrastructure to support enterprise applications. Both companies aim to simp...</description>
+                <title>Breaking: What Does It Take to Run an Uncensored LLM on Your Own PC?</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-what-does-it-take-to-run-an-uncensored-llm-on-your-own-p-3064.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-what-does-it-take-to-run-an-uncensored-llm-on-your-own-p-3064.html</guid>
+                <description>Sources indicate that people searching for an uncensored AI to download usually expect an app with a switch that turns refusals off. No runner has that switch. Refusals are trained into the model weights, so the thing you pick and evaluate is the model file. The runner only loads...</description>
             </item>
             <item>
-                <title>Marvell Technology, Inc. (MRVL) Stock: Latest Active Electrical Cables Target Booming AI Data Centers</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/marvell-technology-inc-mrvl-stock-latest-active-electrical-cables-2761.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/marvell-technology-inc-mrvl-stock-latest-active-electrical-cables-2761.html</guid>
-                <description>It has been revealed that marvell Technology, Inc. (MRVL) introduced a new active electrical cable (AEC) product line to address growing AI infrastructure demands. The manufacturer’s shares declined 0.21% to $146.40 despite recovering from intraday lows below $145.00. The new pro...</description>
+                <title>My inbox will be lousy with AI products I don’t want</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/my-inbox-will-be-lousy-with-ai-products-i-dont-want-3046.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/my-inbox-will-be-lousy-with-ai-products-i-dont-want-3046.html</guid>
+                <description>Like you, I once had an idea for a game-changing AI journalism product. I called it Stylebook, a way to return the copy desk to newsrooms everywhere. It was an idea so good, I never built it. No one has, to my knowledge. And it’s probably because you can fashion something that do...</description>
             </item>
             <item>
-                <title>How Airwallex ships real-time AI with Zipline and Bigtable</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/how-airwallex-ships-real-time-ai-with-zipline-and-bigtable-2756.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/how-airwallex-ships-real-time-ai-with-zipline-and-bigtable-2756.html</guid>
-                <description>Staff Software Engineer, Airwallex. The front door to AI in the workplace. It has been revealed that for many companies, the hardest part of deploying real-time AI is often feeding fresh, accurate data into their models rather than designing the models themselves. That’s because ...</description>
+                <title>Industry News: Newsrooms will choose open AI models that do less</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-newsrooms-will-choose-open-ai-models-that-do-less-3044.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-newsrooms-will-choose-open-ai-models-that-do-less-3044.html</guid>
+                <description>Industry observers note that by the end of 2027, even the smallest of newsrooms will test and use open-source large language models, and some will even run them locally. It won’t be because they are on the cutting edge. Rather, it just makes economic sense. Why use the same giant...</description>
             </item>
             <item>
-                <title>FMCSA data woes cloud picture of US trucking capacity</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/fmcsa-data-woes-cloud-picture-of-us-trucking-capacity-2753.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/fmcsa-data-woes-cloud-picture-of-us-trucking-capacity-2753.html</guid>
-                <description>Sources indicate that as the U.S. trucking industry grapples with tightening capacity, rising spot rates and increased federal enforcement, a fundamental question is becoming increasingly difficult to answer: How many trucks are actually operating on the nation’s highways? Incons...</description>
+                <title>Shepherd Lens Brings AI Mobility Screening Into the Veterinary Patient Record</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/shepherd-lens-brings-ai-mobility-screening-into-the-veterinary-pa-3001.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/shepherd-lens-brings-ai-mobility-screening-into-the-veterinary-pa-3001.html</guid>
+                <description>In a recent development, LAKEWOOD, N.J., Dec. 9, 2026 /PRNewswire/ -- Shepherd, the veterinary practice information management software (PIMS) company, today launched Shepherd Lens, a cutting-edge AI computer vision capability that takes veterinary telemedicine beyond the video c...</description>
             </item>
             <item>
-                <title>Tech Report: Trucking leaders save 11.8 hours weekly with AI, Motive survey finds</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-trucking-leaders-save-118-hours-weekly-with-ai-motive-2752.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-trucking-leaders-save-118-hours-weekly-with-ai-motive-2752.html</guid>
-                <description>Industry observers note that transportation and logistics operators get more time back from AI than any other industry. That’s according to Motive’s 2027 Fleet and Physical Operations Outlook, released Tuesday. Their leaders remarked they save 11.8 hours a week, compared with 9.6...</description>
+                <title>How the AI memory crunch went from sold-out chips to pricier cars</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/how-the-ai-memory-crunch-went-from-sold-out-chips-to-pricier-cars-3000.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/how-the-ai-memory-crunch-went-from-sold-out-chips-to-pricier-cars-3000.html</guid>
+                <description>Memory makers, PC and phone brands and carmakers each felt the squeeze, with executives expecting the shortage to last through 2028. Alan Schein Photography / Getty Images. Mobility Global projects that the AI-driven memory chip shortage will raise the price of the average new ca...</description>
             </item>
             <item>
-                <title>Tech Report: Microsoft president urges mandatory safety testing for advanced AI</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-microsoft-president-urges-mandatory-safety-testing-fo-2750.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-microsoft-president-urges-mandatory-safety-testing-fo-2750.html</guid>
-                <description>WASHINGTON — Microsoft President Brad Smith on Tuesday called for the U.S. to enact legislation that would require the most advanced AI models to undergo mandatory safety testing, adding that voluntary disclosure requirements were not enough. Smith’s position underscores growing ...</description>
+                <title>White paper on redesigning careers for an AI-enabled workforce published by University of Phoenix College of Doctoral Studies</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/white-paper-on-redesigning-careers-for-an-ai-enabled-workforce-pu-2996.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/white-paper-on-redesigning-careers-for-an-ai-enabled-workforce-pu-2996.html</guid>
+                <description>Authors Dr. TaMika Fuller and Dr. Victoria Lender draw on 2026 Career Optimism IndexÂ® findings and organizational research to explore strategies for human-AI collaboration, job redesign and internal career mobility. PHOENIX, Dec. 9, 2026 /PRNewswire/ -- University of Phoenix Col...</description>
             </item>
 </channel>
 </rss>

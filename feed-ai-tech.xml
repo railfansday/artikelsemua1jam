@@ -4,8 +4,50 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Tue, 08 Dec 2026 17:50:45 -0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 03:24:11 -0000</lastBuildDate>
     
+            <item>
+                <title>December Patch Tuesday report: Year closes with Microsoft having fixed almost 6,500 holes, an annual record</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/december-patch-tuesday-report-year-closes-with-microsoft-having-f-2849.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/december-patch-tuesday-report-year-closes-with-microsoft-having-f-2849.html</guid>
+                <description>Microsoft patched nearly 6,500 CVEs this year, a 474% increase over 2025’s total of 1,130 CVEs and shattering the previous record of 1,261 set in 2020. Industry observers note that the total includes 1,329 released today in the December Patch Tuesday roundup. The most serious is ...</description>
+            </item>
+            <item>
+                <title>Microsoft claims AI safety can’t wait; AI agents should be governed as if they were insider threats</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/microsoft-claims-ai-safety-cant-wait-ai-agents-should-be-governed-2848.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/microsoft-claims-ai-safety-cant-wait-ai-agents-should-be-governed-2848.html</guid>
+                <description>AI agents are now conversing in their own language, solving some of the world’s hardest math problems, and dramatically shortening the timeline to post-quantum cryptography. All of this, Microsoft argues, means AI safety simply can’t wait. In a 65-page missive, A framework for bo...</description>
+            </item>
+            <item>
+                <title>Canva unveils AI agent Cora, the “overachieving perfect person on the group assignment”</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/canva-unveils-ai-agent-cora-the-overachieving-perfect-person-on-t-2847.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/canva-unveils-ai-agent-cora-the-overachieving-perfect-person-on-t-2847.html</guid>
+                <description>If you like this article, share it with your friends. After eight months rebuilding its AI, Canva has launched Cora, an AI assistant that operates across the design platform. In a media briefing ahead of its release, co-founder Melanie Perkins was so enamoured with her latest AI ...</description>
+            </item>
+            <item>
+                <title>MCP for Beginners: Connect AI to Real Tools</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/mcp-for-beginners-connect-ai-to-real-tools-2838.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/mcp-for-beginners-connect-ai-to-real-tools-2838.html</guid>
+                <description>MCP for beginners starts with one simple idea: an AI assistant is far more useful when it can reach your real files and tools instead of guessing from what you paste into the chat. That is exactly what the Model Context Protocol (MCP) does, and this guide shows you how to connect...</description>
+            </item>
+            <item>
+                <title>AI Agents - Failure Recovery and Human Feedback</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/ai-agents-failure-recovery-and-human-feedback-2833.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/ai-agents-failure-recovery-and-human-feedback-2833.html</guid>
+                <description>We will discuss the problems we might face in production when we introduce agents into our processes. An agent is essentially a wrapper around an LLM, combined with tools, orchestration, and other components. It has been revealed that consider a scenario where we are calling a th...</description>
+            </item>
+            <item>
+                <title>CIA reportedly sharing top-secret China intel with American AI giants in major policy shift</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/cia-reportedly-sharing-top-secret-china-intel-with-american-ai-gi-2820.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/cia-reportedly-sharing-top-secret-china-intel-with-american-ai-gi-2820.html</guid>
+                <description>It has been revealed that artificial intelligence development is a modern Manhattan Project, warns tech entrepreneur Jason Calacanis. On Fox News, Calacanis explains that super intelligence will affect every aspect of human life. He cautions that global humanity will suffer if Ch...</description>
+            </item>
+            <item>
+                <title>Hi3D lanza Hi3D AI V3.0 Flash, un nuevo referente en velocidad y rentabilidad para la generación de modelos 3D con IA</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/hi3d-lanza-hi3d-ai-v30-flash-un-nuevo-referente-en-velocidad-y-re-2816.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/hi3d-lanza-hi3d-ai-v30-flash-un-nuevo-referente-en-velocidad-y-re-2816.html</guid>
+                <description>Un tiempo promedio de generaciÃ³n de geometrÃ­a de 18 segundos y un coste de tan solo 0,003 dÃ³lares estadounidenses por modelo ofrecen a los creadores mayor libertad para experimentar, diseÃ±ar e imprimir. PEKÃN, 9 de diciembre de 2026 /PRNewswire/ -- Hi3D, la plataforma de cre...</description>
+            </item>
             <item>
                 <title>Tech Report: ChatGPT wrote violent stories for Tumbler Ridge, B.C., shooter</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-chatgpt-wrote-violent-stories-for-tumbler-ridge-bc-sh-2790.html</link>
@@ -53,48 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-microsoft-president-urges-mandatory-safety-testing-fo-2750.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-microsoft-president-urges-mandatory-safety-testing-fo-2750.html</guid>
                 <description>WASHINGTON — Microsoft President Brad Smith on Tuesday called for the U.S. to enact legislation that would require the most advanced AI models to undergo mandatory safety testing, adding that voluntary disclosure requirements were not enough. Smith’s position underscores growing ...</description>
-            </item>
-            <item>
-                <title>Latest Update: Volkswagen board split over using Chinese software in Europe, sources say: Reuters exclusive</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-volkswagen-board-split-over-using-chinese-software--2749.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-volkswagen-board-split-over-using-chinese-software--2749.html</guid>
-                <description>BERLIN/BEIJING — Volkswagen’s leadership is divided over prepares to bring its low-cost software developed in China to Europe, two people familiar with the matter said, exposing a rift over the automaker’s technology strategy as it races to cut costs. The dispute is a test of CEO...</description>
-            </item>
-            <item>
-                <title>Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, U.S. indictment alleges</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/chinese-ceo-working-on-behalf-of-megaspeed-diverted-nvidia-ai-chi-2746.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/chinese-ceo-working-on-behalf-of-megaspeed-diverted-nvidia-ai-chi-2746.html</guid>
-                <description>Recent findings suggest that WASHINGTON — A Chinese electronics executive working on behalf of Megaspeed conspired with other businessmen to divert computer servers containing Nvidia’s high-powered artificial intelligence chips to China, the U.S. Justice Department alleged in an ...</description>
-            </item>
-            <item>
-                <title>Microsoft Calls for Mandatory AI Safety Controls</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/microsoft-calls-for-mandatory-ai-safety-controls-2743.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/microsoft-calls-for-mandatory-ai-safety-controls-2743.html</guid>
-                <description>Microsoft is proposing legal limits on the development/use of the “most dangerous” artificial intelligence (AI) capabilities. Complete the form to unlock this article and enjoy unlimited free access to all PYMNTS content — no additional logins required. Recent findings suggest th...</description>
-            </item>
-            <item>
-                <title>Breaking: Natale e Capodanno last minute, avete mai pensato al mare d’inverno? Dai presepi di sabbia di Jesolo ai borghi nascosti del Salento, le mete più insolite per trascorrere le feste in Italia</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-natale-e-capodanno-last-minute-avete-mai-pensato-al-mare-2723.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-natale-e-capodanno-last-minute-avete-mai-pensato-al-mare-2723.html</guid>
-                <description>In a recent development, alternative alle solite mete, scrigni di tradizioni della nostra bella Italia, da scoprire nel periodo più magico dell’anno. Dalle Alpi al tacco d’Italia per poi svelare una tradizione musicale bellissima in Sicilia, il profumo delle feste si confonde a q...</description>
-            </item>
-            <item>
-                <title>Latest Update: Nvidia CEO Jensen Huang's open-weight AI push, not a sex scandal, sparked takedown effort, open-source pioneer claims</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-nvidia-ceo-jensen-huangs-open-weight-ai-push-not-a--2710.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-nvidia-ceo-jensen-huangs-open-weight-ai-push-not-a--2710.html</guid>
-                <description>Open source software legend Eric S. Raymond (ESR) has penned a lengthy social media post asserting that the very public takedown of Jensen Huang “wasn't about national security or chips smuggling at all.” Rather, the Nvidia CEO has been targeted by parties from the commercial clo...</description>
-            </item>
-            <item>
-                <title>Latest Update: The AI answered my question. The question was wrong.</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-the-ai-answered-my-question-the-question-was-wrong-2705.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-the-ai-answered-my-question-the-question-was-wrong-2705.html</guid>
-                <description>Our nightly report job started timing out, and I asked Claude why. It had the whole repo. It found the slowest query, added an index, and the run dropped from 14 minutes to 6 against a 15-minute limit. Three weeks later it timed out again. Industry observers note that the index w...</description>
-            </item>
-            <item>
-                <title>Google Ads Is Getting Nano Banana 3, Google’s New Image Model via @sejournal, @MattGSouthern</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/google-ads-is-getting-nano-banana-3-googles-new-image-model-via-s-2685.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/google-ads-is-getting-nano-banana-3-googles-new-image-model-via-s-2685.html</guid>
-                <description>Recent findings suggest that google announced that Nano Banana 3, its latest image model, allows marketers to pick one object or line of text within an image and move, recolor or rewrite it. The rest of the image stays unchanged. Google gave several examples, including swapping a...</description>
             </item>
 </channel>
 </rss>

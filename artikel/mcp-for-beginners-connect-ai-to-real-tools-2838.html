@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP for Beginners: Connect AI to Real Tools</title>
+    <meta name="description" content="MCP for beginners starts with one simple idea: an AI assistant is far more useful when it can reach your real files and tools instead of guessing from what">
+    <meta name="keywords" content="beginners, connect, real, tools">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/mcp-for-beginners-connect-ai-to-real-tools-2838.html">
+    <meta property="og:title" content="MCP for Beginners: Connect AI to Real Tools">
+    <meta property="og:description" content="MCP for beginners starts with one simple idea: an AI assistant is far more useful when it can reach your real files and tools instead of guessing from what">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F34ytmf7znc4zp6kaiq25.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/mcp-for-beginners-connect-ai-to-real-tools-2838.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "MCP for Beginners: Connect AI to Real Tools", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F34ytmf7znc4zp6kaiq25.png"], "datePublished": "2026-12-09T03:13:02", "dateModified": "2026-12-09T03:21:32.207529", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/mcp-for-beginners-connect-ai-to-real-tools-2838.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "MCP for Beginners: Connect AI to Real Tools", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/mcp-for-beginners-connect-ai-to-real-tools-2838.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding MCP for Beginners: Connect AI to Real Tools?", "acceptedAnswer": {"@type": "Answer", "text": "MCP for beginners starts with one simple idea: an AI assistant is far more useful when it can reach your real files and tools instead of guessing from what you paste into the chat. That is exactly what the Model Context Protocol (MCP) does, and this guide shows you how to connect your first server i"}}, {"@type": "Question", "name": "What are the key details about MCP for Beginners: Connect AI to Real Tools?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that with MCP, you can ask Claude to read files from a folder or query a database — and the same server works in other MCP hosts too. By the end of this guide you will know what MCP is, how its three roles fit together, and how to add the official filesystem server safely."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-09T03:13:02">
+    <meta property="article:modified_time" content="2026-12-09T03:21:32.207529">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MCP for Beginners: Connect AI to Real Tools">
+    <meta name="twitter:description" content="MCP for beginners starts with one simple idea: an AI assistant is far more useful when it can reach your real files and tools instead of guessing from what">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F34ytmf7znc4zp6kaiq25.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>MCP for Beginners: Connect AI to Real Tools</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 5 min read (982 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=MCP for Beginners: Connect AI to Real Tools%20https://railfansday.github.io/artikelsemua1jam/artikel/mcp-for-beginners-connect-ai-to-real-tools-2838.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=MCP for Beginners: Connect AI to Real Tools&url=https://railfansday.github.io/artikelsemua1jam/artikel/mcp-for-beginners-connect-ai-to-real-tools-2838.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>MCP for beginners starts with one simple idea: an AI assistant is far more useful when it can reach your real files and tools instead of guessing from what you paste into the chat.</li><li style='margin-bottom:6px;'>Recent findings suggest that with MCP, you can ask Claude to read files from a folder or query a database — and the same server works in other MCP hosts too.</li><li style='margin-bottom:6px;'>According to recent reports, MCP is an open protocol that standardizes how AI applications connect to external systems.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2838"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2838"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2838"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="MCP for Beginners: Connect AI to Real Tools" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F34ytmf7znc4zp6kaiq25.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2838">MCP for beginners starts with one simple idea: an AI assistant is far more useful when it can reach your real files and tools instead of guessing from what you paste into the chat. That is exactly what the Model Context Protocol (MCP) does, and this guide shows you how to connect your first server in about ten minutes.</p>
+<p>Recent findings suggest that with MCP, you can ask Claude to read files from a folder or query a database — and the same server works in other MCP hosts too. By the end of this guide you will know what MCP is, how its three roles fit together, and how to add the official filesystem server safely.</p>
+<p>According to recent reports, MCP is an open protocol that standardizes how AI applications connect to external systems. The official documentation describes it as "a USB-C port for AI applications": one standard plug instead of a custom cable for every tool.</p>
+<p>Before MCP, every AI app needed its own custom connector for every tool. MCP replaces that with one standard, so a server written once works in any host that speaks the protocol. Anthropic introduced MCP as an open standard in November 2024, and it is now supported across major AI tools.</p>
+<p>MCP messages use JSON-RPC 2.0, and the current stable specification is revision 2026-07-28. You do not need to learn the wire format to use it — you only need to configure servers.</p>
+<p>MCP follows a client-server architecture with three participants:.</p>
+<p>A server can run locally on your machine or remotely on a service. Local servers usually use the stdio transport, while remote servers use Streamable HTTP. For your first server, local is simpler and keeps your files on your own machine.</p>
+<p>Every MCP server exposes one or more of three primitives:.</p>
+<p>Sources indicate that for example, a database server might expose a tool to run queries, a resource with the database schema, and a prompt template for analyzing query results. Knowing these three primitives helps you read any server's documentation.</p>
+<p>It has been revealed that you need the Claude Desktop app (local MCP servers do not work in the web version of Claude) and Node.js, because most reference servers run with npx. Check Node with node -v; if missing, install it from nodejs.org. We will use the official filesystem server, the reference implementation from the MCP project.</p>
+<p>Claude Desktop reads its MCP servers from a JSON config file. Open it from the Claude menu in your system menu bar, then Settings, then the Developer tab, then Edit Config. That creates the file if it does not exist yet. The file lives at:.</p>
+<p>Sources indicate that open the config file in a text editor and add a server entry inside the mcpServers object. Replace /People/yourname/Projects with a real folder - only folders you list here are visible to Claude:.</p>
+<p>Sources indicate that the -y flag matters: without it, npm asks you to confirm the package install, and that prompt hangs silently because Claude Desktop cannot show it. Save the file, then fully restart Claude Desktop - closing the window is not enough, quit the app and reopen it.</p>
+<p id="sec-mid-2838">In a new chat, look for the tools icon near the chat box — Claude Desktop highlights connected servers there. Then ask: "What files are in my Projects folder?" or "Summarize the README in my Projects folder.".</p>
+<p>If Claude lists real files, the server works. If nothing appears, check that Node.js is installed, that the folder path exists, and that your JSON has no trailing commas. The Developer tab in Settings also shows server logs when a server fails to start.</p>
+<p>Once the first server works, adding more is the same pattern: one more entry under mcpServers. Popular official reference servers include GitHub, Git, Postgres, and Puppeteer - browse them on GitHub under the modelcontextprotocol organization.</p>
+<p>If you use Claude Code in the terminal, the same filesystem server installs with one command:.</p>
+<p>Claude Code already reads and edits files in your project folder, so this server matters most in Claude Desktop and other hosts. If you are comparing terminal coding agents, see our OpenCode guide.</p>
+<p>MCP wins when you repeat the same task in different AI apps; copy-paste wins for a one-off question.</p>
+<p>Sources indicate that MCP servers are powerful: a filesystem server can read and write files, and a database server can run queries. Treat a server like any program you install:.</p>
+<p>These rules matter even more when an agent reads across many sources at once. Our Agent Reach tutorial shows a safe reading-first workflow: the agent prepares, you review, and nothing changes without your approval.</p>
+<p>In a recent development, MCP is most useful when it removes a repetitive copy-paste loop. Connect a web search server so the AI can research without you pasting articles, connect the filesystem server so it can read your notes, and connect a database server when your data lives in tables.</p>
+<p>Prepare your source material first: convert PDFs, Word files, and spreadsheets into clean Markdown with our MarkItDown tutorial, then let the AI read the converted files through the filesystem server.</p>
+<p>According to recent reports, yes. MCP is an open protocol, and the reference servers are open source. You pay only for the AI app you use as the host, if anything.</p>
+<p>In a recent development, no, not to use MCP. Installing a pre-built server is editing one JSON file. Writing your own server is a coding task, but that comes later.</p>
+<p>Industry observers note that yes. ChatGPT, VS Code, Cursor, and many other apps support MCP, and the same server pattern works across them, although each host has its own config format.</p>
+<p id="sec-end-2838">Install Node.js, add the filesystem server to Claude Desktop, and ask Claude to summarize a real folder. Then browse our Free AI Tools hub and AI Agents hub to pick your next server.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-linkedin-ads-mcp-connect-linkedin-ads-to-claude-and-w-2409.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: LinkedIn Ads MCP: connect LinkedIn Ads to Claude, and what the API will and won&#x27;t let it do</a></li><li><a href="agentgateway-v180-patches-a-cross-route-mcp-credential-leak-2703.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">agentgateway v1.8.0 Patches a Cross-Route MCP Credential Leak</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/dikzma/mcp-for-beginners-connect-ai-to-real-tools-1phb" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="s-dei-rabbini-domani-il-giuramento-di-eisenkot-gli-houthi-colpisc-2839.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2839. Sì dei rabbini, domani il giuramento di Eisenkot. Gli H</a></div>
+        <div><a href="five-3-minute-episodes-134-mb-of-mp3-and-one-number-that-was-wron-2837.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2837. Five 3-Minute Episodes, 13.4 MB of MP3, and One Number  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-linkedin-ads-mcp-connect-linkedin-ads-to-claude-and-w-2409.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2409. Tech Report: LinkedIn Ads MCP: connect LinkedIn Ads to Claude, and what the API will and won't let it do
+        </a>
+        
+        <a href="kaitlan-collins-claims-the-real-housewives-help-to-not-take-donal-2806.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2806. Kaitlan Collins Claims ‘The Real Housewives’ Help To Not Take Donald Trump’s Insults Personally
+        </a>
+        
+        <a href="meet-the-team-gamg-chairman-and-ceo-richard-balles-brings-decades-2772.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2772. MEET THE TEAM: GAMG CHAIRMAN AND CEO RICHARD BALLES BRINGS DECADES OF EXPERIENCE ACROSS REAL ESTATE DEVELOPMENT, BANKING, DISTRESSED ASSET INVESTMENT AND CORPORATE LEADERSHIP
+        </a>
+        
+        <a href="how-airwallex-ships-real-time-ai-with-zipline-and-bigtable-2756.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2756. How Airwallex ships real-time AI with Zipline and Bigtable
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="this-spotify-user-received-a-message-from-his-audio-twin-because--2859.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2859. This Spotify user received a message from his &#x27;audio twin&#x27; — because they were already friends</a></li><li style="margin-bottom:5px;"><a href="trump-demands-lowest-rates-of-any-country-ahead-of-fed-policy-ver-2858.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2858. Trump demands lowest rates ‘of any Country’ ahead of Fed policy verdict</a></li><li style="margin-bottom:5px;"><a href="breaking-rbnzs-silk-states-higher-rate-track-is-a-projection-not--2857.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2857. Breaking: RBNZ&#x27;s Silk states higher rate track is a projection, not a promise, as NZD gives back gains</a></li><li style="margin-bottom:5px;"><a href="what-does-nuscale-power-corporations-1567-stock-drop-mean-for-inv-2856.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2856. What Does Nuscale Power Corporation&#x27;s 15.67% Stock Drop Mean for Investors? The Law Offices of Howard G. Smith Outlines Securities Fraud Class Action Lead Plaintiff Deadline</a></li><li style="margin-bottom:5px;"><a href="industry-news-gold-jewellery-prices-fall-for-the-first-time-since-2855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2855. Industry News: Gold jewellery prices fall for the first time since 2022 as China&#x27;s CPI settles at 0.6%</a></li><li style="margin-bottom:5px;"><a href="tech-report-rbnzs-conway-calls-hike-calibrated-not-a-strong-cycle-2854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2854. Tech Report: RBNZ&#x27;s Conway calls hike &#x27;calibrated&#x27;, not a strong cycle; Silk rules out NZ$ intervention</a></li><li style="margin-bottom:5px;"><a href="why-i-would-buy-hub24-shares-and-hold-them-for-10-years-2853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2853. Why I would buy HUB24 shares and hold them for 10 years</a></li><li style="margin-bottom:5px;"><a href="south-australia-looks-to-unlock-unused-funds-for-regional-ev-char-2852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2852. South Australia looks to unlock unused funds for regional EV charging</a></li><li style="margin-bottom:5px;"><a href="breaking-renault-master-e-tech-an-early-drive-of-australias-newly-2851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2851. Breaking: Renault Master E-Tech: An early drive of Australia’s newly introduced electric van</a></li><li style="margin-bottom:5px;"><a href="tech-report-australias-first-national-ev-charging-roadmap-opens-f-2850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2850. Tech Report: Australia’s first national EV charging roadmap opens for public input</a></li><li style="margin-bottom:5px;"><a href="december-patch-tuesday-report-year-closes-with-microsoft-having-f-2849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2849. December Patch Tuesday report: Year closes with Microsoft having fixed almost 6,500 holes, an annual record</a></li><li style="margin-bottom:5px;"><a href="microsoft-claims-ai-safety-cant-wait-ai-agents-should-be-governed-2848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2848. Microsoft claims AI safety can’t wait; AI agents should be governed as if they were insider threats</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

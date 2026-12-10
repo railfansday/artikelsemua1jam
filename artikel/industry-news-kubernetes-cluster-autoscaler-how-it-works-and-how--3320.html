@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Kubernetes Cluster Autoscaler: How It Works and How to Tune Scale-Up and Scale-Down</title>
+    <meta name="description" content="Sources indicate that learn how the Kubernetes Cluster Autoscaler works, why it struggles with overprovisioned resource requests, and how to tune scale-up ">
+    <meta name="keywords" content="industry, kubernetes, cluster, autoscaler, works, tune">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-kubernetes-cluster-autoscaler-how-it-works-and-how--3320.html">
+    <meta property="og:title" content="Industry News: Kubernetes Cluster Autoscaler: How It Works and How to Tune Scale-Up and Scale-Down">
+    <meta property="og:description" content="Sources indicate that learn how the Kubernetes Cluster Autoscaler works, why it struggles with overprovisioned resource requests, and how to tune scale-up ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9n1y1u0vd2qyyvhq21lp.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-kubernetes-cluster-autoscaler-how-it-works-and-how--3320.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Kubernetes Cluster Autoscaler: How It Works and How to Tune Scale-Up and Scale-Down", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9n1y1u0vd2qyyvhq21lp.png"], "datePublished": "2026-12-10T13:10:26", "dateModified": "2026-12-10T13:20:35.132793", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-kubernetes-cluster-autoscaler-how-it-works-and-how--3320.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: Kubernetes Cluster Autoscaler: How It Works and How to Tune Scale-Up and Scale-Down", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-kubernetes-cluster-autoscaler-how-it-works-and-how--3320.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: Kubernetes Cluster Autoscaler: How It Works and How to Tune Scale?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that learn how the Kubernetes Cluster Autoscaler works, why it struggles with overprovisioned resource requests, and how to tune scale-up and scale-down behavior. This guide explains its limitations, cost implications, and how it compares with Karpenter for faster, more efficient no"}}, {"@type": "Question", "name": "What are the key details about Industry News: Kubernetes Cluster Autoscaler: How It Works and How to Tune Scale?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that the Kubernetes Cluster Autoscaler adds nodes when pods are pending and removes them after a sustained underutilization window. This guide covers how it works, every tuning flag that affects cost, and when Karpenter or Cast AI delivers better efficiency."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T13:10:26">
+    <meta property="article:modified_time" content="2026-12-10T13:20:35.132793">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: Kubernetes Cluster Autoscaler: How It Works and How to Tune Scale-Up and Scale-Down">
+    <meta name="twitter:description" content="Sources indicate that learn how the Kubernetes Cluster Autoscaler works, why it struggles with overprovisioned resource requests, and how to tune scale-up ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9n1y1u0vd2qyyvhq21lp.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: Kubernetes Cluster Autoscaler: How It Works and How to Tune Scale-Up and Scale-Down</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 9 min read (1855 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: Kubernetes Cluster Autoscaler: How It Works and How to Tune Scale-Up and Scale-Down%20https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-kubernetes-cluster-autoscaler-how-it-works-and-how--3320.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: Kubernetes Cluster Autoscaler: How It Works and How to Tune Scale-Up and Scale-Down&url=https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-kubernetes-cluster-autoscaler-how-it-works-and-how--3320.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that learn how the Kubernetes Cluster Autoscaler works, why it struggles with overprovisioned resource requests, and how to tune scale-up and scale-down behavior.</li><li style='margin-bottom:6px;'>Sources indicate that the Kubernetes Cluster Autoscaler adds nodes when pods are pending and removes them after a sustained underutilization window.</li><li style='margin-bottom:6px;'>Cluster Autoscaler runs as a single pod in your cluster.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3320"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3320"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3320"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: Kubernetes Cluster Autoscaler: How It Works and How to Tune Scale-Up and Scale-Down" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9n1y1u0vd2qyyvhq21lp.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3320">Sources indicate that learn how the Kubernetes Cluster Autoscaler works, why it struggles with overprovisioned resource requests, and how to tune scale-up and scale-down behavior. This guide explains its limitations, cost implications, and how it compares with Karpenter for faster, more efficient node provisioning.</p>
+<p>Sources indicate that the Kubernetes Cluster Autoscaler adds nodes when pods are pending and removes them after a sustained underutilization window. This guide covers how it works, every tuning flag that affects cost, and when Karpenter or Cast AI delivers better efficiency.</p>
+<p>Cluster Autoscaler runs as a single pod in your cluster. It polls the Kubernetes API server every 10 seconds (configurable via --scan-interval). On each cycle, CA checks two conditions: are there unschedulable pods, and are there underutilized nodes?</p>
+<p>It has been revealed that when CA finds pods in Pending state, it simulates whether adding a node to any available node group would allow those pods to schedule. If a match exists, CA calls the cloud provider API to increase the node group size: an Auto Scaling Group on AWS, a Managed Instance Group on GCP, or a VM Scale Set on Azure.</p>
+<p>That API roundtrip is not instant. Node registration, kubelet startup, and readiness checks bring the end-to-end provisioning time to 3–4 minutes. Your pods stay pending during that entire window.</p>
+<p>Sources indicate that CA continuously scans for underutilized nodes. A node qualifies for removal when the sum of resource.requests across all its pods falls below the --scale-down-utilization-threshold (default: 50% of node capacity). Additionally, CA must be able to reschedule all those pods onto other existing nodes.</p>
+<p>It has been revealed that A qualifying node must remain underutilized for the full --scale-down-unneeded-time window (default: 10 minutes) before CA attempts removal. CA then cordons the node, evicts pods via the Kubernetes Eviction API (respecting PodDisruptionBudgets), and signals the cloud provider to terminate the instance.</p>
+<p>Several conditions block scale-down by default. Nodes running kube-system pods without PDBs, pods using local storage (emptyDir, hostPath), and standalone pods not backed by a controller all prevent CA from removing a node. The flags --skip-nodes-with-system-pods=true and --skip-nodes-with-local-storage=true are the most common silent blockers.</p>
+<p>According to recent reports, when multiple node groups could accommodate a pending pod, the expander setting determines which one CA selects. The expander is configured via --expander.</p>
+<p>In a recent development, you can chain expanders as a tiebreaker sequence. For example: --expander=least-waste,random (CA v1.23+ required). CA applies them in order, falling back to the next only when there is a tie.</p>
+<p>According to recent reports, CA has no awareness of future demand. It does not prefetch nodes before workloads arrive. Every scale-up starts from a pod already stuck in Pending. For batch jobs, ML training runs, or any workload with predictable ramp-up, that reactive model adds latency directly to job start time. This is a design constraint, not a bug you can tune away.</p>
+<p>In a recent development, the following flags have the highest impact on cost. Most are set as deployment args in the CA Deployment manifest.</p>
+<p>When you set --skip-nodes-with-system-pods=false, you must protect critical system pods with PodDisruptionBudgets. Without PDBs, CA can evict kube-dns or other control-plane components during scale-down, breaking cluster DNS. Apply a PDB for kube-dns before enabling this flag:.</p>
+<p>Industry observers note that the following YAML indicates a cost-tuned CA Deployment args section. Apply it to your existing CA Deployment under spec.containers[0].command.</p>
+<p>In a recent development, ⚠️ Note: The --nodes flag applies to self-managed CA installations (EKS, self-managed AKS). On GKE, use the GKE console or gcloud container node-pools to configure min/max node counts. GKE-managed CA does not use deployment args.</p>
+<p>Before applying these settings, audit what is actually blocking scale-down on your cluster. Run kubectl describe configmap cluster-autoscaler-status -n kube-system and look for the ScaleDown section. CA logs its reasoning for every node it skips. Start there before tuning thresholds.</p>
+<p>It has been revealed that most teams install CA via Helm (helm install cluster-autoscaler autoscaler/cluster-autoscaler). If you deploy CA this way, pass the same flags as extraArgs values in your Helm values file:.</p>
+<p>After applying newly introduced settings, confirm CA loaded them by checking the logs:.</p>
+<p>Industry observers note that to monitor CA behavior in real time, CA exposes a Prometheus metrics endpoint at :8085/metrics. Two metrics are worth tracking immediately. cluster_autoscaler_last_activity detects a stuck CA that has stopped evaluating the cluster. cluster_autoscaler_unschedulable_pods_count shows pending pods still waiting for a node. A sustained non-zero value here means scale-up is not keeping pace with demand.</p>
+<p>Tuning helps at the margins. However, CA has structural constraints that no flag combination fully resolves.</p>
+<p>CA scales within pre-defined node groups only. It cannot select a different instance type or family at runtime. If no group fits a pending pod precisely, CA picks the closest available match and provisions it with leftover capacity. Adding more node groups to improve coverage also adds management overhead: separate ASGs, separate IAM policies, and separate CA configuration entries.</p>
+<p>The least-waste expander packs pods efficiently when CA adds a node. It does not repack workloads already running on existing nodes. Over time, nodes become fragmented: partly filled with long-running pods that cannot be easily moved. Those nodes stay up indefinitely unless they happen to drain naturally. CA does not consolidate running workloads. Karpenter does, via its WhenEmptyOrUnderutilized consolidation policy.</p>
+<p id="sec-mid-3320">According to recent reports, this is the most key limitation for cost. CA compares pod resource.requests to node capacity. It does not measure actual CPU or memory consumption. When requests are inflated, CA perceives the cluster as more utilized than it is.</p>
+<p>As noted in the Key Takeaways above, average CPU utilization across production clusters sits at 8%, and 69% of clusters are CPU-overprovisioned (up from 40% the prior year). Memory overprovisioning affects 79% of clusters.</p>
+<p>In practice, CA sees those inflated requests and treats them as real demand. Therefore, scale-down is blocked on nodes that are nearly idle by actual usage. No tuning flag corrects for this because the root cause is the requests themselves, not the CA configuration.</p>
+<p>Sources indicate that CA calls the cloud provider abstraction layer: ASG on AWS, MIG on GCP, VMSS on Azure. The full path from pending pod to ready node takes 3–4 minutes. Workloads that scale up rapidly (burst traffic, job queues) spend several minutes in a degraded state while nodes provision.</p>
+<p>CA runs as a single pod. It does not scale horizontally. Clusters above 500 nodes with high pod churn can put significant CPU and memory pressure on the CA pod itself. This is a documented upstream limitation. For very large clusters, consider CA’s performance characteristics as a factor alongside its functional limitations.</p>
+<p>For a full comparison, see the dedicated article: Karpenter vs Cluster Autoscaler. This section covers the key operational differences.</p>
+<p>Industry observers note that CA is battle-tested, stable, and the only production-grade option on GKE as of mid-2026 (no official Karpenter provider exists for GKE). It integrates cleanly with existing ASG tooling and works across EKS, GKE, and AKS without rearchitecting your node group strategy.</p>
+<p>It has been revealed that karpenter selects instances from the entire cloud catalog, not from pre-defined groups. As a result, it provisions nodes in 60–90 seconds under typical conditions via direct EC2 RunInstances API calls versus 3–4 minutes for CA. Karpenter also handles Spot natively (declarative capacity-type in NodePool) and actively consolidates running workloads via its WhenEmptyOrUnderutilized policy.</p>
+<p>AWS EKS Auto Mode uses Karpenter as its engine by default. Azure AKS Node Auto Provisioning (NAP), which also uses Karpenter, reached general availability in 2026. For teams on EKS or AKS who want to evaluate the switch, the full comparison covers migration paths, trade-offs at scale, and Spot handling differences in detail.</p>
+<p>In contrast, teams on GKE, or those with heavily customized node group configurations, should keep CA and focus on the tuning described in this article.</p>
+<p>Neither CA nor Karpenter addresses the upstream problem: overprovisioned resource requests. Both autoscalers respond to requests as genuine demand. Fixing requests fixes both autoscalers simultaneously.</p>
+<p>The Cluster Autoscaler is reliable, well-understood, and sufficient for many production clusters. Apply the tuning flags in this article, audit your scale-down blockers, and switch your expander to least-waste. Those changes recover meaningful capacity without replacing your autoscaling infrastructure.</p>
+<p>Recent findings suggest that however, as detailed in the Limitations section above, CA’s fundamental constraint is the request-based utilization model. Tuning flags reduce waste at the margins, but CA cannot correct its own input data. The problem compounds when requests are systematically inflated across the cluster.</p>
+<p>Cast AI corrects that input directly. It measures actual pod consumption over time and adjusts resource requests accordingly, so the next time CA checks utilization, it reads accurate numbers instead of the inflated defaults that blocked scale-down. Cast AI also supports in-place pod resizing (no pod restart required for most workloads; requires Kubernetes 1.27+ with the InPlacePodVerticalScaling feature gate, stable in 1.33), which means resource adjustments take effect without a deployment rollout. For stateful workloads, Cast AI Live Migration handles pod movement without disrupting storage-backed services.</p>
+<p>In a recent development, for teams who have tuned CA and hit its ceiling, the next step is fixing what CA responds to. To take a broader look at all Kubernetes autoscaling layers, see the guide to Kubernetes autoscaling for cloud cost optimization.</p>
+<p>See how Cast AI reduces cluster waste.</p>
+<p>What is the Kubernetes Cluster Autoscaler?</p>
+<p>According to recent reports, the Kubernetes Cluster Autoscaler is a component that automatically adjusts the number of nodes in a cluster. It adds nodes when pods are pending due to insufficient resources, and removes nodes when they have been underutilized for a sustained period (default: 10 minutes). CA is reactive: it provisions nodes after pods are already stuck in Pending state, not before. It operates within pre-defined node groups and measures utilization using pod resource.requests, not actual CPU or memory usage.</p>
+<p>How do I tune Cluster Autoscaler scale-down?</p>
+<p>In a recent development, start by identifying what is blocking scale-down: run kubectl describe configmap cluster-autoscaler-status -n kube-system and inspect the ScaleDown section. Common blockers are --skip-nodes-with-system-pods=true and --skip-nodes-with-local-storage=true (both default on). To make scale-down more aggressive, reduce --scale-down-unneeded-time from 10m to 5m, raise --scale-down-utilization-threshold from 0.5 to 0.65, and reduce --scale-down-delay-after-add to 5m. Also, ensure your requests are accurately sized. Overprovisioned requests cause CA to perceive nodes as utilized even when actual consumption is low, blocking scale-down silently.</p>
+<p>Cluster Autoscaler vs Karpenter: which should I use?</p>
+<p>According to recent reports, use CA if you are on GKE (no production Karpenter provider exists as of mid-2026), or if your team relies on existing ASG-based node group configurations. Consider Karpenter if you are on EKS or AKS and need faster provisioning (60–90 seconds under typical conditions vs. 3–4 minutes), dynamic instance selection from the full cloud catalog, or active workload consolidation. AWS EKS Auto Mode uses Karpenter by default. Azure AKS Node Auto Provisioning (Karpenter-based) reached general availability in 2026. For a full comparison with migration guidance, see Karpenter vs Cluster Autoscaler.</p>
+<p id="sec-end-3320">Sources indicate that read the original on the Cast AI blog. Written by Kunal Das. Ready to put this into practice? Start free with Cast AI or book a demo.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-amazon-eks-explained-build-deploy-and-scale-kubernetes-a-3321.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Amazon EKS Explained: Build, Deploy, and Scale Kubernetes Applications on AWS</a></li><li><a href="industry-news-reels-and-shorts-blockers-on-android-in-2026-what-a-2411.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Reels and Shorts blockers on Android in 2026: what actually works</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/castai/kubernetes-cluster-autoscaler-how-it-works-and-how-to-tune-scale-up-and-scale-down-3no" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-amazon-eks-explained-build-deploy-and-scale-kubernetes-a-3321.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3321. Breaking: Amazon EKS Explained: Build, Deploy, and Scal</a></div>
+        <div><a href="spacex-wins-7-2-zoning-vote-for-50-billion-6-gigawatt-colossus-3--3319.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3319. SpaceX wins 7-2 zoning vote for $50 billion, 6-gigawatt &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-amazon-eks-explained-build-deploy-and-scale-kubernetes-a-3321.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3321. Breaking: Amazon EKS Explained: Build, Deploy, and Scale Kubernetes Applications on AWS
+        </a>
+        
+        <a href="industry-news-stapley-stands-down-as-westfield-fc-boss-2899.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2899. Industry News: Stapley stands down as Westfield FC boss
+        </a>
+        
+        <a href="industry-news-reels-and-shorts-blockers-on-android-in-2026-what-a-2411.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2411. Industry News: Reels and Shorts blockers on Android in 2026: what actually works
+        </a>
+        
+        <a href="industry-news-why-united-airlines-bet-on-continental-micronesias--1023.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1023. Industry News: Why United Airlines Bet On Continental Micronesia's Operation Rather Than Closing It Down
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="wall-street-banks-to-win-capital-relief-as-fed-adopts-sweeping-re-3417.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3417. Wall Street banks to win capital relief as Fed adopts sweeping regulations</a></li><li style="margin-bottom:5px;"><a href="tech-report-agentic-ai-is-here-time-for-canadians-to-double-down--3416.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3416. Tech Report: Agentic AI is here. Time for Canadians to double down on digital safety</a></li><li style="margin-bottom:5px;"><a href="why-donald-trumps-overhaul-of-us-capital-rules-is-significant-new-3415.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3415. Why Donald Trump’s overhaul of US capital rules is significant news for banks</a></li><li style="margin-bottom:5px;"><a href="tech-report-house-of-commons-adjourned-for-winter-break-until-jan-3414.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3414. Tech Report: House of Commons adjourned for winter break until January 25</a></li><li style="margin-bottom:5px;"><a href="owners-of-3-ontario-career-colleges-own-bc-school-with-compliance-3413.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3413. Owners of 3 Ontario career colleges own B.C. school with compliance history</a></li><li style="margin-bottom:5px;"><a href="weird-and-wonderful-winnipeg-art-gallerys-fresh-ceo-aims-to-put-t-3412.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3412. ‘Weird and wonderful:’ Winnipeg Art Gallery’s fresh CEO aims to put the city on the map</a></li><li style="margin-bottom:5px;"><a href="anne-carson-to-receive-nobel-prize-in-literature-at-stockholm-cer-3411.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3411. Anne Carson to receive Nobel Prize in Literature at Stockholm ceremony</a></li><li style="margin-bottom:5px;"><a href="the-benefits-system-was-built-for-a-different-era-3410.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3410. The Benefits System Was Built For A Different Era</a></li><li style="margin-bottom:5px;"><a href="can-you-fire-someone-for-getting-divorced-a-2026-ruling-indicates-3409.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3409. ​Can You Fire Someone For Getting Divorced? A 2026 Ruling Indicates Think Twice</a></li><li style="margin-bottom:5px;"><a href="tech-report-the-model-will-changebuild-everything-around-it-3408.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3408. Tech Report: ​The Model Will Change—Build Everything Around It</a></li><li style="margin-bottom:5px;"><a href="your-ai-is-only-as-good-as-whoever-defined-correct-3407.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3407. Your AI Is Only As Good As Whoever Defined &#x27;Correct&#x27;</a></li><li style="margin-bottom:5px;"><a href="your-business-is-profitable-reinvest-diversify-or-spend-3406.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3406. Your Business Is Profitable: Reinvest, Diversify Or Spend?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

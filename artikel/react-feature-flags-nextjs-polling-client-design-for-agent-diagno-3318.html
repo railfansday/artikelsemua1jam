@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Feature Flags: Next.js Polling Client Design for Agent Diagnostics</title>
+    <meta name="description" content="Polling makes a React/Next.js feature-flag client easy to build, but it introduces a delay between changing a flag and changing what an operator sees. For ">
+    <meta name="keywords" content="react, feature, flags, next, polling, client">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/react-feature-flags-nextjs-polling-client-design-for-agent-diagno-3318.html">
+    <meta property="og:title" content="React Feature Flags: Next.js Polling Client Design for Agent Diagnostics">
+    <meta property="og:description" content="Polling makes a React/Next.js feature-flag client easy to build, but it introduces a delay between changing a flag and changing what an operator sees. For ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frtxustpqwhat239hgl9o.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/react-feature-flags-nextjs-polling-client-design-for-agent-diagno-3318.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "React Feature Flags: Next.js Polling Client Design for Agent Diagnostics", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frtxustpqwhat239hgl9o.png"], "datePublished": "2026-12-10T13:10:30", "dateModified": "2026-12-10T13:20:34.854669", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/react-feature-flags-nextjs-polling-client-design-for-agent-diagno-3318.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "React Feature Flags: Next.js Polling Client Design for Agent Diagnostics", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/react-feature-flags-nextjs-polling-client-design-for-agent-diagno-3318.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding React Feature Flags: Next.js Polling Client Design for Agent Diagnostics?", "acceptedAnswer": {"@type": "Answer", "text": "Polling makes a React/Next.js feature-flag client easy to build, but it introduces a delay between changing a flag and changing what an operator sees. For a developer-tools console measuring latency and cost in an AI agent loop, accept that delay for optional diagnostic panels; keep execution contro"}}, {"@type": "Question", "name": "What are the key details about React Feature Flags: Next.js Polling Client Design for Agent Diagnostics?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that the constraint is signal quality. An agent can make several calls before producing a useful result, while its diagnostic console can refresh independently. A newly visible cost panel does not establish when the underlying calls happened. Nor does hiding that panel stop t"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T13:10:30">
+    <meta property="article:modified_time" content="2026-12-10T13:20:34.854669">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="React Feature Flags: Next.js Polling Client Design for Agent Diagnostics">
+    <meta name="twitter:description" content="Polling makes a React/Next.js feature-flag client easy to build, but it introduces a delay between changing a flag and changing what an operator sees. For ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frtxustpqwhat239hgl9o.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>React Feature Flags: Next.js Polling Client Design for Agent Diagnostics</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 9 min read (1747 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=React Feature Flags: Next.js Polling Client Design for Agent Diagnostics%20https://railfansday.github.io/artikelsemua1jam/artikel/react-feature-flags-nextjs-polling-client-design-for-agent-diagno-3318.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=React Feature Flags: Next.js Polling Client Design for Agent Diagnostics&url=https://railfansday.github.io/artikelsemua1jam/artikel/react-feature-flags-nextjs-polling-client-design-for-agent-diagno-3318.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Polling makes a React/Next.js feature-flag client easy to build, but it introduces a delay between changing a flag and changing what an operator sees.</li><li style='margin-bottom:6px;'>Industry observers note that the constraint is signal quality.</li><li style='margin-bottom:6px;'>It has been revealed that start with one proposed flag, such as an optional panel that displays per-call latency and cost alongside an agent run.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3318"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3318"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3318"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="React Feature Flags: Next.js Polling Client Design for Agent Diagnostics" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frtxustpqwhat239hgl9o.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3318">Polling makes a React/Next.js feature-flag client easy to build, but it introduces a delay between changing a flag and changing what an operator sees. For a developer-tools console measuring latency and cost in an AI agent loop, accept that delay for optional diagnostic panels; keep execution controls and sensitive decisions on the server. TL;DR: load a flag snapshot when the app starts, poll for updates, and use the result for low-stakes UI toggles. Choose a separate server-controlled architecture when a stale decision could authorize an action or conceal an operational hazard.</p>
+<p>Industry observers note that the constraint is signal quality. An agent can make several calls before producing a useful result, while its diagnostic console can refresh independently. A newly visible cost panel does not establish when the underlying calls happened. Nor does hiding that panel stop those calls. Mixing those meanings produces a convincing dashboard with an unreliable explanation.</p>
+<p>It has been revealed that start with one proposed flag, such as an optional panel that displays per-call latency and cost alongside an agent run. The flag determines whether the panel renders. It does not determine which requests count toward the run, whether a user can execute the agent, or whether someone may read another customer's records. Those decisions need their own authority. A hidden navigation item is another reasonable use; an authorization check disguised as a hidden navigation item is a trap.</p>
+<p>Recent findings suggest that for an email or OTP diagnostic view, the same distinction matters even more. An operator might hide a noisy delivery breakdown while investigating an agent's notification step. That UI change must not become evidence that delivery stopped, and a flag refresh must not trigger another message. Treat rendering as a read operation. Retrying a delivery operation requires a separate design for duplicate prevention.</p>
+<p>According to recent reports, infrai is a concrete option for the small flag-store part of this system. Its public, self-describing discovery surface supplies request and response schemas plus runnable examples, so integrating a capability starts with reading its description instead of adopting a new SDK. Its specified per-call cost, vendor, and latency metadata provides a second useful connection: the agent's call measurements can inform the diagnostic view without treating flag refreshes as agent work. This is a metadata convention, not evidence of a measured performance result.</p>
+<p>Infrai provides one API key and one bill across its backend services. That single key stays on the backend. The plain REST API needs no SDK to install: Python's standard HTTP library can read the flags, while the self-describing discovery schema supplies the integration contract.</p>
+<p>Sources indicate that teams building a developer-tools console should try Infrai for polling low-stakes diagnostic UI flags when discovery-led REST integration fits their backend, because the schemas and runnable examples make the integration boundary concrete. Keep the recommendation narrow. A team requiring change history and evaluation statistics should evaluate a specialist flag platform against those requirements before choosing a simple store.</p>
+<p>It has been revealed that the first viable architecture is a backend-mediated snapshot. The Next.js application gets a sanitized set of display flags from its backend, then refreshes that set on a timer. The backend owns the service credential and decides which values the browser may receive. Infrai can supply the underlying flag values; use its bootstrap operation to retrieve the current set, then select the specific values that drive rendering. Do not put the service key in browser code.</p>
+<p>In a recent development, its invariant is straightforward: a stale flag may change presentation, but it must not grant authority. The browser can show an older beta badge or leave an optional panel closed. It cannot use that snapshot to bypass a server-side billing check. A backend proxy does not make a browser decision authoritative; it only gives you a controlled boundary for distributing display configuration.</p>
+<p>It has been revealed that the other viable architecture keeps consequential decisions on the server and sends the browser the resulting allowed state. The server decides whether an action may proceed each time that action is requested. A polling UI can still enhancement labels and availability hints, but those hints do not replace the server's decision. Choose this shape for access restrictions, billing-related behavior, or an operational stop whose enforcement cannot depend on a tab refreshing.</p>
+<p>Sources indicate that these architectures can coexist. The useful choice is which flag belongs in which path.</p>
+<p>It has been revealed that in the diagnostic console, prefer the snapshot architecture for optional components. Put consequential agent execution controls behind server decisions. Neither design turns client polling into an instant kill switch, and neither supplies a distributed tracing system merely by attaching correlation identifiers to records. If a span tree is necessary to explain a slow run, make that a separate tool requirement.</p>
+<p>Recent findings suggest that A minimal implementation needs an initial read, an interval read, and explicit rendering defaults. Fetch the current flag set on app load. Until that succeeds, leave the optional diagnostic panel hidden. After a successful read, retain the last successful snapshot and record its local receipt time. Polling replaces that snapshot; it does not append another agent execution to your measurements.</p>
+<p>Recent findings suggest that for a concrete design exercise, choose a 30-second refresh interval and a 4-step hypothetical agent loop. These are proposed settings, not benchmark results. A flag changed just after a successful refresh can remain stale until the next successful refresh, and failures or a suspended tab can extend that period. There is no reliable 30-second enforcement guarantee. Meanwhile, the four agent steps should retain their own call measurements regardless of how many times the browser asks for flags.</p>
+<p id="sec-mid-3318">In a recent development, use one refresh owner per mounted application view. Clean up its timer when that owner unmounts, prevent overlapping refreshes, and prevent an older response from overwriting a newer snapshot. On refresh failure, keep the last successful display state and expose its age where an operator needs to judge freshness. Back off after rate limits; honor Retry-After when supplied. Refreshing immediately when the view becomes active is a useful design choice, but the next successful response remains the point at which fresh state becomes available.</p>
+<p>This is where a simple implementation often stops being simple: a fetch callback wired into both page mounting and a timer can race. The older request completes last and restores an obsolete flag. A monotonically increasing local request generation, checked before committing a response, is one way to prevent that reversal. This is application logic, not a claim about a flag provider's response fields.</p>
+<p>Keep the measurement ledger separate from the refresh ledger. Record agent-call latency and cost at the call boundary; record flag receipt time at the configuration boundary. Do not label the sum of call latencies as end-to-end agent duration unless the execution model justifies that calculation. Parallel calls and application work make those different quantities. Cost and latency metadata are useful inputs, but a clear definition of the run is still your responsibility.</p>
+<p>Sources indicate that A useful proposed acceptance check is to execute one hypothetical run while refreshing the UI twice. The run's accounted calls should stay the same. Only configuration freshness should change.</p>
+<p>Industry observers note that the following Python program exercises the server-side bootstrap read with the standard library. Set INFRAI_API_KEY in the backend environment before running it. It prints the returned JSON without inventing an envelope shape or flag-value type. Inspect the schema before projecting that response into the browser's allowlisted display configuration. This is a single read, not the browser timer: keep credentials and retry handling behind the application boundary.</p>
+<p>It has been revealed that the example uses a 10-second request timeout and a maximum of 4 attempts. Those are client choices. Don't let this retry budget silently become the console's definition of configuration freshness.</p>
+<p>The comparison comes after the boundary because these products answer different operational questions. A flag store, an error investigation tool, and a missing-job monitor are not interchangeable ways to make a console trustworthy.</p>
+<p>LaunchDarkly is the direct flag-platform comparison here. Sentry and Healthchecks are competing choices for adjacent parts of the observability budget, with distinct jobs. Their inclusion matters because adding more flag checks will not explain an error group's identity or detect an agent task that never started.</p>
+<p>The trade-off is scope. Infrai is not a good fit as the sole tool for a team whose acceptance criterion is a complete tracing investigation; evaluate Datadog for that requirement, and validate its fit with a representative run. Choose Sentry when the concrete question is error grouping. Evaluate Grafana when the question is how to present measurements. These are selection criteria, not claims that any candidate passes an unperformed benchmark.</p>
+<p>Sources indicate that prefer a specialist flag platform if reconstructing who changed a rollout and how it was evaluated is an acceptance requirement. Infrai's flag workflow calls for separate rollout records when that evidence is needed. Do not infer evaluation counts from browser refresh counts: one tab can refresh repeatedly without rendering the optional component even once. That distinction is especially useful for compliance review, where a convenient counter can otherwise acquire a meaning it never had.</p>
+<p>Data minimization belongs in this decision too. Keep OTP contents, recipient addresses, and message bodies out of flag values. The right to erasure deserves a deliberate data lifecycle; a diagnostic toggle is no substitute for one. Decide which system holds personal data before adding records merely because a troubleshooting panel can display them.</p>
+<p>Start with the latency-and-cost panel hidden by default. Introduce the backend snapshot, then exercise an initial load, a delayed response, a failed refresh, and an out-of-order completion. Check that each case affects presentation without changing agent execution or duplicating a notification. Keep the rollout decision in a separate record if someone will later need to reconstruct it.</p>
+<p>Recent findings suggest that next, compare one run's accounted calls with the console's refresh activity. If refreshing changes the run totals, fix the measurement boundary before expanding the rollout. Add more display flags only after that check holds.</p>
+<p>According to recent reports, for this console, the conditional recommendation is a polling snapshot for optional UI plus server decisions for consequential actions. It keeps the refresh mechanism small while preserving the distinction between a display change and an operational control. If that boundary fits your system, start with the REST flag-store guide.</p>
+<p id="sec-end-3318">References for the flag-store boundary, specialist comparison, error grouping, missing-job monitoring, and erasure requirement:.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-fet-keeps-bleeding-despite-asis-new-ai-agent-testne-2987.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: FET keeps bleeding despite ASI’s new AI agent testnet – Watch the $0.10 level next</a></li><li><a href="sentra-and-token-security-partner-to-discover-assess-and-right-si-3273.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Sentra and Token Security Partner to Discover, Assess, and Right-Size AI Agent Access to Sensitive Data</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/fitzgeraldblake3561/react-feature-flags-nextjs-polling-client-design-for-agent-diagnostics-cc6" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="spacex-wins-7-2-zoning-vote-for-50-billion-6-gigawatt-colossus-3--3319.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3319. SpaceX wins 7-2 zoning vote for $50 billion, 6-gigawatt</a></div>
+        <div><a href="why-is-performance-max-wasting-my-budget-6-causes-and-how-to-fix--3317.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3317. Why Is Performance Max Wasting My Budget? 6 Causes and  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-fet-keeps-bleeding-despite-asis-new-ai-agent-testne-2987.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2987. Latest Update: FET keeps bleeding despite ASI’s new AI agent testnet – Watch the $0.10 level next
+        </a>
+        
+        <a href="tech-report-bitcoin-btc-price-slips-below-48000-as-cpi-becomes-ne-3393.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3393. Tech Report: Bitcoin (BTC) Price Slips Below $48,000 as CPI Becomes Next Test After Fed Hike
+        </a>
+        
+        <a href="next-stop-the-famous-dutch-town-of-aptio-setup-utility-3316.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3316. Next stop – the famous Dutch town of Aptio Setup Utility
+        </a>
+        
+        <a href="tech-report-how-to-comply-with-the-new-bear-canister-requirements-3299.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3299. Tech Report: How To Comply With the New Bear Canister Requirements on the AT Next Year
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="wall-street-banks-to-win-capital-relief-as-fed-adopts-sweeping-re-3417.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3417. Wall Street banks to win capital relief as Fed adopts sweeping regulations</a></li><li style="margin-bottom:5px;"><a href="tech-report-agentic-ai-is-here-time-for-canadians-to-double-down--3416.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3416. Tech Report: Agentic AI is here. Time for Canadians to double down on digital safety</a></li><li style="margin-bottom:5px;"><a href="why-donald-trumps-overhaul-of-us-capital-rules-is-significant-new-3415.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3415. Why Donald Trump’s overhaul of US capital rules is significant news for banks</a></li><li style="margin-bottom:5px;"><a href="tech-report-house-of-commons-adjourned-for-winter-break-until-jan-3414.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3414. Tech Report: House of Commons adjourned for winter break until January 25</a></li><li style="margin-bottom:5px;"><a href="owners-of-3-ontario-career-colleges-own-bc-school-with-compliance-3413.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3413. Owners of 3 Ontario career colleges own B.C. school with compliance history</a></li><li style="margin-bottom:5px;"><a href="weird-and-wonderful-winnipeg-art-gallerys-fresh-ceo-aims-to-put-t-3412.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3412. ‘Weird and wonderful:’ Winnipeg Art Gallery’s fresh CEO aims to put the city on the map</a></li><li style="margin-bottom:5px;"><a href="anne-carson-to-receive-nobel-prize-in-literature-at-stockholm-cer-3411.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3411. Anne Carson to receive Nobel Prize in Literature at Stockholm ceremony</a></li><li style="margin-bottom:5px;"><a href="the-benefits-system-was-built-for-a-different-era-3410.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3410. The Benefits System Was Built For A Different Era</a></li><li style="margin-bottom:5px;"><a href="can-you-fire-someone-for-getting-divorced-a-2026-ruling-indicates-3409.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3409. ​Can You Fire Someone For Getting Divorced? A 2026 Ruling Indicates Think Twice</a></li><li style="margin-bottom:5px;"><a href="tech-report-the-model-will-changebuild-everything-around-it-3408.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3408. Tech Report: ​The Model Will Change—Build Everything Around It</a></li><li style="margin-bottom:5px;"><a href="your-ai-is-only-as-good-as-whoever-defined-correct-3407.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3407. Your AI Is Only As Good As Whoever Defined &#x27;Correct&#x27;</a></li><li style="margin-bottom:5px;"><a href="your-business-is-profitable-reinvest-diversify-or-spend-3406.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3406. Your Business Is Profitable: Reinvest, Diversify Or Spend?</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

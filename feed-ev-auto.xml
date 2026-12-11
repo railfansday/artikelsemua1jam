@@ -4,8 +4,14 @@
     <title>Portal Berita - EV & Auto</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for EV & Auto.</description>
-    <lastBuildDate>Thu, 10 Dec 2026 13:22:45 -0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 09:01:12 -0000</lastBuildDate>
     
+            <item>
+                <title>Calcium and strontium can improve sodium-ion battery performance</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/calcium-and-strontium-can-improve-sodium-ion-battery-performance-3555.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/calcium-and-strontium-can-improve-sodium-ion-battery-performance-3555.html</guid>
+                <description>Air and moisture sensitivity remains a major challenge for sodium-ion batteries, particularly those based on layered transition metal oxide cathodes. Exposure to atmospheric moisture and carbon dioxide can trigger sodium-proton exchange, water intercalation, and the formation of ...</description>
+            </item>
             <item>
                 <title>Apple Watch Series 12 review: 50 hours of battery, and still £369</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/apple-watch-series-12-review-50-hours-of-battery-and-still-369-3361.html</link>
@@ -89,12 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-renault-master-e-tech-an-early-drive-of-australias-newly-2851.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-renault-master-e-tech-an-early-drive-of-australias-newly-2851.html</guid>
                 <description>Industry observers note that australia has developed something of an obsession with the dual-cab ute. They’re everywhere, ferrying tradespeople, tools and occasionally nothing more than a laptop through our increasingly congested cities. According to recent reports, but for many ...</description>
-            </item>
-            <item>
-                <title>Tech Report: Australia’s first national EV charging roadmap opens for public input</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-australias-first-national-ev-charging-roadmap-opens-f-2850.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-australias-first-national-ev-charging-roadmap-opens-f-2850.html</guid>
-                <description>The Electric Vehicle Council (EVC) is calling on Australians to have their say on the development of the country’s first National EV Charging Roadmap, which will seek to identify the charging infrastructure needed to support the rollout of electric cars across the country. “Austr...</description>
             </item>
 </channel>
 </rss>

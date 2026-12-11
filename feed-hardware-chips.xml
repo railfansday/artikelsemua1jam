@@ -4,8 +4,26 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Thu, 10 Dec 2026 13:22:45 -0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 09:01:12 -0000</lastBuildDate>
     
+            <item>
+                <title>Tech Report: Nvidia, Jensen Huang si scusa con il Congresso e promette nuovi controlli</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-nvidia-jensen-huang-si-scusa-con-il-congresso-e-prome-3505.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-nvidia-jensen-huang-si-scusa-con-il-congresso-e-prome-3505.html</guid>
+                <description>Jensen Huang, amministratore delegato di Nvidia, si è scusato con i legislatori statunitensi per quello che ha definito il suo «scarso giudizio» nell’avere una relazione extraconiugale con Alice Huang, ex dirigente di Megaspeed International sospettata di spionaggio per la Cina. ...</description>
+            </item>
+            <item>
+                <title>Every RTX Spark PC I’ve tested so far has been a laptop – but this mini PC has the edge over all of them</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/every-rtx-spark-pc-ive-tested-so-far-has-been-a-laptop-but-this-m-3481.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/every-rtx-spark-pc-ive-tested-so-far-has-been-a-laptop-but-this-m-3481.html</guid>
+                <description>Putting RTX Spark in a mini PC rather than a laptop makes a lot of sense if you want something that’s static, and can even be hidden away. It’s exceptionally well made, though you won’t find any USB4 or Thunderbolt on it, but more importantly it has a larger cooling system than a...</description>
+            </item>
+            <item>
+                <title>How Risky Is Nvidia Stock Right Now?</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/how-risky-is-nvidia-stock-right-now-3456.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/how-risky-is-nvidia-stock-right-now-3456.html</guid>
+                <description>By Adria Cimino – Dec 11, 2026 at 3:45AM EST. 10 stocks we like better than Nvidia ›. Though Nvidia (NVDA -5.46%) operates in the technology sector, a market that might be considered risky to some degree, this stock was once one of the surest bets. The firm built an artificial in...</description>
+            </item>
             <item>
                 <title>Broadcom (AVGO) Revenue Nearly Doubles to $35.4 Billion as Chip Sales Soar</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/broadcom-avgo-revenue-nearly-doubles-to-354-billion-as-chip-sales-3388.html</link>
@@ -82,24 +100,6 @@ Reviewed by Gary Drevitch. It has been revealed that in the lexicon of Wall Stre
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-prioritized-growth-over-governance-now-its-paying-the-pric-2915.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-prioritized-growth-over-governance-now-its-paying-the-pric-2915.html</guid>
                 <description>Nvidia CEO Jensen Huang turned the 3D graphics chips startup he co-founded in 1993 into the world's most valuable publicly traded company. But from a governance perspective, Nvidia never grew up, and it's now suffering the consequences. It has been revealed that after a bruising ...</description>
-            </item>
-            <item>
-                <title>Industry News: Gaming 2FA Login SMS Provider Handoff Through 2 Contracts (Sender Registration)</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-gaming-2fa-login-sms-provider-handoff-through-2-con-2835.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-gaming-2fa-login-sms-provider-handoff-through-2-con-2835.html</guid>
-                <description>It has been revealed that A gaming support form can reach the right queue and still fail the player: account-recovery staff cannot act until the identity check finishes. For US/EU 2FA login, sender registration and country-specific origination requirements belong in the release s...</description>
-            </item>
-            <item>
-                <title>U.S. prosecutors accuse Chinese executive of working with Megaspeed to divert Nvidia chips to China</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/us-prosecutors-accuse-chinese-executive-of-working-with-megaspeed-2784.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/us-prosecutors-accuse-chinese-executive-of-working-with-megaspeed-2784.html</guid>
-                <description>U.S. prosecutors allege a Chinese executive worked with Megaspeed to divert Nvidia chips to China. Two other defendants were earlier charged with helping Megaspeed smuggle servers from Super Micro Computer.Benjamin Fanjoy/Getty Images. A Chinese electronics executive working on b...</description>
-            </item>
-            <item>
-                <title>Tech Report: DOJ Files Charges Against Individuals Noted to be Engaged in Providing China Access to NVIDIA Chips</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-doj-files-charges-against-individuals-noted-to-be-eng-2751.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-doj-files-charges-against-individuals-noted-to-be-eng-2751.html</guid>
-                <description>The US Department of Justice (DOJ) has charged Shuwei “Sam” Shao with conspiring with Yih-Shyan “Wally” Liaw and Ruei-Tsang “Steven” Chang, alleging the group sought to provide Chinese entities with access to servers with NVIDIA chips in violation of the law. The DOJ reported tha...</description>
             </item>
 </channel>
 </rss>

@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-12T05:19:25.598178",
-  "total_articles": 3600,
+  "generated_at": "2026-12-12T21:46:24.402002",
+  "total_articles": 3685,
   "by_category": {
-    "Business & Policy": 240,
-    "General": 2784,
-    "AI & Tech": 339,
-    "Gadgets": 95,
-    "EV & Auto": 70,
-    "Hardware & Chips": 72
+    "General": 2856,
+    "AI & Tech": 341,
+    "Gadgets": 97,
+    "Hardware & Chips": 75,
+    "Business & Policy": 244,
+    "EV & Auto": 72
   },
   "top_sources": {
-    "Dev": 225,
-    "Co": 202,
+    "Dev": 234,
+    "Co": 214,
     "Prnewswire": 198,
-    "Fool": 167,
-    "Screenrant": 125,
-    "Collider": 94,
+    "Fool": 172,
+    "Screenrant": 134,
+    "Collider": 98,
     "Bnnbloomberg": 88,
-    "Tomshw": 76,
+    "Tomshw": 77,
     "Com": 67,
-    "Variety": 63,
+    "Variety": 65,
     "CNBC": 62,
     "Forbes": 55,
-    "Deadline": 50,
-    "Ilfattoquotidiano": 49,
-    "Tuttomercatoweb": 49
+    "Deadline": 51,
+    "Frenchfootballweekly": 49,
+    "Ilfattoquotidiano": 49
   }
 }

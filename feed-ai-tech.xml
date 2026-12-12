@@ -4,8 +4,20 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Sat, 12 Dec 2026 05:19:25 -0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 21:46:24 -0000</lastBuildDate>
     
+            <item>
+                <title>Keep an AI Coding Agent Working Until the Task Is Done</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/keep-an-ai-coding-agent-working-until-the-task-is-done-3676.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/keep-an-ai-coding-agent-working-until-the-task-is-done-3676.html</guid>
+                <description>Recent findings suggest that you ask for all the tests to pass. The agent fixes two of five, writes a summary and stops. With /goal you set the finish line once, and Atlarix keeps working until it is met. After every turn a separate model checks the work against your condition: m...</description>
+            </item>
+            <item>
+                <title>Google may have paused its work with data labeling startup Mercor</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/google-may-have-paused-its-work-with-data-labeling-startup-mercor-3601.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/google-may-have-paused-its-work-with-data-labeling-startup-mercor-3601.html</guid>
+                <description>Sources indicate that google has reportedly suspended its work with Mercor, an AI data labeling startup that’s spent recent weeks pushing back against accusations of helping Chinese AI companies catch up to their U.S. competitors. According to recent reports, forbes reported that...</description>
+            </item>
             <item>
                 <title>Tech Report: OpenAI ships GPT-6.3 Astra with audio and video input</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-openai-ships-gpt-63-astra-with-audio-and-video-input-3588.html</link>
@@ -83,18 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/gemini-su-chrome-usa-da-solo-le-skill-salvate-come-funziona-3530.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/gemini-su-chrome-usa-da-solo-le-skill-salvate-come-funziona-3530.html</guid>
                 <description>Sources indicate that una skill è un insieme di istruzioni riutilizzabili che spiega a Gemini come fare una certa cosa, sempre allo stesso modo. Finora toccava all’utente richiamarla a mano. Google ha annunciato che le cose cambiano su tre fronti: applicazione automatica, creazio...</description>
-            </item>
-            <item>
-                <title>Latest Update: Casa smart e pulizie automatiche: tre robot Ecovacs in offerta a dicembre</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-casa-smart-e-pulizie-automatiche-tre-robot-ecovacs--3521.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-casa-smart-e-pulizie-automatiche-tre-robot-ecovacs--3521.html</guid>
-                <description>La casa connessa comprende anche dispositivi che automatizzano le attività quotidiane. I robot aspirapolvere più evoluti, per esempio, non si limitano a raccogliere la polvere: lavano i pavimenti, costruiscono mappe degli ambienti e possono affidare alla stazione anche lo svuotam...</description>
-            </item>
-            <item>
-                <title>Euro digitale, dalla ricarica ai pagamenti offline: come funzionerà e cosa cambia per i consumatori</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/euro-digitale-dalla-ricarica-ai-pagamenti-offline-come-funzioner--3518.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/euro-digitale-dalla-ricarica-ai-pagamenti-offline-come-funzioner--3518.html</guid>
-                <description>Industry observers note that L’euro digitale si prepara a entrare nella vita quotidiana dei cittadini europei. Con l’accordo politico raggiunto tra Consiglio e Parlamento Ue, il progetto compie un passo decisivo verso la fase pilota e la futura emissione prevista intorno al 2029....</description>
             </item>
 </channel>
 </rss>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>When Adjacent Date Checks Are Not Enough: An External Cross-Check of 585 Longitudinal Records</title>
+    <meta name="description" content="What happens when a longitudinal dataset contains dates with different levels of precision? In my previous DEV posts, I described how I structured 585 obse">
+    <meta name="keywords" content="adjacent, date, checks, enough, external, cross">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/when-adjacent-date-checks-are-not-enough-an-external-cross-check--3586.html">
+    <meta property="og:title" content="When Adjacent Date Checks Are Not Enough: An External Cross-Check of 585 Longitudinal Records">
+    <meta property="og:description" content="What happens when a longitudinal dataset contains dates with different levels of precision? In my previous DEV posts, I described how I structured 585 obse">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fme25o8i2fwx3x11y492h.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/when-adjacent-date-checks-are-not-enough-an-external-cross-check--3586.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "When Adjacent Date Checks Are Not Enough: An External Cross-Check of 585 Longitudinal Records", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fme25o8i2fwx3x11y492h.png"], "datePublished": "2026-12-12T05:06:15", "dateModified": "2026-12-12T05:17:20.255257", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/when-adjacent-date-checks-are-not-enough-an-external-cross-check--3586.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "When Adjacent Date Checks Are Not Enough: An External Cross-Check of 585 Longitudinal Records", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/when-adjacent-date-checks-are-not-enough-an-external-cross-check--3586.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding When Adjacent Date Checks Are Not Enough: An External Cross-Check of 585 Longitu?", "acceptedAnswer": {"@type": "Answer", "text": "What happens when a longitudinal dataset contains dates with different levels of precision?"}}, {"@type": "Question", "name": "What are the key details about When Adjacent Date Checks Are Not Enough: An External Cross-Check of 585 Longitu?", "acceptedAnswer": {"@type": "Answer", "text": "In my previous DEV posts, I described how I structured 585 observation records from my 12-year personal archive without inventing missing dates."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-12T05:06:15">
+    <meta property="article:modified_time" content="2026-12-12T05:17:20.255257">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="When Adjacent Date Checks Are Not Enough: An External Cross-Check of 585 Longitudinal Records">
+    <meta name="twitter:description" content="What happens when a longitudinal dataset contains dates with different levels of precision? In my previous DEV posts, I described how I structured 585 obse">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fme25o8i2fwx3x11y492h.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>When Adjacent Date Checks Are Not Enough: An External Cross-Check of 585 Longitudinal Records</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 2 min read (379 words, 📖 Standard, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=When Adjacent Date Checks Are Not Enough: An External Cross-Check of 585 Longitudinal Records%20https://railfansday.github.io/artikelsemua1jam/artikel/when-adjacent-date-checks-are-not-enough-an-external-cross-check--3586.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=When Adjacent Date Checks Are Not Enough: An External Cross-Check of 585 Longitudinal Records&url=https://railfansday.github.io/artikelsemua1jam/artikel/when-adjacent-date-checks-are-not-enough-an-external-cross-check--3586.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>What happens when a longitudinal dataset contains dates with different levels of precision?</li><li style='margin-bottom:6px;'>In my previous DEV posts, I described how I structured 585 observation records from my 12-year personal archive without inventing missing dates.</li><li style='margin-bottom:6px;'>This time, a Hugging Face community contributor, nootxlm, examined the public dataset using a separate Python script and shared the code and execution results.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3586"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3586"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3586"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="When Adjacent Date Checks Are Not Enough: An External Cross-Check of 585 Longitudinal Records" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fme25o8i2fwx3x11y492h.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3586">What happens when a longitudinal dataset contains dates with different levels of precision?</p>
+<p>In my previous DEV posts, I described how I structured 585 observation records from my 12-year personal archive without inventing missing dates.</p>
+<p>This time, a Hugging Face community contributor, nootxlm, examined the public dataset using a separate Python script and shared the code and execution results.</p>
+<p>The script uses only the Python standard library and reads a pinned revision of the public CSV.</p>
+<p>Instead of assigning an exact day to an incomplete date, it represents the date using its earliest and latest possible days.</p>
+<p>Industry observers note that these bounds represent uncertainty. They do not replace the original observation date.</p>
+<p>The contributor reported the following results:.</p>
+<p>These are the results reported by the external contributor for the pinned public dataset revision.</p>
+<p>Consider this synthetic sequence:.</p>
+<p>Each neighboring pair may appear compatible because the middle record contains only a year.</p>
+<p>However, the complete sequence cannot be chronologically nondecreasing.</p>
+<p>The contributor's prefix-max check detected the inconsistency at the third record.</p>
+<p>A second synthetic case tested two year-only records:.</p>
+<p id="sec-mid-3586">Both checks correctly accepted this sequence.</p>
+<p>The important distinction is that uncertainty should not automatically be treated as either an error or evidence of chronological consistency.</p>
+<p>I also ran both synthetic cases using the unchanged CS-NRRM™ Validator v2.2.0.</p>
+<p>The results agreed with the expected outcomes.</p>
+<p>This was a reproduction test performed by the creator, not independent external validation of the validator.</p>
+<p>The external contributor's script and my reproduction test should remain clearly distinguished.</p>
+<p>This cross-check provides a concrete example of how another community participant can examine the structural properties of the public dataset using separate code.</p>
+<p>CS-NRRM™ remains a non-medical, non-clinical structural observation framework.</p>
+<p>The public dataset contains 585 demonstration records derived from representative composite images, not the complete private longitudinal archive.</p>
+<p>When working with mixed-precision longitudinal records, how do you detect global chronological inconsistencies without inventing missing date information?</p>
+<p>Are there other structural checks that could improve this approach?</p>
+<p>I would welcome technical feedback and reproducible comparison tests.</p>
+<p>Thank you to nootxlm, a Hugging Face community contributor, for sharing the separate Python implementation, execution results, and synthetic test cases, and for permitting the script to be used or adapted.</p>
+<p id="sec-end-3586">Changhun Shin (신창훈)
+Founder of CS-NRRM™.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="check-please-inside-the-best-dressed-coat-checks-in-new-york-3284.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Check, Please! Inside the Best-Dressed Coat Checks in New York</a></li><li><a href="south-africa-should-ensure-womens-health-clinics-are-not-immigrat-2311.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">South Africa Should Ensure Women’s Health Clinics Are Not Immigration Checks</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/changhunshincsnrrm/when-adjacent-date-checks-are-not-enough-an-external-cross-check-of-585-longitudinal-records-51n7" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="your-snapshot-is-not-a-backup-practical-btrfs-sendreceive-on-linu-3587.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3587. Your Snapshot Is Not a Backup: Practical btrfs send/rec</a></div>
+        <div><a href="freelance-software-developer-engineer-rate-calculator-3585.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3585. Freelance Software Developer &amp; Engineer Rate Calculator &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="check-please-inside-the-best-dressed-coat-checks-in-new-york-3284.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3284. Check, Please! Inside the Best-Dressed Coat Checks in New York
+        </a>
+        
+        <a href="arsenal-handed-brutal-reality-check-as-real-madrid-expose-artetas-3435.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3435. Arsenal handed brutal reality check as Real Madrid expose Arteta’s biggest problem
+        </a>
+        
+        <a href="roboais-neurovia-ai-signs-strategic-partnership-with-cross-point--3389.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3389. Robo.ai's Neurovia AI Signs Strategic Partnership with Cross Point Targeting a US$90 Million Commercial Opportunity in the UAE
+        </a>
+        
+        <a href="test-di-medicina-2026-al-via-gli-esami-del-semestre-filtro-date-e-3333.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3333. Test di Medicina 2026, al via gli esami del semestre filtro: date e nuove regole
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-americans-piles-of-interest-earning-low-risk-investments-3600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3600. Breaking: Americans’ Piles of Interest-Earning Low-Risk Investments: Money-Market Fund and CD Balances</a></li><li style="margin-bottom:5px;"><a href="we-wont-stop-every-attack-australia-under-siege-as-hacks-spread-t-3599.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3599. &quot;We Won&#x27;t Stop Every Attack&quot;: Australia Under Siege As Hacks Spread To Banking, Retail, And Government</a></li><li style="margin-bottom:5px;"><a href="la-fda-aprueba-foundayo-orforglipron-de-lilly-una-pastilla-glp-1--3598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3598. La FDA aprueba Foundayo (orforglipron) de Lilly, una pastilla GLP-1 de una vez al día, para adultos con diabetes tipo 2</a></li><li style="margin-bottom:5px;"><a href="barry-fitzgerald-uranium-explorer-powerhaus-eyes-its-ka-pow-momen-3597.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3597. Barry FitzGerald: Uranium explorer Powerhaus eyes its ka-pow moment</a></li><li style="margin-bottom:5px;"><a href="uk-digital-sovereignty-is-not-the-enemy-of-innovation-3596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3596. UK digital sovereignty is not the enemy of innovation</a></li><li style="margin-bottom:5px;"><a href="melbourne-housing-market-patch-video-december-2026-3595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3595. Melbourne housing market patch [video] | December 2026</a></li><li style="margin-bottom:5px;"><a href="breaking-minority-parti-qubcois-government-survives-confidence-vo-3594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3594. Breaking: Minority Parti Québécois government survives confidence vote as it wraps up session</a></li><li style="margin-bottom:5px;"><a href="dallo-stop-al-superbollo-al-bonus-colonnine-fino-a-1500-euro-tutt-3593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3593. Dallo stop al superbollo al bonus colonnine fino a 1.500 euro: tutte le novità della Manovra per auto e imprese</a></li><li style="margin-bottom:5px;"><a href="aggressione-a-scuola-a-urbania-il-racconto-di-un-compagno-prima-l-3592.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3592. Aggressione a scuola a Urbania, il racconto di un compagno: «Prima la pistola giocattolo in classe, poi i coltelli. Si era fatto i baffetti alla Hitler»</a></li><li style="margin-bottom:5px;"><a href="opennetmeter-o-monitor-de-dados-que-seu-celular-e-iot-precisam-3591.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3591. OpenNetMeter: O monitor de dados que seu celular e IoT precisam</a></li><li style="margin-bottom:5px;"><a href="nginx-security-headers-a-tested-configuration-that-survives-locat-3590.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3590. Nginx security headers: a tested configuration that survives location blocks (2026)</a></li><li style="margin-bottom:5px;"><a href="tech-report-gpt-63-astra-vs-gpt-62-astra-in-codex-cli-pelican-on--3589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3589. Tech Report: GPT-6.3 Astra vs. GPT-6.2 Astra in Codex CLI: Pelican-on-a-Bicycle SVG, Async Race Tests &amp; an AppSec Refusal Gotcha</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

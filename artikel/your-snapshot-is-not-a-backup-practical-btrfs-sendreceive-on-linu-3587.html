@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Snapshot Is Not a Backup: Practical btrfs send/receive on Linux</title>
+    <meta name="description" content="Recent findings suggest that A snapshot is a great rollback point. It is a terrible backup. Recent findings suggest that the blocks in a btrfs snapshot are">
+    <meta name="keywords" content="snapshot, backup, practical, btrfs, send, receive">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/your-snapshot-is-not-a-backup-practical-btrfs-sendreceive-on-linu-3587.html">
+    <meta property="og:title" content="Your Snapshot Is Not a Backup: Practical btrfs send/receive on Linux">
+    <meta property="og:description" content="Recent findings suggest that A snapshot is a great rollback point. It is a terrible backup. Recent findings suggest that the blocks in a btrfs snapshot are">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1597852074816-d933c7d2b988%3Fauto%3Dformat%26fit%3Dcrop%26w%3D1200%26q%3D80">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/your-snapshot-is-not-a-backup-practical-btrfs-sendreceive-on-linu-3587.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Your Snapshot Is Not a Backup: Practical btrfs send/receive on Linux", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1597852074816-d933c7d2b988%3Fauto%3Dformat%26fit%3Dcrop%26w%3D1200%26q%3D80"], "datePublished": "2026-12-12T05:06:15", "dateModified": "2026-12-12T05:17:20.469531", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/your-snapshot-is-not-a-backup-practical-btrfs-sendreceive-on-linu-3587.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Your Snapshot Is Not a Backup: Practical btrfs send/receive on Linux", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/your-snapshot-is-not-a-backup-practical-btrfs-sendreceive-on-linu-3587.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Your Snapshot Is Not a Backup: Practical btrfs send/receive on Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that A snapshot is a great rollback point. It is a terrible backup."}}, {"@type": "Question", "name": "What are the key details about Your Snapshot Is Not a Backup: Practical btrfs send/receive on Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that the blocks in a btrfs snapshot are shared with the live subvolume. That is the whole trick: snapshots are cheap because they do not copy data. It is also the failure mode. If the disk dies, the live subvolume and every snapshot on it die together. If something writes thr"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-12T05:06:15">
+    <meta property="article:modified_time" content="2026-12-12T05:17:20.469531">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your Snapshot Is Not a Backup: Practical btrfs send/receive on Linux">
+    <meta name="twitter:description" content="Recent findings suggest that A snapshot is a great rollback point. It is a terrible backup. Recent findings suggest that the blocks in a btrfs snapshot are">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1597852074816-d933c7d2b988%3Fauto%3Dformat%26fit%3Dcrop%26w%3D1200%26q%3D80">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Your Snapshot Is Not a Backup: Practical btrfs send/receive on Linux</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 9 min read (1840 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Your Snapshot Is Not a Backup: Practical btrfs send/receive on Linux%20https://railfansday.github.io/artikelsemua1jam/artikel/your-snapshot-is-not-a-backup-practical-btrfs-sendreceive-on-linu-3587.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Your Snapshot Is Not a Backup: Practical btrfs send/receive on Linux&url=https://railfansday.github.io/artikelsemua1jam/artikel/your-snapshot-is-not-a-backup-practical-btrfs-sendreceive-on-linu-3587.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that A snapshot is a great rollback point.</li><li style='margin-bottom:6px;'>Recent findings suggest that the blocks in a btrfs snapshot are shared with the live subvolume.</li><li style='margin-bottom:6px;'>What you need is a copy in another failure domain.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3587"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3587"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3587"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Your Snapshot Is Not a Backup: Practical btrfs send/receive on Linux" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1597852074816-d933c7d2b988%3Fauto%3Dformat%26fit%3Dcrop%26w%3D1200%26q%3D80" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3587">Recent findings suggest that A snapshot is a great rollback point. It is a terrible backup.</p>
+<p>Recent findings suggest that the blocks in a btrfs snapshot are shared with the live subvolume. That is the whole trick: snapshots are cheap because they do not copy data. It is also the failure mode. If the disk dies, the live subvolume and every snapshot on it die together. If something writes through the filesystem to the underlying device, the snapshot can be damaged too. The btrfs documentation says it plainly: snapshots do not in themselves make your data any safer.</p>
+<p>What you need is a copy in another failure domain. For btrfs, the native tool for that is btrfs send/receive. It turns a read-only snapshot into a stream of filesystem operations, then replays that stream on another btrfs filesystem. The first transfer is a full copy. Every transfer after that can send only the difference from a snapshot both sides already have.</p>
+<p>Recent findings suggest that this is not rsync with a different accent. rsync walks a directory tree and compares files. btrfs send walks btrfs metadata and emits extent-level operations, including reflinks and holes. It can move a large tree without re-reading unchanged file data. The price is a set of preconditions that are easy to get wrong, and a UUID handshake that decides whether your "incremental" backup is actually incremental.</p>
+<p>Here is how it works, how to lab it safely, and how to run it without discovering the sharp edges at 3 a.m.</p>
+<p>According to recent reports, btrfs send takes a read-only snapshot and writes a stream of encoded commands to stdout. The commands describe changes: create a subvolume, write file data, clone an extent, truncate a file, set permissions, set timestamps, set xattrs, rename, unlink. btrfs receive consumes that stream and reconstructs a subvolume.</p>
+<p>It has been revealed that the stream is portable. You can write it to a file, pipe it over SSH, or feed it to btrfs receive --dump to inspect it without touching a filesystem.</p>
+<p>Recent findings suggest that every command in the stream is protected by a CRC32C checksum, with an initial value of 0 and no final inversion. That catches a flipped bit or a damaged command in transit. It does not authenticate the sender. CRC32C is error detection, not cryptography. If the stream crosses an untrusted network, put it inside SSH, WireGuard, or an encrypted archive.</p>
+<p>There are two protocol versions in current btrfs-progs:.</p>
+<p>Industry observers note that if your source files are compressed on disk, --compressed-data tells send to pass the compressed extents through instead of decompressing them. A receiver with the BTRFS_IOC_ENCODED_WRITE ioctl (Linux 6.0+) can write them directly; an older receiver falls back to decompressing and writing normally. --compressed-data implies protocol 2 if you did not set --proto yourself.</p>
+<p>One warning before the commands: a received subvolume is not a byte-for-byte clone of the source filesystem. The documentation is explicit that inode numbers and subvolume UUIDs can differ. The file contents, directory structure, permissions, ownership, timestamps, and xattrs are replicated, but do not build an application that depends on inode numbers surviving the trip.</p>
+<p>This is the part that makes incremental send/receive work, and the part most scripts get wrong.</p>
+<p>Every btrfs subvolume has a UUID. When btrfs receive finishes a stream, it stores the source snapshot's UUID in a field called Received UUID on the upcoming subvolume. That field is the destination's memory of where the subvolume came from.</p>
+<p>In a recent development, the stream carries the parent snapshot's UUID and transaction ID. On the receiving side, btrfs receive looks for a local subvolume whose Received UUID matches that parent UUID. If it cannot find one, it falls back to searching by the subvolume's own UUID. If both searches fail, you get this exact error:.</p>
+<p>The parent is matched by UUID, not by path and not by name. That is why you can rename a received snapshot and still use it as a parent, and why copying a directory with cp -a will never produce a valid parent. cp creates latest inodes and new metadata; it does not preserve the btrfs subvolume identity.</p>
+<p>According to recent reports, the parent also has to be in the same state on both sides. This is why all snapshots involved in a send must be read-only, and why a read-only mount is not sufficient. The send command needs the subvolume's read-only flag set, not just a mount option. You also cannot flip the flag while a send that uses the snapshot is running.</p>
+<p>If you receive a snapshot and later change it back to read-write, btrfs requires a forced property change and resets the Received UUID. At that point the destination no longer identifies itself as a copy of the source, and the next incremental send will fail or fall back to a full transfer. Do not treat received snapshots as working directories.</p>
+<p>It has been revealed that you do not need two machines to see the mechanics. Two loopback images on a disposable VM are enough. Run this as root; it creates and mounts filesystems, so do not paste it into a production shell without reading it.</p>
+<p>In a recent development, at this point /mnt/btrfs-dst/data-2026-12-12T0500Z exists and is read-only. Now change one megabyte and take a second snapshot:.</p>
+<p>The first stream is roughly the size of the 128 MiB file plus metadata. The second should be roughly the 1 MiB you changed plus metadata. If the second stream is the same size as the first, the parent was not used, or the changed data was larger than you think.</p>
+<p>You can inspect the stream without writing anything:.</p>
+<p>That prints one operation per line, in key=value form, and validates the stream. If you only want to see the metadata difference, send with --no-data:.</p>
+<p>Sources indicate that the --no-data stream is not usable for a real transfer. It is a diff view: faster, smaller, and useful for debugging why an incremental is bigger than you expected.</p>
+<p>Finally, verify the identity handshake:.</p>
+<p>In a recent development, on the destination, Received UUID should equal the source snapshot's UUID. The destination should also be read-only. You can check the flag directly:.</p>
+<p>The hard part in production is not btrfs send. It is choosing a parent that actually exists on the destination. If you always pass the previous local snapshot and the previous transfer failed, the receiver has no matching parent and the run dies.</p>
+<p id="sec-mid-3587">Recent findings suggest that this script keeps the decision honest. It snapshots first, asks the destination which names it has, picks the newest local snapshot that is also present remotely, and only then sends. If there is no common parent, it falls back to a full send instead of failing.</p>
+<p>A few details are load-bearing:.</p>
+<p>Run it from cron with a lock so two runs cannot overlap:.</p>
+<p>Prune the destination separately, and dry-run the list first:.</p>
+<p>If that list is what you expect, delete it:.</p>
+<p>It has been revealed that keep at least one snapshot on the destination that also exists on the source, or the next run will fall back to a full send. That is not data loss; it is just a bad night for your bandwidth budget.</p>
+<p>A zero exit status means the stream was consumed. It does not prove the destination is the snapshot you think it is. Compare the UUIDs:.</p>
+<p>Sources indicate that the awk patterns are deliberately narrow. UUID: also appears inside Parent UUID: and Received UUID:, so a loose match gives you the wrong field. On the destination, the Received UUID value is the source snapshot's UUID, and that is exactly what the next incremental send will look for.</p>
+<p>Then check the read-only flag on both ends:.</p>
+<p>If either prints ro=false, stop. A writable received snapshot is not a valid incremental parent, and someone or something is treating your backup as a working copy.</p>
+<p>Sources indicate that 1. "cannot find parent subvolume".</p>
+<p>The destination does not have the parent, has it under a different UUID, or has a subvolume with the same name but a different history. Names are not enough. Restore or retain the actual parent, or run a full send. If you copied the destination with cp -a, start over with btrfs receive.</p>
+<p>Sources indicate that 2. "receiving subvolume already exists".</p>
+<p>According to recent reports, A previous receive failed after creating the destination subvolume, or you reused a name. Inspect it, then delete the partial subvolume with btrfs subvolume delete and receive again. Do not try to receive on top of it.</p>
+<p>3. "previously received subvolume has been changed".</p>
+<p>Someone wrote to the received snapshot. The receive path is not a staging directory. If you must make a received subvolume writable, expect the Received UUID to be reset and the incremental chain to break. The next run should be a full send, not a clever workaround.</p>
+<p>4. The destination is not mounted at the top level.</p>
+<p>It has been revealed that the receive man page lists this as a failure case: the default subvolume changed, or you did not mount the filesystem at the toplevel subvolume. Mount the btrfs top level (subvolid=5) at the receive root, or use -m to point receive at the right mount. Receiving into an arbitrary subvolume mount is a common way to get confusing path errors.</p>
+<p>According to recent reports, 5. Nested subvolumes are missing.</p>
+<p>A snapshot is a barrier. If /mnt/data/home contains another subvolume, the snapshot gets an empty stub with inode number 2, not the nested subvolume's contents. The empty subvolume is not sent, and receive will not create it. Snapshot and send each subvolume separately, or flatten the layout.</p>
+<p>Industry observers note that 6. The stream is not encrypted or authenticated.</p>
+<p>Sources indicate that CRC32C catches corruption, not tampering. Use SSH for transport. Do not feed btrfs receive a stream from an untrusted source: the receive man page warns that a crafted stream can create reflinks to arbitrary files in the destination filesystem. That is a real local disclosure risk, not a theoretical one.</p>
+<p>Sources indicate that 7. The snapshot is still on the same disk.</p>
+<p>This is the major one. A send/receive job that writes to another directory on the same filesystem is not a backup. It is a more complicated snapshot. Put the destination on another device, another machine, or another site. Then restore a file from it before you trust it.</p>
+<p>According to recent reports, it is the right tool when both ends are btrfs, you want block-efficient incremental replication, and you can keep read-only snapshots on both sides. It is the wrong tool when:.</p>
+<p>Snapshots are for rollback. Send/receive is for replication. A backup is the copy you have actually restored from, on a different failure domain.</p>
+<p id="sec-end-3587">If you remember only three things: keep the parent snapshot on both sides, verify the Received UUID instead of trusting the exit code, and never let the only copy of the snapshot live on the disk you are trying to survive.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="anne-carson-to-receive-nobel-prize-in-literature-at-stockholm-cer-3411.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Anne Carson to receive Nobel Prize in Literature at Stockholm ceremony</a></li><li><a href="rebecca-miller-to-receive-the-hunter-award-for-career-achievement-2942.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Rebecca Miller to Receive the Hunter Award for Career Achievement at 2027 WGA Awards</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/lyraalishaikh/your-snapshot-is-not-a-backup-practical-btrfs-sendreceive-on-linux-2o82" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-openai-ships-gpt-63-astra-with-audio-and-video-input-3588.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3588. Tech Report: OpenAI ships GPT-6.3 Astra with audio and </a></div>
+        <div><a href="when-adjacent-date-checks-are-not-enough-an-external-cross-check--3586.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3586. When Adjacent Date Checks Are Not Enough: An External C &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="anne-carson-to-receive-nobel-prize-in-literature-at-stockholm-cer-3411.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3411. Anne Carson to receive Nobel Prize in Literature at Stockholm ceremony
+        </a>
+        
+        <a href="apple-macintosh-plus-del-1986-avvia-linux-con-desktop-da-2-floppy-3336.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3336. Apple Macintosh Plus del 1986 avvia Linux con desktop da 2 floppy
+        </a>
+        
+        <a href="uniqlos-cashmere-blend-thermal-top-is-the-stylish-and-practical-w-3287.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3287. Uniqlo’s Cashmere-Blend Thermal Top Is the Stylish and Practical Winter Layer You Need
+        </a>
+        
+        <a href="rebecca-miller-to-receive-the-hunter-award-for-career-achievement-2942.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2942. Rebecca Miller to Receive the Hunter Award for Career Achievement at 2027 WGA Awards
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-americans-piles-of-interest-earning-low-risk-investments-3600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3600. Breaking: Americans’ Piles of Interest-Earning Low-Risk Investments: Money-Market Fund and CD Balances</a></li><li style="margin-bottom:5px;"><a href="we-wont-stop-every-attack-australia-under-siege-as-hacks-spread-t-3599.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3599. &quot;We Won&#x27;t Stop Every Attack&quot;: Australia Under Siege As Hacks Spread To Banking, Retail, And Government</a></li><li style="margin-bottom:5px;"><a href="la-fda-aprueba-foundayo-orforglipron-de-lilly-una-pastilla-glp-1--3598.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3598. La FDA aprueba Foundayo (orforglipron) de Lilly, una pastilla GLP-1 de una vez al día, para adultos con diabetes tipo 2</a></li><li style="margin-bottom:5px;"><a href="barry-fitzgerald-uranium-explorer-powerhaus-eyes-its-ka-pow-momen-3597.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3597. Barry FitzGerald: Uranium explorer Powerhaus eyes its ka-pow moment</a></li><li style="margin-bottom:5px;"><a href="uk-digital-sovereignty-is-not-the-enemy-of-innovation-3596.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3596. UK digital sovereignty is not the enemy of innovation</a></li><li style="margin-bottom:5px;"><a href="melbourne-housing-market-patch-video-december-2026-3595.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3595. Melbourne housing market patch [video] | December 2026</a></li><li style="margin-bottom:5px;"><a href="breaking-minority-parti-qubcois-government-survives-confidence-vo-3594.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3594. Breaking: Minority Parti Québécois government survives confidence vote as it wraps up session</a></li><li style="margin-bottom:5px;"><a href="dallo-stop-al-superbollo-al-bonus-colonnine-fino-a-1500-euro-tutt-3593.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3593. Dallo stop al superbollo al bonus colonnine fino a 1.500 euro: tutte le novità della Manovra per auto e imprese</a></li><li style="margin-bottom:5px;"><a href="aggressione-a-scuola-a-urbania-il-racconto-di-un-compagno-prima-l-3592.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3592. Aggressione a scuola a Urbania, il racconto di un compagno: «Prima la pistola giocattolo in classe, poi i coltelli. Si era fatto i baffetti alla Hitler»</a></li><li style="margin-bottom:5px;"><a href="opennetmeter-o-monitor-de-dados-que-seu-celular-e-iot-precisam-3591.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3591. OpenNetMeter: O monitor de dados que seu celular e IoT precisam</a></li><li style="margin-bottom:5px;"><a href="nginx-security-headers-a-tested-configuration-that-survives-locat-3590.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3590. Nginx security headers: a tested configuration that survives location blocks (2026)</a></li><li style="margin-bottom:5px;"><a href="tech-report-gpt-63-astra-vs-gpt-62-astra-in-codex-cli-pelican-on--3589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3589. Tech Report: GPT-6.3 Astra vs. GPT-6.2 Astra in Codex CLI: Pelican-on-a-Bicycle SVG, Async Race Tests &amp; an AppSec Refusal Gotcha</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

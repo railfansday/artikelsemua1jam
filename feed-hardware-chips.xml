@@ -4,8 +4,14 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Sat, 12 Dec 2026 21:46:24 -0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 12:00:07 -0000</lastBuildDate>
     
+            <item>
+                <title>Here Are My 2 Scenarios for Nvidia’s Stock Price by the End of 2027.</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/here-are-my-2-scenarios-for-nvidias-stock-price-by-the-end-of-202-3727.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/here-are-my-2-scenarios-for-nvidias-stock-price-by-the-end-of-202-3727.html</guid>
+                <description>By Adria Cimino – Dec 13, 2026 at 6:10AM EST. 10 stocks we like better than Nvidia ›. In recent years, Nvidia's (NVDA +1.56%) stock price has had one main direction: upward. Investors rushed to get in on the company because of its leadership in artificial intelligence (AI), an ar...</description>
+            </item>
             <item>
                 <title>Zinc: An OCaml Bytecode CPU on FPGA</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/zinc-an-ocaml-bytecode-cpu-on-fpga-3643.html</link>
@@ -89,12 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-what-you-can-build-in-24-hours-with-small-language-mo-3061.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-what-you-can-build-in-24-hours-with-small-language-mo-3061.html</guid>
                 <description>Sources indicate that dharma was one of the startups Lenovo and NVIDIA selected for their hackathon. There, we trained two models, quantized two, served four at once and let two of them keep learning overnight, all on one ThinkStation PGX. This is the architecture, the training r...</description>
-            </item>
-            <item>
-                <title>Sandisk's 12% drop and the earlier memory-chip busts of 2001, 2008, and 2019</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/sandisks-12-drop-and-the-earlier-memory-chip-busts-of-2001-2008-a-3007.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/sandisks-12-drop-and-the-earlier-memory-chip-busts-of-2001-2008-a-3007.html</guid>
-                <description>Memory makers have faced sharp reversals when supply outran demand, from the 2001 slump to the 2008 NAND glut and Micron's 2019 slowdown. Recent findings suggest that sandisk shares fell 12% on Dec. 7 as companies behind the AI build-out sold off, with Bloom Energy down 9% and Ve...</description>
             </item>
 </channel>
 </rss>

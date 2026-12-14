@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)</title>
+    <meta name="description" content="You click &quot;Push&quot; in your editor, or a CI job runs git fetch, and instead of working it prints:. Industry observers note that the top answer on most forums ">
+    <meta name="keywords" content="explained, askpass, errors">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/sshaskpass-explained-fix-ssh-askpass-errors-2026-3844.html">
+    <meta property="og:title" content="SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)">
+    <meta property="og:description" content="You click &quot;Push&quot; in your editor, or a CI job runs git fetch, and instead of working it prints:. Industry observers note that the top answer on most forums ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fnmucic7nwr0nccpwbuja.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/sshaskpass-explained-fix-ssh-askpass-errors-2026-3844.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fnmucic7nwr0nccpwbuja.png"], "datePublished": "2026-12-14T03:20:59", "dateModified": "2026-12-14T03:29:41.471739", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/sshaskpass-explained-fix-ssh-askpass-errors-2026-3844.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/sshaskpass-explained-fix-ssh-askpass-errors-2026-3844.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)?", "acceptedAnswer": {"@type": "Answer", "text": "You click \"Push\" in your editor, or a CI job runs git fetch, and instead of working it prints:."}}, {"@type": "Question", "name": "What are the key details about SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that the top answer on most forums is \"install ssh-askpass\". Sometimes that's right. Often it's the wrong fix, because the real question is why ssh wanted to ask you something in the first place, and which question it was. This guide explains when OpenSSH calls an SSH askpass"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-14T03:20:59">
+    <meta property="article:modified_time" content="2026-12-14T03:29:41.471739">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)">
+    <meta name="twitter:description" content="You click &quot;Push&quot; in your editor, or a CI job runs git fetch, and instead of working it prints:. Industry observers note that the top answer on most forums ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fnmucic7nwr0nccpwbuja.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 14 Dec 2026 &bull; ⏱️ 10 min read (1980 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)%20https://railfansday.github.io/artikelsemua1jam/artikel/sshaskpass-explained-fix-ssh-askpass-errors-2026-3844.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)&url=https://railfansday.github.io/artikelsemua1jam/artikel/sshaskpass-explained-fix-ssh-askpass-errors-2026-3844.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>You click "Push" in your editor, or a CI job runs git fetch, and instead of working it prints:.</li><li style='margin-bottom:6px;'>Industry observers note that the top answer on most forums is "install ssh-askpass".</li><li style='margin-bottom:6px;'>We reproduced every case below on Ubuntu 24.04 with OpenSSH 9.6, using a throwaway sshd on a test port, a passphrase-protected test key, and a small askpass script that logs exactly what ssh hands it.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3844"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3844"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3844"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fnmucic7nwr0nccpwbuja.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3844">You click "Push" in your editor, or a CI job runs git fetch, and instead of working it prints:.</p>
+<p>Industry observers note that the top answer on most forums is "install ssh-askpass". Sometimes that's right. Often it's the wrong fix, because the real question is why ssh wanted to ask you something in the first place, and which question it was. This guide explains when OpenSSH calls an SSH askpass program, what each variant of the error means, and how to fix it on a desktop, inside an IDE and in a pipeline where nobody can answer a prompt.</p>
+<p>We reproduced every case below on Ubuntu 24.04 with OpenSSH 9.6, using a throwaway sshd on a test port, a passphrase-protected test key, and a small askpass script that logs exactly what ssh hands it. The error lines are copied from those runs.</p>
+<p>SSH_ASKPASS is an environment variable that names a program ssh can run to ask you for something when it can't use a terminal. The program gets the prompt text as its first argument, highlights a dialog, and prints your answer on stdout. ssh reads that answer as if you had typed it.</p>
+<p>The ssh(1) man page gives the rule: if ssh needs a passphrase, it reads it from the current terminal when it was run from one. If it has no terminal, but DISPLAY and SSH_ASKPASS are set, it runs the askpass program. When SSH_ASKPASS isn't set, ssh falls back to a path compiled into the binary. On Ubuntu 24.04 that path is /usr/bin/ssh-askpass, which is why the error names it even if you never configured anything.</p>
+<p>So three things have to line up for the error to appear:.</p>
+<p>In our lab, with no terminal and DISPLAY=:0 but no askpass installed, ssh printed exactly this and failed:.</p>
+<p>Sources indicate that with the same setup but DISPLAY unset, the askpass line disappeared. ssh still failed with Permission denied (publickey), because it still couldn't get the passphrase, it just stopped trying to open a window. That's the key point: the askpass error is a symptom. Removing it doesn't log you in.</p>
+<p>The line after the askpass error tells you what ssh was trying to ask. These are the two we reproduced, plus the password case:.</p>
+<p>Our logging askpass script demonstrated the exact prompt strings ssh passes as the first argument:.</p>
+<p>To see the full exchange yourself, run the failing command with ssh -v (for Git, GIT_SSH_COMMAND="ssh -v" git fetch) and read the lines just before the askpass error. If you see Server accepts key followed by the passphrase attempt, it's a key problem. If the debug output stops right after the server's host key is printed, it's a known_hosts problem.</p>
+<p>Pick the fix that matches the prompt and the environment, not the error text.</p>
+<p>If the prompt was a key passphrase, the cleanest fix is to unlock the key once per login in a terminal, so later ssh runs (including the ones your IDE starts) get it from the agent and never need to ask:.</p>
+<p>Your IDE has to see the same agent, which means it needs the same SSH_AUTH_SOCK. GUI apps only inherit it if your desktop session started the agent or exported that variable; if you're unsure, launch the editor from a terminal where ssh-add -l lists your key. Our ssh-agent guide covers starting the agent automatically on Linux, macOS and Windows, and our post on why a passphrase-protected key won't authenticate covers caching passphrases in OS keychains.</p>
+<p>If you actually want a dialog, install one. On Ubuntu and Debian, each of these packages registers itself as /usr/bin/ssh-askpass through patch-alternatives (priority in brackets, from the 24.04 packages):.</p>
+<p>The highest priority wins when several are installed. update-alternatives --display ssh-askpass shows which one /usr/bin/ssh-askpass points to. Other distributions compile in different default paths; error reports show /usr/libexec/openssh/ssh-askpass on Fedora-family systems and /usr/lib/ssh/ssh-askpass on Arch, so install whatever askpass package your distribution offers for that path, or point SSH_ASKPASS at the program you have.</p>
+<p>If the second line was Host key verification failed., an askpass dialog would only let you click "yes" on a fingerprint you probably wouldn't check. Connect once from a terminal and compare the fingerprint with the one your provider publishes, then let the IDE use the populated known_hosts. Our guide to SSH host key verification explains what that fingerprint protects you from.</p>
+<p>It has been revealed that A CI runner has no terminal and nobody to click a dialog, so askpass can never succeed there. The error usually indicates up when the image sets DISPLAY for an unrelated reason, for example a virtual X server for browser tests. ssh sees DISPLAY and goes looking for a window.</p>
+<p>Make the job fail fast and clearly instead:.</p>
+<p>It has been revealed that either one is enough to stop the askpass attempt. In our lab both SSH_ASKPASS_REQUIRE=never and -o BatchMode=yes (with DISPLAY=:0 still set) removed the askpass line and left a plain Permission denied (publickey). ssh_config(5) describes BatchMode yes as disabling user interaction such as password prompts and host key confirmation, which is what you want in a job. unset DISPLAY works too, but it can break the tests that needed it.</p>
+<p>Then fix the actual cause, which is that the job needed an answer it can't get:.</p>
+<p id="sec-mid-3844">If the job then fails with Permission denied (publickey), it's a key problem, not an askpass problem; our Permission denied (publickey) guide walks through it.</p>
+<p>Industry observers note that openSSH 8.4 added SSH_ASKPASS_REQUIRE to control askpass use more precisely. The man page defines three values:.</p>
+<p>In a recent development, the detail that trips people up is prefer. In the 9.6 source (readpass.c), prefer only switches to askpass when askpass is already allowed, and that still means DISPLAY must be set and non-empty. Our runs agreed: prefer with no DISPLAY never called the script, and prefer with DISPLAY=:0 did. Only force skips the DISPLAY check.</p>
+<p>Sources indicate that wayland changes this in newer releases. OpenSSH 9.8 release notes say the presence of WAYLAND_DISPLAY now enables SSH_ASKPASS the same way DISPLAY does. On 9.6, which Ubuntu 24.04 ships, a session with only WAYLAND_DISPLAY set didn't call askpass in our test. If your desktop runs without XWayland and you're on an older OpenSSH, that's why askpass seems to do nothing.</p>
+<p>Yes, and it works: with SSH_ASKPASS_REQUIRE=force, our test script answered the passphrase prompt and the command ran with no terminal at all.</p>
+<p>Be careful with what the script contains. A script that echoes a hard-coded passphrase turns an encrypted key into a key with a plaintext password sitting next to it, which is worse than an honest passphrase-less deploy key with tight restrictions. If you do this, have the script fetch the secret from a password manager or secret store at run time, keep it readable only by you, and prefer ssh-agent where you can.</p>
+<p>Sources indicate that git has its own variable for this. gitcredentials(7) states Git asks for usernames and passwords through GIT_ASKPASS first, then the core.askPass setting, then SSH_ASKPASS, and only then the terminal. That order applies to Git's own credential prompts (HTTPS remotes). For SSH remotes, the passphrase prompt comes from ssh itself and follows the ssh rules above.</p>
+<p>ssh-add -c adds a key that requires confirmation every time it's used. ssh-add(1) indicates the confirmation is done by ssh-askpass, and success is signalled by the askpass program's exit status, not by text you type.</p>
+<p>The catch is that the agent runs the askpass program, not ssh and not ssh-add. It uses the SSH_ASKPASS and DISPLAY values from its own environment, the one it had when it started. In our lab we started an agent without SSH_ASKPASS or DISPLAY, added the key with ssh-add -c (which succeeded and printed The user must confirm each use of the key), and the next login failed:.</p>
+<p>When we started the agent with an askpass program that approved, the login worked, and the script received this prompt with SSH_ASKPASS_PROMPT=confirm set:.</p>
+<p>An askpass that exited with status 1 (the user clicking "Deny") produced the same agent refused operation as the missing program. So if you use confirm-on-use keys, which is a good habit for your most sensitive key, make sure whatever starts your agent at login has a working askpass and DISPLAY in its environment. Restarting your shell doesn't change an agent that's already running.</p>
+<p>It's a warning, not an error. ksshaskpass, KDE's askpass program, tries to recognise the prompt so it can store and reuse the answer in KWallet under a sensible name, like the key path or user@host. The source keeps a list of known prompts from OpenSSH and Git (Enter passphrase for key '...', user@host's password:, Username for '...' and so on). When a prompt matches none of them, it logs Unable to parse phrase and reveals the dialog anyway, just without a name to remember the answer under.</p>
+<p>You'll see it when a script calls ksshaskpass with a custom prompt, or when a tool's prompt text changes and the installed version doesn't know it yet. A KDE bug report from 2024, for example, covered ssh-keygen's Enter passphrase (empty for no passphrase): prompt, which the current source now recognises. The practical effects:.</p>
+<p>If logins actually fail, the warning isn't the cause; look at the line ssh prints next.</p>
+<p>Industry observers note that termique is a free, native ssh manager we build, with end-to-end encrypted credentials. It doesn't change how OpenSSH, Git or your IDE handle askpass, so everything above still applies to the ssh you run from a terminal, a pipeline or an editor.</p>
+<p>Sources indicate that for sessions you open in termique, the passphrase question is handled inside the app. When a stored key is passphrase-protected, termique asks in its own Enter passphrase prompt, and Remember this passphrase stores it encrypted together with the key, so it doesn't ask again. Keys and their passphrases sync across macOS, Windows, Linux and iOS as end-to-end encrypted ciphertext, while hosts and groups sync as plaintext metadata. The download page has every platform.</p>
+<p>Sources indicate that it names a program ssh, ssh-add and ssh-agent can run to ask for a passphrase, a password or a confirmation when there's no terminal. The program receives the prompt as its first argument and prints the answer on stdout. ssh only uses it when it has no terminal and DISPLAY is set, unless SSH_ASKPASS_REQUIRE=force.</p>
+<p>sudo apt install ssh-askpass-gnome on GNOME, or sudo apt install ksshaskpass on KDE. ssh-askpass is the plain X11 version. Each one registers as /usr/bin/ssh-askpass. Before installing, check whether you actually want a dialog: loading the key into ssh-agent often removes the need for one.</p>
+<p>Set SSH_ASKPASS_REQUIRE=never, or run ssh with -o BatchMode=yes. Both stop ssh from trying to open an askpass program. In scripts and CI, BatchMode=yes is the better choice because it also stops ssh from waiting on host key questions.</p>
+<p>It has been revealed that git started ssh without a terminal, DISPLAY was set, and ssh needed to ask something: usually the passphrase for your key, or confirmation of an unknown host key. Look at the line after the error. Load the key into ssh-agent, or accept the host key once from a terminal, and the prompt goes away.</p>
+<p>It has been revealed that from OpenSSH 9.8, WAYLAND_DISPLAY enables askpass the same way DISPLAY does. On older versions, such as 9.6 on Ubuntu 24.04, ssh only checks DISPLAY; desktops that run XWayland usually set DISPLAY too, but if yours doesn't, set SSH_ASKPASS_REQUIRE=force.</p>
+<p id="sec-end-3844">The askpass error only means ssh had a question and no way to ask it. The line after it tells you the question: a key passphrase, a host key, or a password. Answer that question ahead of time (an agent, a populated known_hosts, a scoped deploy key), and use BatchMode=yes or SSH_ASKPASS_REQUIRE=never wherever nobody is around to answer. Install an askpass program only when you actually want a dialog.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="percy-jackson-tv-shows-surprise-connection-to-original-films-expl-3819.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Percy Jackson TV Show&#x27;s Surprise Connection To Original Films Explained By Walker Scobell</a></li><li><a href="percy-jackson-season-3-ending-explained-what-it-means-for-season--3459.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">‘Percy Jackson’ season 3 ending explained: What it means for season 4 and how it sets up ‘The Battle of the Labyrinth’</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/masitings/sshaskpass-explained-fix-ssh-askpass-errors-2026-2g09" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-review-what-antigravity-claude-code-or-codex-changed--3845.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3845. Tech Report: Review what Antigravity, Claude Code or Co</a></div>
+        <div><a href="industry-news-never-double-post-the-postgresql-claim-and-verify-s-3843.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3843. Industry News: Never double-post: the PostgreSQL claim- &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="part-7-problem-details-errors-a-model-can-read-and-act-on-3846.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3846. Part 7: Problem Details: errors a model can read and act on
+        </a>
+        
+        <a href="percy-jackson-tv-shows-surprise-connection-to-original-films-expl-3819.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3819. Percy Jackson TV Show's Surprise Connection To Original Films Explained By Walker Scobell
+        </a>
+        
+        <a href="philippine-ev-bus-manufacturer-wants-to-fix-local-public-transpor-3747.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3747. Philippine EV Bus Manufacturer Wants to Fix Local Public Transportation
+        </a>
+        
+        <a href="could-liverpool-signing-monacos-lamine-camara-in-january-transfer-3570.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3570. Could Liverpool signing Monaco's Lamine Camara in January transfer window fix Andoni Iraola's Dominik Szoboszlai problem?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="the-treasury-market-last-week-t-bills-notes-and-bonds-3855.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3855. The Treasury Market Last Week: T-Bills, Notes, and Bonds</a></li><li style="margin-bottom:5px;"><a href="2026-ash-iaso-bio-presented-first-clinical-data-of-iaso208-a-cd20-3854.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3854. 2026 ASH | IASO Bio Presented First Clinical Data of IASO208, a CD20-Targeted In Vivo CAR-T Cell Therapy</a></li><li style="margin-bottom:5px;"><a href="is-this-vanguard-etf-the-ultimate-buy-and-forget-investment-3853.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3853. Is this Vanguard ETF the ultimate buy-and-forget investment?</a></li><li style="margin-bottom:5px;"><a href="coreweave-exits-the-nasdaq-100-after-six-months-as-anthropic-fast-3852.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3852. CoreWeave exits the Nasdaq 100 after six months as Anthropic fast-tracks in: what changes</a></li><li style="margin-bottom:5px;"><a href="cyber-warfare-as-ai-attacks-hit-business-every-six-minutes-3851.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3851. Cyber warfare as AI attacks hit business every six minutes</a></li><li style="margin-bottom:5px;"><a href="lunch-wrap-asx-slips-as-woolies-cops-180m-cyber-attack-sales-hit-3850.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3850. Lunch Wrap: ASX slips as Woolies cops $180m cyber attack sales hit</a></li><li style="margin-bottom:5px;"><a href="carney-in-miami-for-g20-summit-hosted-by-trump-pushes-for-ai-safe-3849.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3849. Carney in Miami for G20 summit hosted by Trump; pushes for AI safeguards</a></li><li style="margin-bottom:5px;"><a href="mutual-bank-confidence-plunges-despite-strong-year-of-lending-gro-3848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3848. Mutual bank confidence plunges despite strong year of lending growth</a></li><li style="margin-bottom:5px;"><a href="falling-house-prices-why-more-aussies-are-happy-than-not-3847.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3847. Falling house prices: why more Aussies are happy than not</a></li><li style="margin-bottom:5px;"><a href="part-7-problem-details-errors-a-model-can-read-and-act-on-3846.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3846. Part 7: Problem Details: errors a model can read and act on</a></li><li style="margin-bottom:5px;"><a href="tech-report-review-what-antigravity-claude-code-or-codex-changed--3845.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3845. Tech Report: Review what Antigravity, Claude Code or Codex changed in a turn from your phone with TaroBird</a></li><li style="margin-bottom:5px;"><a href="sshaskpass-explained-fix-ssh-askpass-errors-2026-3844.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3844. SSH_ASKPASS Explained: Fix ssh-askpass Errors (2026)</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

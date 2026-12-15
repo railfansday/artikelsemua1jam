@@ -4,8 +4,26 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Mon, 14 Dec 2026 03:31:39 -0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:49:16 -0000</lastBuildDate>
     
+            <item>
+                <title>Will the Nvidia scandal help rival chip makers?</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/will-the-nvidia-scandal-help-rival-chip-makers-3963.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/will-the-nvidia-scandal-help-rival-chip-makers-3963.html</guid>
+                <description>Nivdia boss Jensen Huang has been questioned by lawmakers on Capitol Hill. Beneath the scandal whirling around the leadership of Nvidia lies a company that has a dominant position in the market for chips used to train and operate AI. Nvidia co-founded and led by Jensen Huang, has...</description>
+            </item>
+            <item>
+                <title>Nvidia Trades at Just 12 Times Its Run Rate Earnings. Here's What the Market Is Afraid Of.</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-trades-at-just-12-times-its-run-rate-earnings-heres-what-t-3882.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-trades-at-just-12-times-its-run-rate-earnings-heres-what-t-3882.html</guid>
+                <description>By Ryan Vanzo – Dec 14, 2026 at 7:04PM EST. 10 stocks we like better than Nvidia ›. On paper, Nvidia (NVDA -3.07%) has never looked better. In a recent development, revenue for its fiscal third quarter, which ended Oct. 25, jumped 103% year over year to $115.8 billion, and GAAP e...</description>
+            </item>
+            <item>
+                <title>SK Hynix Reportedly Plans a Chip Plant in Ohio. Here's My Take on Micron Stock Now.</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/sk-hynix-reportedly-plans-a-chip-plant-in-ohio-heres-my-take-on-m-3878.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/sk-hynix-reportedly-plans-a-chip-plant-in-ohio-heres-my-take-on-m-3878.html</guid>
+                <description>By Daniel Sparks – Dec 14, 2026 at 7:41PM EST. 10 stocks we like better than Micron Technology ›. SK Hynix (SKHY -3.65%) wants to begin building a memory-chip plant in Ohio before the year is out, according to reports on Nov. 30. South Korea's Maeil Business Newspaper said the fi...</description>
+            </item>
             <item>
                 <title>Here Are My 2 Scenarios for Nvidia’s Stock Price by the End of 2027.</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/here-are-my-2-scenarios-for-nvidias-stock-price-by-the-end-of-202-3727.html</link>
@@ -77,24 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-cuts-ceo-jensen-huangs-salary-to-1-per-year-until-early-20-3229.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-cuts-ceo-jensen-huangs-salary-to-1-per-year-until-early-20-3229.html</guid>
                 <description>Jensen Huang, who was only just recently reinstated as Nvidia CEO, has reportedly accepted a pay cut of a whopping 99.9% – a pay cut that translates to just $1 annually. Huang has been in the limelight since his reported affairs came to light and he resigned (a resignation that w...</description>
-            </item>
-            <item>
-                <title>Prediction: This Will Be Intel’s Stock Price by the End of 2027</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/prediction-this-will-be-intels-stock-price-by-the-end-of-2027-3211.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/prediction-this-will-be-intels-stock-price-by-the-end-of-2027-3211.html</guid>
-                <description>By Harsh Chauhan – Dec 10, 2026 at 7:44AM EST. 10 stocks we like better than Intel ›. Shares of Intel (INTC +3.98%) made a parabolic move in the first half of 2026, racking up gains of over 250% on the back of growing demand for the manufacturer's chips for artificial intelligenc...</description>
-            </item>
-            <item>
-                <title>Nvidia faces a new filing deadline after requesting time to address scandal's fallout</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-faces-a-new-filing-deadline-after-requesting-time-to-addre-3089.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-faces-a-new-filing-deadline-after-requesting-time-to-addre-3089.html</guid>
-                <description>Nvidia faces a Wednesday deadline to file a quarterly report with securities regulators after seeking an extension last week, citing a need to review disclosures in light of an extramarital affair of CEO Jensen Huang and congressional hearings into a scandal over Chinese access t...</description>
-            </item>
-            <item>
-                <title>Tech Report: What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-what-you-can-build-in-24-hours-with-small-language-mo-3061.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-what-you-can-build-in-24-hours-with-small-language-mo-3061.html</guid>
-                <description>Sources indicate that dharma was one of the startups Lenovo and NVIDIA selected for their hackathon. There, we trained two models, quantized two, served four at once and let two of them keep learning overnight, all on one ThinkStation PGX. This is the architecture, the training r...</description>
             </item>
 </channel>
 </rss>

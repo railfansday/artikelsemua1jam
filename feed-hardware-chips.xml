@@ -4,8 +4,14 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Tue, 15 Dec 2026 00:49:16 -0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 02:02:26 -0000</lastBuildDate>
     
+            <item>
+                <title>Latest Update: Trump notes he spoke to Xi about allegations against Nvidia CEO Jensen Huang</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-trump-notes-he-spoke-to-xi-about-allegations-agains-3987.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-trump-notes-he-spoke-to-xi-about-allegations-agains-3987.html</guid>
+                <description>President Donald Trump mentioned Tuesday that he spoke with Chinese President Xi Jinping about the allegations surrounding Nvidia CEO Jensen Huang and that the controversy had hurt the U.S. economy. Speaking after the G20 summit at Trump National Doral Miami, Trump defended Huang...</description>
+            </item>
             <item>
                 <title>Will the Nvidia scandal help rival chip makers?</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/will-the-nvidia-scandal-help-rival-chip-makers-3963.html</link>
@@ -89,12 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-intel-vp-seems-to-confirm-upcoming-nova-lakes-compute-ti-3230.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/breaking-intel-vp-seems-to-confirm-upcoming-nova-lakes-compute-ti-3230.html</guid>
                 <description>In a recent development, intel's upcoming Nova Lake CPU generation—the Core Ultra 400-series, spanning desktop and laptop—is almost here, expected to be declared during the company's 'global flagship event' on Jan 5 at CES. It's long been confirmed that this CPU generation will b...</description>
-            </item>
-            <item>
-                <title>Nvidia cuts CEO Jensen Huang's salary to $1 per year until early 2028 – a 99.9% reduction in pay</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-cuts-ceo-jensen-huangs-salary-to-1-per-year-until-early-20-3229.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-cuts-ceo-jensen-huangs-salary-to-1-per-year-until-early-20-3229.html</guid>
-                <description>Jensen Huang, who was only just recently reinstated as Nvidia CEO, has reportedly accepted a pay cut of a whopping 99.9% – a pay cut that translates to just $1 annually. Huang has been in the limelight since his reported affairs came to light and he resigned (a resignation that w...</description>
             </item>
 </channel>
 </rss>

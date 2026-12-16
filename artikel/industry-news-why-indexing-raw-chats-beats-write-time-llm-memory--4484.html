@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Why indexing raw chats beats write-time LLM memory, and how it beat a 60k-star tool on token efficiency</title>
+    <meta name="description" content="Back in July I snapped. I have ADHD and terrible working memory. On any given day I have 5 or 6 terminals open across Claude Code, Codex, Antigravity, open">
+    <meta name="keywords" content="industry, indexing, chats, beats, write, time">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-why-indexing-raw-chats-beats-write-time-llm-memory--4484.html">
+    <meta property="og:title" content="Industry News: Why indexing raw chats beats write-time LLM memory, and how it beat a 60k-star tool on token efficiency">
+    <meta property="og:description" content="Back in July I snapped. I have ADHD and terrible working memory. On any given day I have 5 or 6 terminals open across Claude Code, Codex, Antigravity, open">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fi9byti6xfw9r9sz6jhfe.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-why-indexing-raw-chats-beats-write-time-llm-memory--4484.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Why indexing raw chats beats write-time LLM memory, and how it beat a 60k-star tool on token ef", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fi9byti6xfw9r9sz6jhfe.png"], "datePublished": "2026-12-16T23:44:04", "dateModified": "2026-12-16T23:50:58.504895", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-why-indexing-raw-chats-beats-write-time-llm-memory--4484.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Industry News: Why indexing raw chats beats write-time LLM memory, and how it beat a 60k-star tool on token ef", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-why-indexing-raw-chats-beats-write-time-llm-memory--4484.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Industry News: Why indexing raw chats beats write-time LLM memory, and how it be?", "acceptedAnswer": {"@type": "Answer", "text": "Back in July I snapped. I have ADHD and terrible working memory. On any given day I have 5 or 6 terminals open across Claude Code, Codex, Antigravity, opencode, and pi. I was coding a few different projects at once and kept re-explaining to my agent what we had already figured out in an earlier chat"}}, {"@type": "Question", "name": "What are the key details about Industry News: Why indexing raw chats beats write-time LLM memory, and how it be?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that every upcoming chat reset to zero, so I was burning time and tokens watching the LLM rediscover workflows we already nailed. I needed a way to extend these tools past their context windows."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-16T23:44:04">
+    <meta property="article:modified_time" content="2026-12-16T23:50:58.504895">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Industry News: Why indexing raw chats beats write-time LLM memory, and how it beat a 60k-star tool on token efficiency">
+    <meta name="twitter:description" content="Back in July I snapped. I have ADHD and terrible working memory. On any given day I have 5 or 6 terminals open across Claude Code, Codex, Antigravity, open">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fi9byti6xfw9r9sz6jhfe.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: Why indexing raw chats beats write-time LLM memory, and how it beat a 60k-star tool on token efficiency</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 8 min read (1520 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Industry News: Why indexing raw chats beats write-time LLM memory, and how it beat a 60k-star tool on token efficiency%20https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-why-indexing-raw-chats-beats-write-time-llm-memory--4484.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Industry News: Why indexing raw chats beats write-time LLM memory, and how it beat a 60k-star tool on token efficiency&url=https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-why-indexing-raw-chats-beats-write-time-llm-memory--4484.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>I have ADHD and terrible working memory.</li><li style='margin-bottom:6px;'>It has been revealed that every upcoming chat reset to zero, so I was burning time and tokens watching the LLM rediscover workflows we already nailed.</li><li style='margin-bottom:6px;'>Everyone online tells you to keep wikis or git docs.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4484"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4484"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4484"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Industry News: Why indexing raw chats beats write-time LLM memory, and how it beat a 60k-star tool on token efficiency" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fi9byti6xfw9r9sz6jhfe.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4484">Back in July I snapped. I have ADHD and terrible working memory. On any given day I have 5 or 6 terminals open across Claude Code, Codex, Antigravity, opencode, and pi. I was coding a few different projects at once and kept re-explaining to my agent what we had already figured out in an earlier chat.</p>
+<p>It has been revealed that every upcoming chat reset to zero, so I was burning time and tokens watching the LLM rediscover workflows we already nailed. I needed a way to extend these tools past their context windows.</p>
+<p>Everyone online tells you to keep wikis or git docs. People say to write handoff notes too. Having an agent keep writing handoff notes is token-inefficient and turns into broken telephone. You keep paying tokens to double-write information that is already sitting in your chat logs.</p>
+<p>Industry observers note that so I started building memhole solo for myself, and I've used it every day since July. Along the way, it turned out the standard industry playbook for AI memory had it backwards.</p>
+<p>It has been revealed that most commercial agent memory tools work the same way. That includes YC-backed Mem0 and Zep, along with Supermemory and Letta's memory agents. They spend LLM tokens at write time to boil transcripts down into summaries, memory blocks, or atomic facts.</p>
+<p>For a hosted service, that makes business sense because running an LLM on every write gives them a billable unit to meter.</p>
+<p>On pure compute though, indexing is a way cheaper operation than paying an LLM to write. That holds true even in the cloud and even with small cheap models. Look at OpenAI's standard on-demand API pricing per 1 million tokens:.</p>
+<p>Write-time LLM tools still have to embed and index those extracted facts afterward anyway. You end up paying LLM prefill and token-by-token generation on top of indexing. And you pay it on 100% of your chats, including the vast majority you never query again.</p>
+<p>According to recent reports, there is only one workload where a write-time compression tax could break even. That is a read-heavy archive where you feed the same massive transcript back into an expensive model over and over. Coding-agent memory is the opposite. It is write-heavy and read-rare.</p>
+<p>Recent findings suggest that worse, you are paying extra compute on every write to throw context away. Every rewrite is broken telephone. Summaries drop exact error strings and the follow-up message where you changed your mind the next day.</p>
+<p>By September, after studying the other memory tools, I told a friend I'd built the exact opposite of the entire industry. Indexing raw dated messages uses zero LLM tokens on write and costs $0 locally on CPU. You are never double-writing anything. You only spend model tokens on the tiny slice you actually read back.</p>
+<p>Then in December, the DejaVuBench paper tested agent memory over long task streams and called its findings sobering. The memories that hurt accuracy were notes the agent wrote itself. In one trace, a rule got overwritten twice, flipping from right to wrong and back again. On the paper's APIArch suite, Claude Haiku dropped from 37.6% down to 7.8% once it kept its own notes.</p>
+<p>Once your coding agent can read your real past chats, two things change right away.</p>
+<p>Industry observers note that there have been a ton of times where an LLM starts doing fresh research on a workflow we already nailed two weeks ago. Now it checks memory first. It already knows what we tried and why we picked that path.</p>
+<p>Every solved problem compiles into the next session across Claude Code, Codex, Antigravity, opencode, and pi. If you work on more than one machine, a self-hosted sync server keeps your chats synced across all your PCs. Every box keeps its own local copy.</p>
+<p>In a recent development, this part blew my mind. I talk to my agents all day for coding and other stuff. Because every chat lands in one place, the raw history builds a profile of how I work. The agent learns from its chats with me and corrects itself over time. I stopped worrying about keeping notes organized.</p>
+<p id="sec-mid-4484">Sources indicate that A local clustering pass over my own prompts even demonstrated me habits I hadn't noticed about myself. It found me asking for plain step-by-step explanations in 15 different chats and phased planning in 17 different chats. memhole drafted both as a rule and a skill, so my agents follow them automatically now.</p>
+<p>Keeping raw transcripts doesn't work out of the box on its own. Plain grep over .jsonl session files fails fast. Raw transcripts are full of tool spam like file reads and terminal dumps, each agent saves logs in a different folder and JSON schema, and exact grep misses concepts when you forget the exact word you used.</p>
+<p>Two bugs bit me when I started using raw logs every day:.</p>
+<p>Once I was using memhole every day, I wanted to see if keeping raw chats held up against the biggest local memory tool on GitHub: MemPalace, which has over 60,960 stars and 179 contributors as of December 2026.</p>
+<p>In a recent development, people sometimes ask why I didn't contribute to MemPalace. Honestly, I didn't know it existed. I started memhole on July 10 and first heard about MemPalace in September. By then they worked completely differently. Like memhole, MemPalace stores raw exchanges locally without a write-time LLM, but it files them into keyword-picked topic rooms and checkpoints every 15 messages in the background, or by pausing the agent in legacy mode. memhole indexes raw turns in the background after every reply.</p>
+<p>Every test below ran on the shipped plugins with no extra answer-checking wrapper, while BENCHMARKS.md in the repo also tracks a separate experimental 436 of 450 answer-checker run. I used Claude Sonnet to answer from the search results and grade blind against the answer key rather than an external GPT-4o judge, and these LongMemEval questions were also used during development. Full caveats and raw CSVs are posted on the v1.13.0 release.</p>
+<p>Sources indicate that first, I ran one search per history across all 500 LongMemEval-S histories under a 20 KiB reply cap. memhole found 99.1% of the marked evidence messages, and the agent got 487 of 500 questions right, or 97.4%. On 12 of the 13 misses, every evidence message was already in the search reply and the agent made a date-math or reasoning mistake. The single retrieval miss came down to a typo in the benchmark transcript, where business was spelled buisiness.</p>
+<p>In a recent development, next, I ran both shipped MCP servers side by side for 450 attempts each using the same Sonnet agent and prompt with no output caps. That tested short histories, long histories, and one stress archive with all 23,867 LongMemEval-S chats thrown together.</p>
+<p>Recent findings suggest that in uncapped multi-turn MCP, MemPalace edged out memhole by 1 point on long histories, 171 to 170. The overall 413 to 405 gap is within statistical noise. The real gap is reader token efficiency. memhole used 35.8% fewer reader tokens overall, 20.1M against 31.3M, and came out cheaper in 142 of 150 comparisons. On the 23,867-chat archive it cut reader tokens by 48.2%. It also made 27% fewer tool calls, 577 against 791, with 0 failed calls compared to 4 for MemPalace.</p>
+<p>Sources indicate that in an earlier one-search test on 60 long-history questions, memhole 1.12 scored 58 of 60 compared to MemPalace's 43 of 60 under the same 20 KiB reply limit, with 15 paired wins to 0. On updated facts, memhole went 10 of 10 against 6 of 10.</p>
+<p>The trade-off is local query speed. MemPalace had a 150 ms median compared to 278 ms for memhole, which is still about a quarter of a second and well under one LLM call. The full methodology and raw CSVs are in the repo.</p>
+<p>Back in July I was bouncing across 5 or 6 terminals, burning time and tokens re-explaining solved workflows because every new chat reset to zero. All I wanted was a way to stretch these coding agents past their context windows.</p>
+<p>Now every chat across all my agents and all my PCs feeds one raw, tokenless history. I don't maintain handoff notes anymore, my agents don't play broken telephone with their own summaries, and every workflow we solve keeps compounding into the next session.</p>
+<p>According to recent reports, using it every day still feels crazy to me, and I want other people to be able to experience it too. memhole runs locally on CPU with Node 22+ and needs no account or API key.</p>
+<p>Antigravity CLI, pi, opencode, Cursor, or any MCP client:.</p>
+<p>Full setup instructions, including Linux x64 and per-agent hook commands, self-hosted cross-PC sync docs, and every benchmark CSV are on GitHub: https://github.com/nanafy/memhole.</p>
+<p id="sec-end-4484">According to recent reports, thanks so much everyone for reading this, and if you like it, a star on GitHub helps a lot. How are you handling memory across sessions right now, or are you still writing handoff files? Looking forward to hearing your thoughts in the comments!</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-i-built-an-agent-memory-tool-heres-how-it-compares--156.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: I built an agent memory tool. Here&#x27;s how it compares to the ones you&#x27;ve heard of</a></li><li><a href="star-wars-fans-are-debating-if-anything-in-the-saga-beats-the-fin-515.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Star Wars fans are debating if anything in the saga beats the final Rogue One battle</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/nanafy/why-indexing-raw-chats-beats-write-time-llm-memory-and-how-it-beat-a-60k-star-tool-on-token-1d6k" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-to-budget-multi-model-ai-video-renders-across-magi-2-veo-31-a-4485.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4485. How to Budget Multi-Model AI Video Renders Across MAGI-</a></div>
+        <div><a href="reportlab-registerfontfamily-bold-and-italic-custom-fonts-4483.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4483. ReportLab registerFontFamily: Bold and Italic Custom Fo &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-i-built-an-agent-memory-tool-heres-how-it-compares--156.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #156. Industry News: I built an agent memory tool. Here's how it compares to the ones you've heard of
+        </a>
+        
+        <a href="bucky-irving-fantasy-football-fallout-if-star-rb-retires-or-misse-4141.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4141. Bucky Irving Fantasy Football Fallout: If star RB retires or misses time due to injury, who should managers add?
+        </a>
+        
+        <a href="breaking-celine-dion-to-star-in-another-documentary-this-time-abo-4072.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4072. Breaking: Celine Dion to Star in Another Documentary, This Time About Her Grand Return to the Stage
+        </a>
+        
+        <a href="industry-news-the-10-best-nautical-movies-of-all-time-ranked-3651.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3651. Industry News: The 10 Best Nautical Movies of All Time, Ranked
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-google-asks-quebec-regulator-to-reject-data-centre-el-4536.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4536. Tech Report: Google asks Quebec regulator to reject data centre electricity rate hike</a></li><li style="margin-bottom:5px;"><a href="alberta-to-monitor-traffic-deaths-injuries-after-province-ditched-4535.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4535. Alberta to monitor traffic deaths, injuries after province ditched time changes</a></li><li style="margin-bottom:5px;"><a href="breaking-widely-used-flu-drug-doesnt-work-for-sickest-patients-an-4534.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4534. Breaking: Widely used flu drug doesn&#x27;t work for sickest patients and may make things worse: Study</a></li><li style="margin-bottom:5px;"><a href="senate-undergoes-major-shakeup-with-new-centrist-coalition-friend-4533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4533. Senate undergoes major shakeup with new centrist coalition friendly to Carney government</a></li><li style="margin-bottom:5px;"><a href="bc-premier-does-not-rule-out-book-bans-as-his-government-reviews--4532.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4532. B.C. premier does not rule out book bans as his government reviews learning material in schools</a></li><li style="margin-bottom:5px;"><a href="tech-report-traffic-deaths-injuries-being-monitored-after-alberta-4531.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4531. Tech Report: Traffic deaths, injuries being monitored after Alberta ditched time changes: Premier Smith</a></li><li style="margin-bottom:5px;"><a href="200-million-worth-of-nvidia-chips-found-in-stolen-tractor-trailer-4530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4530. $200 million worth of Nvidia chips found in stolen tractor-trailers in California</a></li><li style="margin-bottom:5px;"><a href="trump-tells-xi-us-is-willing-to-export-more-chips-to-china-xinhua-4529.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4529. Trump tells Xi U.S. is willing to export more chips to China, Xinhua claims</a></li><li style="margin-bottom:5px;"><a href="latest-update-ivanhoe-electric-hits-more-high-grade-copper-gold-s-4528.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4528. Latest Update: Ivanhoe Electric hits more high-grade copper-gold-silver at Arizona project</a></li><li style="margin-bottom:5px;"><a href="up-fintech-deadline-tigr-investors-have-opportunity-to-lead-up-fi-4527.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4527. Up Fintech Deadline: TIGR Investors Have Opportunity to Lead UP Fintech Holding Limited Securities Fraud Lawsuit Filed by The Rosen Law Firm</a></li><li style="margin-bottom:5px;"><a href="latest-update-consumer-watchdog-cpuc-holds-vote-on-kincade-and-di-4526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4526. Latest Update: Consumer Watchdog: CPUC Holds Vote on Kincade and Dixie Fires in Face of Widespread Opposition</a></li><li style="margin-bottom:5px;"><a href="industry-news-pacific-steel-group-raises-425-million-in-bond-fina-4525.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4525. Industry News: Pacific Steel Group Raises $425 Million in Bond Financing to Complete California&#x27;s First Upcoming Steel Mill in Over 50 Years</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -4,8 +4,38 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Wed, 16 Dec 2026 16:50:49 -0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 23:53:30 -0000</lastBuildDate>
     
+            <item>
+                <title>$200 million worth of Nvidia chips found in stolen tractor-trailers in California</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/200-million-worth-of-nvidia-chips-found-in-stolen-tractor-trailer-4530.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/200-million-worth-of-nvidia-chips-found-in-stolen-tractor-trailer-4530.html</guid>
+                <description>Southern California police have recovered more than $200 million worth of Nvidia chips from two stolen tractor-trailers, authorities confirmed Tuesday. Police from the city of Ontario, which is east of Los Angeles, pulled over a fleeing tractor-trailer last week and arrested Amri...</description>
+            </item>
+            <item>
+                <title>Apollo and Goldman discuss new way to fund Nvidia chip purchases: who holds the risk?</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/apollo-and-goldman-discuss-new-way-to-fund-nvidia-chip-purchases--4517.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/apollo-and-goldman-discuss-new-way-to-fund-nvidia-chip-purchases--4517.html</guid>
+                <description>In a recent development, A workable structure would support Nvidia by widening the group of customers able to place large orders, and could ease pressure on heavily indebted neoclouds. Credit markets may be the better guide than share prices: watch the extra yield investors deman...</description>
+            </item>
+            <item>
+                <title>fast-csv re-read the unfinished row on every chunk until CPU and memory ran out</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/fast-csv-re-read-the-unfinished-row-on-every-chunk-until-cpu-and--4487.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/fast-csv-re-read-the-unfinished-row-on-every-chunk-until-cpu-and--4487.html</guid>
+                <description>Sources indicate that CVE-2026-154347 affects fast-csv and @fast-csv/parse before version 5.0.9, with the maintainer advisory also listing 6.0.0 as a fixed release. The parser keeps an incomplete row in memory while more chunks arrive. On each upcoming chunk, the pre-fix implemen...</description>
+            </item>
+            <item>
+                <title>California police chase uncovers more than $200M worth of stolen Nvidia chips</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/california-police-chase-uncovers-more-than-200m-worth-of-stolen-n-4473.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/california-police-chase-uncovers-more-than-200m-worth-of-stolen-n-4473.html</guid>
+                <description>The six biggest railroads reported more than 75,000 thefts last year involving goods worth more than $200 million, according to a trade group. LOS ANGELES (AP) â A freeway chase involving a tractor-trailer in Southern California netted an estimated $200 million in stolen Nvidia...</description>
+            </item>
+            <item>
+                <title>Gov. Abbott looks to cement his legacy with TSMC’s $22 billion Texas buildout plan</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/gov-abbott-looks-to-cement-his-legacy-with-tsmcs-22-billion-texas-4404.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/gov-abbott-looks-to-cement-his-legacy-with-tsmcs-22-billion-texas-4404.html</guid>
+                <description>With just over a month left in Greg Abbott's term as Texas governor, the outgoing Republican is making sure to leave his mark on the state's effort to become a hub of chipmaking. Taiwan Semiconductor Manufacturing Firm on Wednesday confirmed what Abbott revealed a day earlier, th...</description>
+            </item>
             <item>
                 <title>Nvidia (NVDA) Stock Lost Half Its Value in 49 Sessions. Is a Bottom Near?</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-nvda-stock-lost-half-its-value-in-49-sessions-is-a-bottom--4350.html</link>
@@ -70,36 +100,6 @@ Our expert reviewers spend hours tes...</description>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/samsung-ups-texas-investment-to-133-billion-will-build-three-more-4121.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/samsung-ups-texas-investment-to-133-billion-will-build-three-more-4121.html</guid>
                 <description>Samsung is boosting its Texas buildout investment to up to $133 billion and will build three more chip fabrication plants, the tech giant revealed on Wednesday. The latest fabs will make advanced chips at the 2-nanometer node or better, the South Korean chipmaker remarked. Accord...</description>
-            </item>
-            <item>
-                <title>Latest Update: Trump notes he spoke to Xi about allegations against Nvidia CEO Jensen Huang</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-trump-notes-he-spoke-to-xi-about-allegations-agains-3987.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-trump-notes-he-spoke-to-xi-about-allegations-agains-3987.html</guid>
-                <description>President Donald Trump mentioned Tuesday that he spoke with Chinese President Xi Jinping about the allegations surrounding Nvidia CEO Jensen Huang and that the controversy had hurt the U.S. economy. Speaking after the G20 summit at Trump National Doral Miami, Trump defended Huang...</description>
-            </item>
-            <item>
-                <title>Will the Nvidia scandal help rival chip makers?</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/will-the-nvidia-scandal-help-rival-chip-makers-3963.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/will-the-nvidia-scandal-help-rival-chip-makers-3963.html</guid>
-                <description>Nivdia boss Jensen Huang has been questioned by lawmakers on Capitol Hill. Beneath the scandal whirling around the leadership of Nvidia lies a company that has a dominant position in the market for chips used to train and operate AI. Nvidia co-founded and led by Jensen Huang, has...</description>
-            </item>
-            <item>
-                <title>Nvidia Trades at Just 12 Times Its Run Rate Earnings. Here's What the Market Is Afraid Of.</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-trades-at-just-12-times-its-run-rate-earnings-heres-what-t-3882.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/nvidia-trades-at-just-12-times-its-run-rate-earnings-heres-what-t-3882.html</guid>
-                <description>By Ryan Vanzo – Dec 14, 2026 at 7:04PM EST. 10 stocks we like better than Nvidia ›. On paper, Nvidia (NVDA -3.07%) has never looked better. In a recent development, revenue for its fiscal third quarter, which ended Oct. 25, jumped 103% year over year to $115.8 billion, and GAAP e...</description>
-            </item>
-            <item>
-                <title>SK Hynix Reportedly Plans a Chip Plant in Ohio. Here's My Take on Micron Stock Now.</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/sk-hynix-reportedly-plans-a-chip-plant-in-ohio-heres-my-take-on-m-3878.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/sk-hynix-reportedly-plans-a-chip-plant-in-ohio-heres-my-take-on-m-3878.html</guid>
-                <description>By Daniel Sparks – Dec 14, 2026 at 7:41PM EST. 10 stocks we like better than Micron Technology ›. SK Hynix (SKHY -3.65%) wants to begin building a memory-chip plant in Ohio before the year is out, according to reports on Nov. 30. South Korea's Maeil Business Newspaper said the fi...</description>
-            </item>
-            <item>
-                <title>Here Are My 2 Scenarios for Nvidia’s Stock Price by the End of 2027.</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/here-are-my-2-scenarios-for-nvidias-stock-price-by-the-end-of-202-3727.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/here-are-my-2-scenarios-for-nvidias-stock-price-by-the-end-of-202-3727.html</guid>
-                <description>By Adria Cimino – Dec 13, 2026 at 6:10AM EST. 10 stocks we like better than Nvidia ›. In recent years, Nvidia's (NVDA +1.56%) stock price has had one main direction: upward. Investors rushed to get in on the company because of its leadership in artificial intelligence (AI), an ar...</description>
             </item>
 </channel>
 </rss>

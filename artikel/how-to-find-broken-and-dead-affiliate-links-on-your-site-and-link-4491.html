@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Find Broken and Dead Affiliate Links on Your Site (and Links That Quietly Lose Your Tracking Tag)</title>
+    <meta name="description" content="It has been revealed that if you run a review site, a niche blog or a comparison page, some of your affiliate links are probably earning nothing right now.">
+    <meta name="keywords" content="find, broken, dead, affiliate, links, site">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/how-to-find-broken-and-dead-affiliate-links-on-your-site-and-link-4491.html">
+    <meta property="og:title" content="How to Find Broken and Dead Affiliate Links on Your Site (and Links That Quietly Lose Your Tracking Tag)">
+    <meta property="og:description" content="It has been revealed that if you run a review site, a niche blog or a comparison page, some of your affiliate links are probably earning nothing right now.">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3lh0h2kli9m3c2o77qpk.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/how-to-find-broken-and-dead-affiliate-links-on-your-site-and-link-4491.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to Find Broken and Dead Affiliate Links on Your Site (and Links That Quietly Lose Your Tracking Tag)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3lh0h2kli9m3c2o77qpk.png"], "datePublished": "2026-12-16T23:40:11", "dateModified": "2026-12-16T23:51:00.318390", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/how-to-find-broken-and-dead-affiliate-links-on-your-site-and-link-4491.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How to Find Broken and Dead Affiliate Links on Your Site (and Links That Quietly Lose Your Tracking Tag)", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/how-to-find-broken-and-dead-affiliate-links-on-your-site-and-link-4491.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to Find Broken and Dead Affiliate Links on Your Site (and Links That Quietly?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that if you run a review site, a niche blog or a comparison page, some of your affiliate links are probably earning nothing right now. The link still looks fine on your page, but the click ends on a 404, lands on a shop's home page, or arrives without your tracking ID. Nobody co"}}, {"@type": "Question", "name": "What are the key details about How to Find Broken and Dead Affiliate Links on Your Site (and Links That Quietly?", "acceptedAnswer": {"@type": "Answer", "text": "This post walks through how these failures happen, how to check them yourself with plain HTTP requests, and when a ready-made tool is worth using. I build small web-data tools, including the one mentioned near the end, so treat that part as a pointer to one option, not the only way."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-16T23:40:11">
+    <meta property="article:modified_time" content="2026-12-16T23:51:00.318390">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Find Broken and Dead Affiliate Links on Your Site (and Links That Quietly Lose Your Tracking Tag)">
+    <meta name="twitter:description" content="It has been revealed that if you run a review site, a niche blog or a comparison page, some of your affiliate links are probably earning nothing right now.">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3lh0h2kli9m3c2o77qpk.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to Find Broken and Dead Affiliate Links on Your Site (and Links That Quietly Lose Your Tracking Tag)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 3 min read (591 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to Find Broken and Dead Affiliate Links on Your Site (and Links That Quietly Lose Your Tracking Tag)%20https://railfansday.github.io/artikelsemua1jam/artikel/how-to-find-broken-and-dead-affiliate-links-on-your-site-and-link-4491.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to Find Broken and Dead Affiliate Links on Your Site (and Links That Quietly Lose Your Tracking Tag)&url=https://railfansday.github.io/artikelsemua1jam/artikel/how-to-find-broken-and-dead-affiliate-links-on-your-site-and-link-4491.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that if you run a review site, a niche blog or a comparison page, some of your affiliate links are probably earning nothing right now.</li><li style='margin-bottom:6px;'>This post walks through how these failures happen, how to check them yourself with plain HTTP requests, and when a ready-made tool is worth using.</li><li style='margin-bottom:6px;'>The second one is the sneakiest, because a normal "does the link return 200?" check passes.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4491"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4491"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4491"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to Find Broken and Dead Affiliate Links on Your Site (and Links That Quietly Lose Your Tracking Tag)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3lh0h2kli9m3c2o77qpk.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4491">It has been revealed that if you run a review site, a niche blog or a comparison page, some of your affiliate links are probably earning nothing right now. The link still looks fine on your page, but the click ends on a 404, lands on a shop's home page, or arrives without your tracking ID. Nobody complains, so nobody notices.</p>
+<p>This post walks through how these failures happen, how to check them yourself with plain HTTP requests, and when a ready-made tool is worth using. I build small web-data tools, including the one mentioned near the end, so treat that part as a pointer to one option, not the only way.</p>
+<p>The second one is the sneakiest, because a normal "does the link return 200?" check passes.</p>
+<p>Recent findings suggest that your pages are yours, so this part is simple. Fetch the HTML and pull out the href values. In Node.js 18+:.</p>
+<p>Then keep the ones that look like affiliate links: links to known network domains, links with tracking parameters such as tag, aff, affid or awinaffid, links marked rel="sponsored", and "cloaked" links on your own domain such as /go/kettle that redirect to the merchant.</p>
+<p>Recent findings suggest that most link checkers follow redirects automatically and only show you the final status. To see whether a parameter survives, you need each hop. Use redirect: 'manual' and read the Location header yourself:.</p>
+<p>With curl you can see one hop like this:.</p>
+<p>According to recent reports, compare the parameter in your original link with the parameter on the final URL. If it was there at the start and is gone at the end, you found a lost_in_redirect problem.</p>
+<p id="sec-mid-4491">A real example from one of my test runs, where a demo redirect drops the parameter:.</p>
+<p>The final status is 200, so a plain status check would call this link healthy.</p>
+<p>Many shops publish product data for search engines as schema.org JSON-LD:.</p>
+<p>According to recent reports, read the availability value on the final page. If the page has no structured data, say "unknown" instead of guessing from the visible text.</p>
+<p>A list of 200 results is hard to act on. Sort by severity first (errors before warnings), then by how many of your pages contain the link. A broken link that appears in 12 posts is worth fixing before one that appears once.</p>
+<p>It has been revealed that if you would rather not maintain the script, I built Affiliate Link Auditor on Apify. It does the steps above: it crawls your pages or sitemap, follows each affiliate link hop by hop, checks whether your declared tracking parameter survives, reads stock from structured data, flags missing rel="sponsored", and writes a ranked list of the most urgent fixes. It checks robots.txt, uses no proxies or logins, and never fetches Amazon, Shopee, Lazada or TikTok pages (those links are checked offline for the tag only).</p>
+<p>Current pricing is pay per event: $0.0015 per checked link ($0.001 on the GOLD blueprint and above), $0.002 per scanned page, and $0.02 for the ranked summary, charged once per run that checks 10 or more links. Links that could not be verified (blocked, disallowed by robots.txt, timed out) are not charged.</p>
+<p>Limits worth knowing: it reports what a plain anonymous request sees, so links that behave differently after login, by country or through JavaScript can look different to a real visitor. Meta-refresh and JavaScript redirects are not followed.</p>
+<p id="sec-end-4491">If you have found other ways affiliate links break, I would like to hear about them in the comments.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="i-hoarded-200-ai-bookmarks-half-of-them-are-dead-links-now-1041.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I hoarded 200 AI bookmarks. Half of them are dead links now.</a></li><li><a href="breaking-links-12132026-3792.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Links 12/13/2026</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/jobfeedlab/how-to-find-broken-and-dead-affiliate-links-on-your-site-and-links-that-quietly-lose-your-tracking-5hf1" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="our-tool-mentioned-nothing-to-do-it-would-have-said-that-forever-4492.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4492. Our Tool Mentioned \&quot;Nothing To Do\&quot;. It Would Have Sai</a></div>
+        <div><a href="tech-report-encoding-ashrae-901-steel-stud-wall-u-factors-iecc-c4-4490.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4490. Tech Report: Encoding ASHRAE 90.1 Steel-Stud Wall U-Fac &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="i-hoarded-200-ai-bookmarks-half-of-them-are-dead-links-now-1041.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1041. I hoarded 200 AI bookmarks. Half of them are dead links now.
+        </a>
+        
+        <a href="fullarton-development-90-tonne-fig-tree-rolled-20m-at-julia-farr--4500.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4500. Fullarton development: 90-tonne fig tree rolled 20m at Julia Farr site
+        </a>
+        
+        <a href="latest-update-cecil-holmes-co-founder-of-casablanca-records-dead--4425.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4425. Latest Update: Cecil Holmes, Co-Founder of Casablanca Records, Dead at 89
+        </a>
+        
+        <a href="breaking-lions-fan-site-concocts-devious-scheme-to-get-rival-qb-c-4403.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4403. Breaking: Lions fan site concocts devious scheme to get rival QB Caleb Williams in Pro Bowl — at great cost to the Bears
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-google-asks-quebec-regulator-to-reject-data-centre-el-4536.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4536. Tech Report: Google asks Quebec regulator to reject data centre electricity rate hike</a></li><li style="margin-bottom:5px;"><a href="alberta-to-monitor-traffic-deaths-injuries-after-province-ditched-4535.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4535. Alberta to monitor traffic deaths, injuries after province ditched time changes</a></li><li style="margin-bottom:5px;"><a href="breaking-widely-used-flu-drug-doesnt-work-for-sickest-patients-an-4534.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4534. Breaking: Widely used flu drug doesn&#x27;t work for sickest patients and may make things worse: Study</a></li><li style="margin-bottom:5px;"><a href="senate-undergoes-major-shakeup-with-new-centrist-coalition-friend-4533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4533. Senate undergoes major shakeup with new centrist coalition friendly to Carney government</a></li><li style="margin-bottom:5px;"><a href="bc-premier-does-not-rule-out-book-bans-as-his-government-reviews--4532.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4532. B.C. premier does not rule out book bans as his government reviews learning material in schools</a></li><li style="margin-bottom:5px;"><a href="tech-report-traffic-deaths-injuries-being-monitored-after-alberta-4531.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4531. Tech Report: Traffic deaths, injuries being monitored after Alberta ditched time changes: Premier Smith</a></li><li style="margin-bottom:5px;"><a href="200-million-worth-of-nvidia-chips-found-in-stolen-tractor-trailer-4530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4530. $200 million worth of Nvidia chips found in stolen tractor-trailers in California</a></li><li style="margin-bottom:5px;"><a href="trump-tells-xi-us-is-willing-to-export-more-chips-to-china-xinhua-4529.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4529. Trump tells Xi U.S. is willing to export more chips to China, Xinhua claims</a></li><li style="margin-bottom:5px;"><a href="latest-update-ivanhoe-electric-hits-more-high-grade-copper-gold-s-4528.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4528. Latest Update: Ivanhoe Electric hits more high-grade copper-gold-silver at Arizona project</a></li><li style="margin-bottom:5px;"><a href="up-fintech-deadline-tigr-investors-have-opportunity-to-lead-up-fi-4527.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4527. Up Fintech Deadline: TIGR Investors Have Opportunity to Lead UP Fintech Holding Limited Securities Fraud Lawsuit Filed by The Rosen Law Firm</a></li><li style="margin-bottom:5px;"><a href="latest-update-consumer-watchdog-cpuc-holds-vote-on-kincade-and-di-4526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4526. Latest Update: Consumer Watchdog: CPUC Holds Vote on Kincade and Dixie Fires in Face of Widespread Opposition</a></li><li style="margin-bottom:5px;"><a href="industry-news-pacific-steel-group-raises-425-million-in-bond-fina-4525.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4525. Industry News: Pacific Steel Group Raises $425 Million in Bond Financing to Complete California&#x27;s First Upcoming Steel Mill in Over 50 Years</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

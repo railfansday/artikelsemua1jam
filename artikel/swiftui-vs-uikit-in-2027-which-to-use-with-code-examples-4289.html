@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftUI vs UIKit in 2027: Which to Use (With Code Examples)</title>
+    <meta name="description" content="Originally published on aimapple.com. SwiftUI and UIKit are Apple's two ways to build the screens of an iPhone app. For a new app in 2027, SwiftUI is usual">
+    <meta name="keywords" content="swiftui, uikit, which, code, examples">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/swiftui-vs-uikit-in-2027-which-to-use-with-code-examples-4289.html">
+    <meta property="og:title" content="SwiftUI vs UIKit in 2027: Which to Use (With Code Examples)">
+    <meta property="og:description" content="Originally published on aimapple.com. SwiftUI and UIKit are Apple's two ways to build the screens of an iPhone app. For a new app in 2027, SwiftUI is usual">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhhtllc13vwulaufxn1r0.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/swiftui-vs-uikit-in-2027-which-to-use-with-code-examples-4289.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "SwiftUI vs UIKit in 2027: Which to Use (With Code Examples)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhhtllc13vwulaufxn1r0.png"], "datePublished": "2026-12-16T16:38:49", "dateModified": "2026-12-16T16:48:21.222690", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/swiftui-vs-uikit-in-2027-which-to-use-with-code-examples-4289.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "SwiftUI vs UIKit in 2027: Which to Use (With Code Examples)", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/swiftui-vs-uikit-in-2027-which-to-use-with-code-examples-4289.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding SwiftUI vs UIKit in 2027: Which to Use (With Code Examples)?", "acceptedAnswer": {"@type": "Answer", "text": "SwiftUI and UIKit are Apple's two ways to build the screens of an iPhone app. For a new app in 2027, SwiftUI is usually the right starting point, with UIKit added where it still does a better job. This guide explains the differences in plain English, with code, so you can make the right call for you"}}, {"@type": "Question", "name": "What are the key details about SwiftUI vs UIKit in 2027: Which to Use (With Code Examples)?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, quick answer: choose SwiftUI for a new iPhone, iPad, Mac or Apple Watch app. It needs less code, shares that code across Apple devices, and is the only way to build widgets, Live Activities and modern Apple Watch apps. Choose UIKit for parts that need very fine control, "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-16T16:38:49">
+    <meta property="article:modified_time" content="2026-12-16T16:48:21.222690">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SwiftUI vs UIKit in 2027: Which to Use (With Code Examples)">
+    <meta name="twitter:description" content="Originally published on aimapple.com. SwiftUI and UIKit are Apple's two ways to build the screens of an iPhone app. For a new app in 2027, SwiftUI is usual">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhhtllc13vwulaufxn1r0.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>SwiftUI vs UIKit in 2027: Which to Use (With Code Examples)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 5 min read (1040 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=SwiftUI vs UIKit in 2027: Which to Use (With Code Examples)%20https://railfansday.github.io/artikelsemua1jam/artikel/swiftui-vs-uikit-in-2027-which-to-use-with-code-examples-4289.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=SwiftUI vs UIKit in 2027: Which to Use (With Code Examples)&url=https://railfansday.github.io/artikelsemua1jam/artikel/swiftui-vs-uikit-in-2027-which-to-use-with-code-examples-4289.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>SwiftUI and UIKit are Apple's two ways to build the screens of an iPhone app.</li><li style='margin-bottom:6px;'>According to recent reports, quick answer: choose SwiftUI for a new iPhone, iPad, Mac or Apple Watch app.</li><li style='margin-bottom:6px;'>Industry observers note that both are Apple frameworks for drawing screens, handling taps and moving between pages.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4289"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4289"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4289"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="SwiftUI vs UIKit in 2027: Which to Use (With Code Examples)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhhtllc13vwulaufxn1r0.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4289">Originally published on aimapple.com.</p>
+<p>SwiftUI and UIKit are Apple's two ways to build the screens of an iPhone app. For a new app in 2027, SwiftUI is usually the right starting point, with UIKit added where it still does a better job. This guide explains the differences in plain English, with code, so you can make the right call for your project.</p>
+<p>According to recent reports, quick answer: choose SwiftUI for a new iPhone, iPad, Mac or Apple Watch app. It needs less code, shares that code across Apple devices, and is the only way to build widgets, Live Activities and modern Apple Watch apps. Choose UIKit for parts that need very fine control, such as advanced text editors, complex custom layouts or heavy camera and media screens, and when you're maintaining an existing UIKit app. Most professional apps today use both: SwiftUI for most screens, with UIKit added where it helps.</p>
+<p>Industry observers note that both are Apple frameworks for drawing screens, handling taps and moving between pages. The difference is how you describe the interface.</p>
+<p>A declarative framework. You describe what the screen should look like for the current data, and SwiftUI updates the screen whenever the data changes. It runs on iPhone, iPad, Mac, Apple Watch, Apple TV and Vision Pro, and Apple builds most of its newly introduced features for it first.</p>
+<p>Sources indicate that an imperative framework. You create views and controllers and tell them step by step what to change when something happens. It has powered iPhone apps since the first App Store, is extremely mature, and runs on iPhone, iPad, Apple TV and on the Mac through Catalyst.</p>
+<p>Industry observers note that on the Mac, the older equivalent of UIKit is AppKit. See our Mac app development page for how we choose between SwiftUI, AppKit and Catalyst.</p>
+<p>Industry observers note that here is a simple list of orders with a title and pull-to-refresh, written both ways. The SwiftUI version is about a third of the length, which is typical for standard screens.</p>
+<p>OrdersViewController.swift · UIKit.</p>
+<p>Industry observers note that less code means less to write, test and maintain. But the UIKit version gives direct control over every step, which matters on complex screens.</p>
+<p>SwiftUI covers more every year, but UIKit is still the better tool for some jobs:.</p>
+<p>Sources indicate that none of this means choosing UIKit for the whole app. In most cases, only one or two screens need it.</p>
+<p>Apple designed the two to work together, so you don't have to pick one forever.</p>
+<p>It has been revealed that usually not all at once. A full rewrite can cost almost as much as building the app again, and it adds risk without giving people anything latest. A gradual move works better:.</p>
+<p>In a recent development, 1. Review the app (Week 1–2): Check the code, the iOS versions you support and which screens change most often.</p>
+<p>Sources indicate that 2. Fresh screens in SwiftUI (Ongoing): Build every new feature in SwiftUI and show it with a hosting controller.</p>
+<p>Sources indicate that 3. Move busy screens (As needed): Rewrite the screens you change most, such as settings, forms and onboarding.</p>
+<p id="sec-mid-4289">4. Add widgets and Watch (When ready): Use the shared SwiftUI code for widgets, Live Activities or an Apple Watch app.</p>
+<p>5. Keep stable UIKit (Optional): Leave complex, working UIKit screens alone unless there's a real reason to change them.</p>
+<p>6. Keep it current (Monthly): Enhancement for each new iOS release so the app keeps working and looks right.</p>
+<p>SwiftUI first (New iPhone or iPad app), best for most new apps: SwiftUI for almost every screen, with UIKit added only where a screen needs it.</p>
+<p>SwiftUI everywhere (Watch, widgets, Vision Pro): Apple Watch apps, widgets, Live Activities and visionOS apps are built in SwiftUI.</p>
+<p>Hybrid (Existing UIKit app): Keep the working UIKit code and add new features in SwiftUI, screen by screen.</p>
+<p>Mostly UIKit (Specialist apps): Text editors, pro camera or drawing apps, or apps that must support very old iOS versions.</p>
+<p>The framework rarely changes the price much on its own. What matters more is the number of screens and features. See our iOS app development cost guide for typical prices, from US$10k–25k for an MVP.</p>
+<p>Sources indicate that for most fresh apps, yes. SwiftUI needs less code, works across all Apple devices and gets Apple's newest features first. UIKit is still better for a few specialist screens, such as advanced text editors and complex custom layouts, and for maintaining existing UIKit apps.</p>
+<p>No. Apple still supports and updates UIKit every year, and SwiftUI itself relies on it behind the scenes on iPhone and iPad. Apple's newest features usually arrive in SwiftUI first, though.</p>
+<p>Yes, and most professional apps do. UIHostingController puts SwiftUI screens inside a UIKit app, and UIViewRepresentable puts UIKit views inside SwiftUI.</p>
+<p>Recent findings suggest that yes. Many large apps, including Apple's own, use SwiftUI in production. It's most mature on recent iOS versions, so it works best when your app supports the last two or three releases.</p>
+<p>Recent findings suggest that for standard screens such as lists, forms, settings and detail pages, usually yes, because there's less code and Xcode indicates live previews. For highly custom screens, the difference is smaller.</p>
+<p>For most apps, customers won't notice a difference. UIKit can be tuned further for very large lists or heavy animations, and those are the screens where we sometimes use it.</p>
+<p>Usually not all at once. Build newly introduced features in SwiftUI, move the screens you change most often, and leave stable UIKit screens alone. That way you get SwiftUI's benefits without paying for a full rewrite.</p>
+<p>Industry observers note that start with SwiftUI and add UIKit only where a screen needs it. That gives you the fastest build, shared code for iPad, Mac and Apple Watch, and access to widgets and Live Activities.</p>
+<p>See what we build on our iOS app development page, compare costs in the iOS cost guide, or look at Apple Watch, iPad and Mac apps built with SwiftUI. Weighing up cross-platform? Read native iOS vs Flutter.</p>
+<p id="sec-end-4289">Aim Apple is an Apple-only app studio building native iPhone, iPad and Mac apps since 2008. Planning an app? Get a free estimate.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="lakers-vs-timberwolves-odds-prediction-nba-picks-use-the-polymark-4116.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Lakers vs. Timberwolves odds, prediction, NBA picks: Use the Polymarket promo code CBSSPORTS, get a $25 bonus</a></li><li><a href="use-fanduel-promo-code-to-get-200-bonus-bets-for-steelers-vs-jagu-3872.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Use FanDuel promo code to get $200 bonus bets for Steelers vs. Jaguars, Monday Night Football betting</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/aimapple/swiftui-vs-uikit-in-2027-which-to-use-with-code-examples-1h4g" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="apple-to-procure-american-made-memory-from-micron-starting-in-202-4290.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4290. Apple to procure American-made memory from Micron start</a></div>
+        <div><a href="tech-report-viewsonic-vx2726-27-inch-240-hz-gaming-monitor-review-4288.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4288. Tech Report: ViewSonic VX2726 27-inch 240 Hz gaming mon &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="lakers-vs-timberwolves-odds-prediction-nba-picks-use-the-polymark-4116.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4116. Lakers vs. Timberwolves odds, prediction, NBA picks: Use the Polymarket promo code CBSSPORTS, get a $25 bonus
+        </a>
+        
+        <a href="use-fanduel-promo-code-to-get-200-bonus-bets-for-steelers-vs-jagu-3872.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3872. Use FanDuel promo code to get $200 bonus bets for Steelers vs. Jaguars, Monday Night Football betting
+        </a>
+        
+        <a href="use-draftkings-promo-code-to-get-150-in-bonus-bets-for-steelers-v-3870.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3870. Use DraftKings promo code to get $150 in bonus bets for Steelers vs. Jaguars, Monday Night Football picks
+        </a>
+        
+        <a href="titans-vs-lions-odds-week-14-nfl-predictions-use-polymarket-promo-3718.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3718. Titans vs. Lions odds, Week 14 NFL predictions: Use Polymarket promo code CBSSPORTS for $25 bonus
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="google-to-pay-us1-billion-let-schools-opt-out-of-ai-mode-under-ft-4377.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4377. Google to pay US$1-billion, let schools opt out of AI mode under FTC settlement</a></li><li style="margin-bottom:5px;"><a href="latest-update-canada-just-saw-its-2nd-slowest-population-growth-f-4376.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4376. Latest Update: Canada just saw its 2nd slowest population growth for a 3rd quarter</a></li><li style="margin-bottom:5px;"><a href="industry-news-airport-privatization-closer-to-reality-after-ottaw-4375.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4375. Industry News: Airport privatization closer to reality after Ottawa tables newly introduced oversight measures</a></li><li style="margin-bottom:5px;"><a href="tech-report-martensville-students-parents-over-ai-generated-intim-4374.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4374. Tech Report: Martensville students, parents over AI-generated intimate images</a></li><li style="margin-bottom:5px;"><a href="is-your-right-hand-solving-problems-or-hiding-them-4373.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4373. Is Your Right Hand Solving Problems Or Hiding Them?</a></li><li style="margin-bottom:5px;"><a href="the-death-of-grid-dependency-and-birth-of-regenerative-data-cente-4372.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4372. The Death Of Grid Dependency And Birth Of Regenerative Data Centers</a></li><li style="margin-bottom:5px;"><a href="ai-in-healthcare-a-leadership-responsibility-not-just-a-technolog-4371.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4371. AI In Healthcare: A Leadership Responsibility, Not Just A Technology Decision</a></li><li style="margin-bottom:5px;"><a href="ai-agents-cant-read-your-mind-make-business-knowledge-machine-rea-4370.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4370. AI Agents Can&#x27;t Read Your Mind: Make Business Knowledge Machine-Ready</a></li><li style="margin-bottom:5px;"><a href="lis-prices-ipo-at-6-the-case-for-americas-only-homegrown-laser-en-4369.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4369. LIS Prices IPO At $6: The Case For America&#x27;s Only Homegrown Laser Enricher (And What Has To Go Right)</a></li><li style="margin-bottom:5px;"><a href="iran-notes-preemptive-attacks-on-us-warships-next-step-in-breakin-4368.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4368. Iran Notes &#x27;Preemptive Attacks&#x27; On US Warships Next Step In Breaking Siege</a></li><li style="margin-bottom:5px;"><a href="builders-blink-latest-homes-are-now-cheaper-than-used-ones-as-nah-4367.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4367. Builders Blink? Latest Homes Are Now Cheaper Than Used Ones As NAHB Confidence Sinks To 15-Year-Lows</a></li><li style="margin-bottom:5px;"><a href="tech-report-as-democrats-plot-to-regulate-ai-like-nukes-major-tur-4366.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4366. Tech Report: As Democrats Plot To Regulate AI Like Nukes, Major Turf War Erupts Before They Even Take Power</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -4,8 +4,32 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Thu, 17 Dec 2026 13:25:29 -0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 22:21:48 -0000</lastBuildDate>
     
+            <item>
+                <title>Micron forecasts second-quarter revenue above estimates on steady memory chip demand</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/micron-forecasts-second-quarter-revenue-above-estimates-on-steady-5093.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/micron-forecasts-second-quarter-revenue-above-estimates-on-steady-5093.html</guid>
+                <description>Micron Technology MU-Q forecast second-quarter revenue above Wall Street expectations on Thursday, indicating strong demand for memory chips used in AI data centers. In a recent development, the largest U.S. memory chipmaker forecast second-quarter revenue of US$68-billion, plus ...</description>
+            </item>
+            <item>
+                <title>investingLive Americas market news wrap: Nvidia leads a monster stock market rebound</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/investinglive-americas-market-news-wrap-nvidia-leads-a-monster-st-5073.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/investinglive-americas-market-news-wrap-nvidia-leads-a-monster-st-5073.html</guid>
+                <description>Industry observers note that nvidia gained more than 11% to lead a monster rally in stock markets that was driven by the AI trade. Lots of focus was on Commerce Sec Lutnick and congress but I tend to think the bigger driver was OpenAI's Skydive release earlier in the week and a v...</description>
+            </item>
+            <item>
+                <title>Industry News: 10 twists in Washington's on-and-off fight to keep Nvidia chips out of China</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-10-twists-in-washingtons-on-and-off-fight-to-keep-n-4988.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-10-twists-in-washingtons-on-and-off-fight-to-keep-n-4988.html</guid>
+                <description>Nvidia's China sales moved from license rules to a 15% revenue cut, H200 approval, smuggling cases, and a blacklisting that took months. Commerce Secretary Howard Lutnick defended the Trump administration's export control policies at a Senate hearing on Thursday, while Republican...</description>
+            </item>
+            <item>
+                <title>US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/us-commerce-secretary-rejects-blame-for-nvidia-chips-going-to-chi-4877.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/us-commerce-secretary-rejects-blame-for-nvidia-chips-going-to-chi-4877.html</guid>
+                <description>Key moments: Lutnick grilled in Senate over Nvidia chips. US Commerce Secretary Howard Lutnick has rejected blame for the smuggling of advanced AI chips to China and denied being weak on national security during a fiery congressional hearing in which he faced calls to resign. Ove...</description>
+            </item>
             <item>
                 <title>Top U.S. Democrat probes whether DOJ, FBI protected Jensen Huang in Nvidia chip-smuggling case</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/top-us-democrat-probes-whether-doj-fbi-protected-jensen-huang-in--4871.html</link>
@@ -71,30 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/200-million-of-nvidia-chips-found-in-stolen-trucks-in-california-4543.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/200-million-of-nvidia-chips-found-in-stolen-trucks-in-california-4543.html</guid>
                 <description>Police in California remarked on Tuesday that they had recovered over $200 million (€187 million) worth of stolen Nvidia computer chips after stopping two trucks in Ontario, east of Los Angeles, earlier this month. The valuable haul was recovered following a freeway chase on Dece...</description>
-            </item>
-            <item>
-                <title>$200 million worth of Nvidia chips found in stolen tractor-trailers in California</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/200-million-worth-of-nvidia-chips-found-in-stolen-tractor-trailer-4530.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/200-million-worth-of-nvidia-chips-found-in-stolen-tractor-trailer-4530.html</guid>
-                <description>Southern California police have recovered more than $200 million worth of Nvidia chips from two stolen tractor-trailers, authorities confirmed Tuesday. Police from the city of Ontario, which is east of Los Angeles, pulled over a fleeing tractor-trailer last week and arrested Amri...</description>
-            </item>
-            <item>
-                <title>Apollo and Goldman discuss new way to fund Nvidia chip purchases: who holds the risk?</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/apollo-and-goldman-discuss-new-way-to-fund-nvidia-chip-purchases--4517.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/apollo-and-goldman-discuss-new-way-to-fund-nvidia-chip-purchases--4517.html</guid>
-                <description>In a recent development, A workable structure would support Nvidia by widening the group of customers able to place large orders, and could ease pressure on heavily indebted neoclouds. Credit markets may be the better guide than share prices: watch the extra yield investors deman...</description>
-            </item>
-            <item>
-                <title>fast-csv re-read the unfinished row on every chunk until CPU and memory ran out</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/fast-csv-re-read-the-unfinished-row-on-every-chunk-until-cpu-and--4487.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/fast-csv-re-read-the-unfinished-row-on-every-chunk-until-cpu-and--4487.html</guid>
-                <description>Sources indicate that CVE-2026-154347 affects fast-csv and @fast-csv/parse before version 5.0.9, with the maintainer advisory also listing 6.0.0 as a fixed release. The parser keeps an incomplete row in memory while more chunks arrive. On each upcoming chunk, the pre-fix implemen...</description>
-            </item>
-            <item>
-                <title>California police chase uncovers more than $200M worth of stolen Nvidia chips</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/california-police-chase-uncovers-more-than-200m-worth-of-stolen-n-4473.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/california-police-chase-uncovers-more-than-200m-worth-of-stolen-n-4473.html</guid>
-                <description>The six biggest railroads reported more than 75,000 thefts last year involving goods worth more than $200 million, according to a trade group. LOS ANGELES (AP) â A freeway chase involving a tractor-trailer in Southern California netted an estimated $200 million in stolen Nvidia...</description>
             </item>
 </channel>
 </rss>

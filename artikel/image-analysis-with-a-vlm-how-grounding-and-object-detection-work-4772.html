@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Analysis with a VLM: How Grounding and Object Detection Work, Explained with Banner Images</title>
+    <meta name="description" content="This article is an English version of my article in Japanese. Hi, I'm Yusuke, an engineer based in Tokyo. I build AI agents and machine learning models for">
+    <meta name="keywords" content="image, analysis, grounding, object, detection, work">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/image-analysis-with-a-vlm-how-grounding-and-object-detection-work-4772.html">
+    <meta property="og:title" content="Image Analysis with a VLM: How Grounding and Object Detection Work, Explained with Banner Images">
+    <meta property="og:description" content="This article is an English version of my article in Japanese. Hi, I'm Yusuke, an engineer based in Tokyo. I build AI agents and machine learning models for">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8l5w74dr2jmhfzmz8to8.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/image-analysis-with-a-vlm-how-grounding-and-object-detection-work-4772.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Image Analysis with a VLM: How Grounding and Object Detection Work, Explained with Banner Images", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8l5w74dr2jmhfzmz8to8.png"], "datePublished": "2026-12-17T13:16:09", "dateModified": "2026-12-17T13:22:49.645510", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/image-analysis-with-a-vlm-how-grounding-and-object-detection-work-4772.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Image Analysis with a VLM: How Grounding and Object Detection Work, Explained with Banner Images", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/image-analysis-with-a-vlm-how-grounding-and-object-detection-work-4772.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Image Analysis with a VLM: How Grounding and Object Detection Work, Explained wi?", "acceptedAnswer": {"@type": "Answer", "text": "This article is an English version of my article in Japanese."}}, {"@type": "Question", "name": "What are the key details about Image Analysis with a VLM: How Grounding and Object Detection Work, Explained wi?", "acceptedAnswer": {"@type": "Answer", "text": "Hi, I'm Yusuke, an engineer based in Tokyo. I build AI agents and machine learning models for industrial worksites, working on site with the people who do the work."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T13:16:09">
+    <meta property="article:modified_time" content="2026-12-17T13:22:49.645510">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Image Analysis with a VLM: How Grounding and Object Detection Work, Explained with Banner Images">
+    <meta name="twitter:description" content="This article is an English version of my article in Japanese. Hi, I'm Yusuke, an engineer based in Tokyo. I build AI agents and machine learning models for">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8l5w74dr2jmhfzmz8to8.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Image Analysis with a VLM: How Grounding and Object Detection Work, Explained with Banner Images</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 17 min read (3389 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Image Analysis with a VLM: How Grounding and Object Detection Work, Explained with Banner Images%20https://railfansday.github.io/artikelsemua1jam/artikel/image-analysis-with-a-vlm-how-grounding-and-object-detection-work-4772.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Image Analysis with a VLM: How Grounding and Object Detection Work, Explained with Banner Images&url=https://railfansday.github.io/artikelsemua1jam/artikel/image-analysis-with-a-vlm-how-grounding-and-object-detection-work-4772.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This article is an English version of my article in Japanese.</li><li style='margin-bottom:6px;'>Hi, I'm Yusuke, an engineer based in Tokyo.</li><li style='margin-bottom:6px;'>According to recent reports, in this article, I analyze banner images with a VLM and explain how image analysis with a VLM works.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4772"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4772"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4772"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Image Analysis with a VLM: How Grounding and Object Detection Work, Explained with Banner Images" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8l5w74dr2jmhfzmz8to8.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4772">This article is an English version of my article in Japanese.</p>
+<p>Hi, I'm Yusuke, an engineer based in Tokyo. I build AI agents and machine learning models for industrial worksites, working on site with the people who do the work.</p>
+<p>According to recent reports, in this article, I analyze banner images with a VLM and explain how image analysis with a VLM works. A VLM (Vision-Language Model) is a model that looks at an image and answers in text. A banner image is an image used in social media ads and similar places, combining photos and text in one picture.</p>
+<p>This article is based on an article I published in July 2025, rewritten as an introduction to image analysis. The experiments and the evaluation of the models are as of July 2025. It includes my personal views and guesses. The banner images show Japanese text, because the experiments used Japanese banners. Figure 3 also has Japanese labels, which the text below it explains. The banner in most figures advertises a cat festival: the large text reads "Neko Fes" (cat festival).</p>
+<p>Original article (in Japanese): https://tech.algomatic.jp/entry/2025/07/18/145717.</p>
+<p>We analyzed the layout of banner images with a VLM and with existing image analysis methods. We learned three things.</p>
+<p>This chapter explains how a VLM analyzes an image, and the task this article works on.</p>
+<p>Sources indicate that A VLM takes an image and a question, and outputs an answer in text. Most VLMs process an image in three stages.</p>
+<p>Figure 1: From an image to an answer in a VLM.</p>
+<p>Figure 1 shows these three stages. The top row is stages 1 and 2, and the bottom row is stage 3. The image at the top left is the banner image used in section 1.2. Blue is image tokens, green is question tokens, and orange is answer tokens. A real VLM splits one image into several hundred patches or more. The figure simplifies this to 24.</p>
+<p>This mechanism tells us two properties of a VLM. First, the output of a VLM is always text. Second, a VLM can use the knowledge and reasoning ability of an LLM to understand an image. For example, a VLM can answer the question "What does this banner advertise?" in text.</p>
+<p>This article uses the task of understanding the layout of a banner image.</p>
+<p>Figure 2: An example of a banner image.</p>
+<p>Sources indicate that figure 2 is an example of a banner image. A photo of a cat, the text "Neko Fes" (cat festival), flag decorations, and the date and a button in the band at the bottom are all placed in one image.</p>
+<p>In a recent development, to edit a banner image with AI, the AI needs to understand the layout of the image. For example, replacing text or swapping a photo requires the positions of the text and the photo. In this article, understanding a layout means detecting the elements in the following table from an image.</p>
+<p>According to recent reports, A "variable", the last row of the table, is an element to replace when the same layout is used for another ad. For example, to advertise a dog event with the layout in Figure 2, you replace the cat photo and the text "Neko Fes". These two are variables.</p>
+<p>Figure 3: The elements to detect when understanding a layout.</p>
+<p>It has been revealed that figure 3 is the image in Figure 2 with frames drawn over the elements to detect. The color of a frame indicates the kind of element: red is an image, blue is text, purple is a shape, and orange is a component. Both pixel-level information such as position and size, and meaning-level information such as components and variables, need to be detected.</p>
+<p>It has been revealed that this chapter organizes which abilities a model needs to solve the task in chapter 1. Chapter 3 uses these three abilities to compare existing methods.</p>
+<p>Figure 4: Three abilities needed to understand a layout.</p>
+<p>Figure 4 compares the three abilities on the same banner image. From the left: grounding, semantic understanding, and reasoning. I drew the frames to illustrate what each ability answers.</p>
+<p>Recent findings suggest that here is an example of reasoning. To answer the question "Where is the thing you want when you are thirsty?", a model has to infer that the thing you want when you are thirsty is water, and then look for a bottle of water in the image. Judging that the words "Neko" and "Fes" in Figure 2 form one group also requires following reasons: they use the same font, and they read as one phrase.</p>
+<p>Understanding a layout needs all three abilities at the same time.</p>
+<p>This chapter explains what happened when we tried existing methods one by one, and which ability each method lacks.</p>
+<p>The first thing we tried was to give a banner image to a VLM and make it output the positions of the elements as coordinates.</p>
+<p>Recent findings suggest that in object detection, a rectangle around an object is expressed by 4 numbers, (x_min, y_min, x_max, y_max). This rectangle is called a bounding box.</p>
+<p>Figure 5: How a bounding box is expressed.</p>
+<p>Sources indicate that figure 5 demonstrates how a bounding box is expressed. The yellow rectangle is the bounding box. The coordinates of its top-left and bottom-right corners determine its position and size. The arrows at the top and left of the image are the coordinate axes: x is the horizontal position and y is the vertical position. The 0 and 1000 on the axes are the range of the coordinates Gemini outputs. The reason for this range is explained at the end of this section.</p>
+<p>Google shows a way to give an image to Gemini and make it output bounding boxes as JSON, under the name Spatial Understanding.</p>
+<p>Figure 6: The result of making Gemini output bounding boxes.</p>
+<p>Figure 6 is the result of trying this method on a banner image for a handheld fan. The blue frames are the bounding boxes Gemini output, and the text at the top left of each frame is the label Gemini gave. In the photo on the right, the person, the fan, and the bag are detected separately. On the text on the left, the frames are shifted away from the text, and one word is split into two frames. The precision was not enough for editing a layout.</p>
+<p>I think the reason for this result is in how a VLM produces its output. As explained in section 1.1, a VLM outputs its answer one token at a time. It outputs coordinates in the same way as text.</p>
+<p>Figure 7: How an object detection model and a VLM output coordinates.</p>
+<p>Figure 7 compares how coordinates are output. The top is a general object detection model, and the bottom is a VLM.</p>
+<p>Gemini's Spatial Understanding makes the model output coordinates as integers from 0 to 1000. As I understand it, this removes the decimal point so that one coordinate takes fewer tokens, and it brings the prediction of a coordinate closer to a classification problem: choosing one out of 1000 options.</p>
+<p>Set-of-Mark Prompting is a method that avoids making a VLM output coordinates.</p>
+<p>Figure 8: An example of Set-of-Mark Prompting (figure from the paper).</p>
+<p>Figure 8 is a figure from the paper. The left is the case where the original image is given, and the right is the case where the image with numbers is given. Set-of-Mark works in the following steps.</p>
+<p>The VLM can point to a region by using its number in the answer. The mapping between numbers and regions is known from step 1, so the answer can be linked to a position in the image without the VLM outputting coordinates.</p>
+<p>Figure 9: Failure cases of Set-of-Mark Prompting (figure from the paper).</p>
+<p>Sources indicate that figure 9 reveals the failure cases the paper lists. The paper points out the following problems.</p>
+<p>A banner image has many small elements such as text and decorations, so I think these problems are likely to occur.</p>
+<p>Recent findings suggest that OCR (Optical Character Recognition) is a technology that detects text in an image and recognizes its content. Many OCR systems are offered as API services.</p>
+<p>Figure 10: Text detected by an OCR service.</p>
+<p>According to recent reports, figure 10 is the result of processing the image in Figure 2 with an OCR service. The blue frames are the positions of the detected characters, and the list on the right is the recognized text. The content of the text is recognized. The frames are larger than the characters, so we could not get the size of the text from the frames.</p>
+<p>Sources indicate that OCR is designed to recognize the content of text. For understanding a layout, the following information is missing.</p>
+<p>The color of text can be obtained from the colors of the pixels, if the region of the text can be cut out precisely. However, banner images use a wide variety of fonts, so cutting out the region of the text precisely is itself a hard problem.</p>
+<p>It has been revealed that object detection and segmentation are technologies that output positions in an image. Locating a position is grounding, so these two are models with grounding ability. Many pretrained models are publicly available.</p>
+<p>Figure 11: Regions produced by the Segment Anything Model.</p>
+<p>Figure 11 is the result of splitting the image in Figure 2 into regions with the Segment Anything Model. Different colors show different regions. The image is split finely, down to the eyes and nose of the cat and each character of the text. On the other hand, the output does not include what each region is. So the layout cannot be obtained directly from this result.</p>
+<p>There are two problems in using these models to understand a layout.</p>
+<p>It has been revealed that there is research that puts the reasoning ability of an LLM and the grounding ability of segmentation into one model. Here are two approaches.</p>
+<p id="sec-mid-4772">Figure 12: Two architectures of LLMs that can do segmentation (simplified).</p>
+<p>Figure 12 is a simplified drawing of the two architectures. A model marked "trained" is trained, and a model marked "frozen" has its parameters frozen. A mask generation model is a model that outputs a mask representing a region.</p>
+<p>Recent findings suggest that each has a weakness. The top architecture uses an open LLM that can be trained, so its reasoning ability is limited by that LLM. The bottom architecture freezes the mask generation model, so the ability to cut out regions itself does not change with training.</p>
+<p>It has been revealed that document AI is AI for understanding documents. It detects where the text and figures are in a document. LayoutParser is a representative tool.</p>
+<p>Figure 13: Document layout detection with LayoutParser (figure from the paper).</p>
+<p>Industry observers note that figure 13 is a figure from the LayoutParser paper. It detects the regions of text and figures in three kinds of documents: a paper, a magazine, and a historical document.</p>
+<p>Recent findings suggest that I think the difference between a document and a banner image is the complexity of the layout. A document has rules for columns and the positions of headings. A banner image uses a wide variety of fonts, and has no rules for where text is placed.</p>
+<p>There is also research on generating designs with an LLM.</p>
+<p>According to recent reports, what these studies deal with is generating a layout. They do not deal with detecting the layout of an existing image in detail, which is grounding.</p>
+<p>Sources indicate that bannerAgency has a step in which a VLM looks at the generated design and gives instructions for corrections. The problem in section 3.1 matters here too. To give a fine instruction such as "move the text 3 px to the left and it will not overlap the face in the background", the VLM needs to detect positions precisely.</p>
+<p>The problems in sections 3.1 to 3.7 could be solved by training a dedicated model on banner images. However, training has a cost, and a trained model has two risks.</p>
+<p>This chapter explains the approach we took for the problems in chapter 3.</p>
+<p>Figure 14: The gap between language and coordinates/pixels.</p>
+<p>Figure 14 arranges the information handled in understanding a layout by its level of abstraction. The vertical direction is abstraction: higher at the top and lower at the bottom. "Language" at the top is information such as "there is a photo of a cat" and "this is an element to replace". "Coordinates / pixels" at the bottom is information such as position and size.</p>
+<p>According to recent reports, earlier AI was good at tasks with low abstraction. Problems with high abstraction were solved by having people design features and replace them with problems with low abstraction. Today's LLMs and VLMs can flexibly solve tasks with high abstraction, such as answering questions in natural language.</p>
+<p>Understanding a layout requires solving high-abstraction tasks and low-abstraction tasks at the same time. So we took the following combination.</p>
+<p>Figure 15: Combining a closed LLM with a model that can do grounding.</p>
+<p>In a recent development, figure 15 is the whole of our method. The left is the input image, the center is the two models, and the right is the output. A closed LLM is an LLM offered through an API whose weights are not public. A grounding model is a model that can output positions, such as an object detector. Neither model is trained. The LLM makes the high-abstraction judgments, and the grounding model locates positions.</p>
+<p>We chose this combination for three reasons.</p>
+<p>In contrast, there is the approach of preparing pairs of inputs and outputs and training one model to do everything. A model made this way is called an end-to-end model. Once datasets can be built automatically, an end-to-end model also becomes an option.</p>
+<p>Not training the models has two advantages.</p>
+<p>The first is that the things to detect can be changed right away. Handling a new target without training is called zero-shot. When the things to detect increase, we only have to change the instruction text given to the LLM (the prompt).</p>
+<p>It has been revealed that the second is that the VLM can remove the errors of the model that outputs positions. Object detection and OCR models sometimes output detections that are clearly wrong. In this article, I call these wrong detections noise. If the processing continues with the noise left in, all the later results break. Reducing the noise with the object detection model alone requires retraining. When it is combined with a VLM, we can make the VLM remove the noise just by changing the prompt.</p>
+<p>Figure 16: Where each method stands in terms of ability (not a quantitative evaluation).</p>
+<p>Figure 16 arranges the methods in chapter 3 and our method by two abilities. The horizontal direction is semantic understanding and reasoning ability, and the vertical direction is grounding ability. Right and up are higher. The yellow circle, "Ours", is our method. This chart demonstrates my own assessment, not measured values.</p>
+<p>This chapter indicates two examples of processing built on the approach in chapter 4. I omit the details of the processing and show the structure and the results. What we checked is the results on 2 banner images.</p>
+<p>The first is the processing that detects image variables, among the "variables" in the table in chapter 1. To advertise a dog event with the layout in Figure 2, you replace the cat photo with a dog photo. The processing detects images to replace, like this cat photo.</p>
+<p>This processing has two stages.</p>
+<p>Figure 17: The structure of the processing that detects image variables.</p>
+<p>Recent findings suggest that figure 17 is the structure of this processing. The VLM at the top handles language information, the object detection model at the bottom handles coordinate information, and the object detection model complements the grounding ability of the VLM.</p>
+<p>Figure 18: Detected image variables (the cat banner).</p>
+<p>In a recent development, figure 18 is the result on the image in Figure 2. The frames are the images detected as variables. The cat photo and the flag decorations at the top right are detected.</p>
+<p>What is hard in this image is judging which decorations are variables. The flag decorations are material that matches the content, a festival, so they are variables. The round decorations in the background can be used even if the content changes, so they are not variables. The result follows this judgment. This judgment uses the reasoning ability of the VLM.</p>
+<p>Figure 19: Detected image variables (the fan banner).</p>
+<p>According to recent reports, figure 19 is the result on the same fan banner as Figure 6. The whole photo on the right is detected as one variable. In Figure 6, Gemini detected the person, the fan, and the bag separately. What gets replaced when editing a layout is the whole photo, so Figure 19 is the intended result.</p>
+<p>In a recent development, the things to detect can be changed with the prompt. For example, if a requirement comes up to detect the face and the fan separately, we can handle it by changing the prompt, without retraining a model.</p>
+<p>Sources indicate that the second is the processing that detects the position of text. As section 3.3 shows, OCR alone does not give the precise position and size of text. So we combined models that output the position of text with a VLM.</p>
+<p>Figure 20: The structure of the processing that detects the position of text.</p>
+<p>In a recent development, figure 20 is the structure of this processing. The difference from Figure 17 is that two models complement the VLM: a model that detects colors and an OCR model. The noise output by these two models is removed by the VLM, as explained in chapter 4.</p>
+<p>Figure 21: Detected positions of text.</p>
+<p>Recent findings suggest that figure 21 is the result on the fan banner. The green frames are the positions of the detected characters. Each of the large characters is surrounded by a frame that fits the size of the character. Compared with the OCR result in Figure 10, the frames are closer to the size of the characters. Some of the small characters at the top and the characters in the button have no frame, and we are continuing to improve this.</p>
+<p>This chapter turns the content up to chapter 5 into a guideline for designing image analysis with a VLM. This chapter is my own view.</p>
+<p>LLMs and VLMs have tasks they are good at and tasks they are bad at.</p>
+<p>In a recent development, the left column is high-abstraction tasks that can be expressed in language. The right column is low-abstraction tasks that involve numbers and coordinates.</p>
+<p>Figure 22: The gap between the world of language and the physical world.</p>
+<p>Figure 22 extends Figure 14 beyond image analysis. The top is the world of language, the bottom is the physical world, and the vertical direction is abstraction. Coordinates in an image are information on the side of the physical world at the bottom. I think that because LLMs developed on language, which is easy to handle, tasks that need a correspondence with the physical world, such as coordinates, have remained weak points.</p>
+<p>So when you design processing that analyzes images with a VLM, I recommend thinking in the following order.</p>
+<p>Figure 23: Separating tasks solved in language from tasks solved in coordinates.</p>
+<p>According to recent reports, figure 23 applies these steps to understanding the layout of a banner image. The left is the original task, the center is the small tasks after splitting, and the right is the models they are given to. Green is the tasks solved in language and the VLM. Teal is the tasks solved in coordinates and the specialist models.</p>
+<p>With this separation, the precision of each specialist model can be improved on its own. When the things to detect increase, you only have to add a tool or change the prompt.</p>
+<p>It has been revealed that research on giving LLMs grounding ability is progressing, as section 3.5 indicates. A time may come when one model can solve all the tasks.</p>
+<p id="sec-end-4772">For papers with three or more authors, I give the first author followed by "et al.".</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-vae-architecture-explained-how-training-and-data-generat-2413.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: VAE Architecture Explained: How Training and Data Generation Work</a></li><li><a href="breaking-scheduled-backend-job-enhancement-for-customer-reports-e-4757.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Scheduled Backend Job Enhancement for Customer Reports Explained With Observable Results</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/yusuke_post/image-analysis-with-a-vlm-how-grounding-and-object-detection-work-explained-with-banner-images-3akp" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-chinese-state-media-claims-trump-is-open-to-expandi-4773.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4773. Industry News: Chinese state media claims Trump is open</a></div>
+        <div><a href="tech-report-samsung-expands-taylor-texas-site-to-five-fabs-in-up--4771.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4771. Tech Report: Samsung expands Taylor, Texas site to five &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-vae-architecture-explained-how-training-and-data-generat-2413.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2413. Breaking: VAE Architecture Explained: How Training and Data Generation Work
+        </a>
+        
+        <a href="how-long-does-digital-marketing-actually-take-to-work-for-a-profe-4865.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4865. How Long Does Digital Marketing Actually Take To Work For A Professional Services Firm?
+        </a>
+        
+        <a href="your-scanned-pdf-isnt-searchable-how-ocr-text-layers-actually-wor-4765.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4765. Your scanned PDF isn't searchable: how OCR text layers actually work
+        </a>
+        
+        <a href="breaking-scheduled-backend-job-enhancement-for-customer-reports-e-4757.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4757. Breaking: Scheduled Backend Job Enhancement for Customer Reports Explained With Observable Results
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="spurs-star-victor-wembanyama-prioritizing-fun-4873.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4873. Spurs star Victor Wembanyama prioritizing fun</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-holds-interest-rates-at-4-as-energy-prices-ease-4872.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4872. Bank of England holds interest rates at 4% as energy prices ease</a></li><li style="margin-bottom:5px;"><a href="top-us-democrat-probes-whether-doj-fbi-protected-jensen-huang-in--4871.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4871. Top U.S. Democrat probes whether DOJ, FBI protected Jensen Huang in Nvidia chip-smuggling case</a></li><li style="margin-bottom:5px;"><a href="how-much-bigger-is-canada-than-the-us-what-maps-show-4870.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4870. How much bigger is Canada than the U.S.? What maps show</a></li><li style="margin-bottom:5px;"><a href="ns-women-desperate-for-solutions-to-painful-and-lengthy-wait-for--4869.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4869. N.S. women desperate for solutions to ‘painful’ and lengthy wait for gynecology care</a></li><li style="margin-bottom:5px;"><a href="breaking-european-union-leaders-rally-behind-zelensky-after-trump-4868.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4868. Breaking: European Union leaders rally behind Zelensky after Trump chides him at G20 summit</a></li><li style="margin-bottom:5px;"><a href="police-faced-major-allegations-in-2026-one-expert-says-its-the-ti-4867.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4867. Police faced major allegations in 2026. One expert says it’s the ‘tip of the iceberg’</a></li><li style="margin-bottom:5px;"><a href="bank-of-england-defies-market-expectations-on-interest-rates-vote-4866.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4866. Bank of England defies market expectations on interest rates vote</a></li><li style="margin-bottom:5px;"><a href="how-long-does-digital-marketing-actually-take-to-work-for-a-profe-4865.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4865. How Long Does Digital Marketing Actually Take To Work For A Professional Services Firm?</a></li><li style="margin-bottom:5px;"><a href="breaking-most-of-the-world-isnt-using-ai-yetheres-how-to-build-yo-4864.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4864. Breaking: Most Of The World Isn&#x27;t Using AI Yet—Here&#x27;s How To Build Your Lead Now</a></li><li style="margin-bottom:5px;"><a href="why-governed-ai-will-define-finances-return-on-labor-in-2027-4863.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4863. Why Governed AI Will Define Finance’s Return On Labor In 2027</a></li><li style="margin-bottom:5px;"><a href="tech-report-the-modernization-paradox-how-dedicated-coes-are-solv-4862.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4862. Tech Report: The Modernization Paradox: How Dedicated CoEs Are Solving Enterprise Cloud Debt Without Derailing Roadmaps</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

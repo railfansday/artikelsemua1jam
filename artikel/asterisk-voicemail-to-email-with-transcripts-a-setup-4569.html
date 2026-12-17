@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asterisk Voicemail to Email With Transcripts: A Setup</title>
+    <meta name="description" content="Industry observers note that thesis: voicemail to email in Asterisk takes about ten lines of config. Voicemail to email that people trust, with a readable ">
+    <meta name="keywords" content="asterisk, voicemail, email, transcripts, setup">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/asterisk-voicemail-to-email-with-transcripts-a-setup-4569.html">
+    <meta property="og:title" content="Asterisk Voicemail to Email With Transcripts: A Setup">
+    <meta property="og:description" content="Industry observers note that thesis: voicemail to email in Asterisk takes about ten lines of config. Voicemail to email that people trust, with a readable ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fix4bsucrrfgdvnra9p76.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/asterisk-voicemail-to-email-with-transcripts-a-setup-4569.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Asterisk Voicemail to Email With Transcripts: A Setup", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fix4bsucrrfgdvnra9p76.jpg"], "datePublished": "2026-12-17T04:48:14", "dateModified": "2026-12-17T04:58:53.928924", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/asterisk-voicemail-to-email-with-transcripts-a-setup-4569.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Asterisk Voicemail to Email With Transcripts: A Setup", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/asterisk-voicemail-to-email-with-transcripts-a-setup-4569.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Asterisk Voicemail to Email With Transcripts: A Setup?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that thesis: voicemail to email in Asterisk takes about ten lines of config. Voicemail to email that people trust, with a readable transcript, mail that lands in the inbox instead of spam, and no lost messages when something fails, is a small pipeline you have to design on pu"}}, {"@type": "Question", "name": "What are the key details about Asterisk Voicemail to Email With Transcripts: A Setup?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that quick answer: how do you send Asterisk voicemail to email with a transcript? Enable attach=yes and an email address on the mailbox in voicemail.conf, point mailcmd at a wrapper script, and let that script transcribe the WAV attachment (for example with whisper.cpp), add the tex"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T04:48:14">
+    <meta property="article:modified_time" content="2026-12-17T04:58:53.928924">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Asterisk Voicemail to Email With Transcripts: A Setup">
+    <meta name="twitter:description" content="Industry observers note that thesis: voicemail to email in Asterisk takes about ten lines of config. Voicemail to email that people trust, with a readable ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fix4bsucrrfgdvnra9p76.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚠️ Warning</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Asterisk Voicemail to Email With Transcripts: A Setup</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 4 min read (733 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Asterisk Voicemail to Email With Transcripts: A Setup%20https://railfansday.github.io/artikelsemua1jam/artikel/asterisk-voicemail-to-email-with-transcripts-a-setup-4569.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Asterisk Voicemail to Email With Transcripts: A Setup&url=https://railfansday.github.io/artikelsemua1jam/artikel/asterisk-voicemail-to-email-with-transcripts-a-setup-4569.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that thesis: voicemail to email in Asterisk takes about ten lines of config.</li><li style='margin-bottom:6px;'>Sources indicate that quick answer: how do you send Asterisk voicemail to email with a transcript?</li><li style='margin-bottom:6px;'>I wrote this with help from AI tools and checked every config line and claim myself.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4569"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4569"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4569"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Asterisk Voicemail to Email With Transcripts: A Setup" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fix4bsucrrfgdvnra9p76.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4569">Industry observers note that thesis: voicemail to email in Asterisk takes about ten lines of config. Voicemail to email that people trust, with a readable transcript, mail that lands in the inbox instead of spam, and no lost messages when something fails, is a small pipeline you have to design on purpose. This is the setup I use on Asterisk and FreePBX systems: built-in voicemail for capture, a mail wrapper for transcription, and a proper SMTP relay for delivery.</p>
+<p>Sources indicate that quick answer: how do you send Asterisk voicemail to email with a transcript? Enable attach=yes and an email address on the mailbox in voicemail.conf, point mailcmd at a wrapper script, and let that script transcribe the WAV attachment (for example with whisper.cpp), add the text to the email body, and pass it to sendmail. Relay mail through an authenticated SMTP server with SPF and DKIM.</p>
+<p>I wrote this with help from AI tools and checked every config line and claim myself. I run Loop Origin, a software studio that builds and maintains VoIP and PBX systems like this one.</p>
+<p>Sources indicate that this post is part of my VoIP/PBX and contact center cluster. It pairs with Asterisk Call Recording Storage: Retention &amp; Encryption, Asterisk CRM Integration: Screen Pops, Click-to-Dial, Logs and Real-Time Call Center Wallboards From Asterisk AMI. Recordings and wallboards cover answered calls. Voicemail is where the missed ones end up, and in small businesses those are often the sales calls.</p>
+<p>Three design choices matter here. Asterisk keeps the voicemail on disk no matter what happens to the email. Transcription happens outside Asterisk, so a slow model never touches call handling. And mail goes through an authenticated relay, not straight out of the PBX on port 25.</p>
+<p>On FreePBX, the same settings live in the voicemail settings for each extension (email address, email attachment, delete after email) and in the voicemail admin settings for the global mail command.</p>
+<p>Recent findings suggest that asterisk writes the complete MIME email to a temporary file and runs mailcmd with that file on stdin. The wrapper only saves it to a queue, so it returns immediately:.</p>
+<p>A small worker (a systemd service or a cron job every minute) processes the queue:.</p>
+<p>In a recent development, if sending fails, the file stays in the queue and the next run retries it. If transcription fails, the email still goes out with the audio. Nothing in this path can lose the voicemail itself, because the original remains in the Asterisk spool.</p>
+<p id="sec-mid-4569">Recent findings suggest that mail sent straight from a PBX IP usually lands in spam or gets refused. Install msmtp as the sendmail binary and relay through your email provider or a transactional mail service:.</p>
+<p>Industry observers note that then publish SPF for the relay, enable DKIM signing on the sending domain and add a DMARC record. Keep the secret file readable only by the user that runs the worker.</p>
+<p>For most small offices running their own Asterisk box, a small English model on a separate VM is a sensible default: it keeps call audio in-house, and voicemail is short enough that a CPU-only model is usually fine. Test on your real messages before you choose a model size; phone audio at 8 kHz is harder than the clean speech most demos use.</p>
+<p>No. Asterisk's voicemail app records, stores and emails messages. Transcription comes from an external engine you connect, such as a mail wrapper like the one above or a commercial add-on.</p>
+<p>Recent findings suggest that yes. FreePBX uses the same Asterisk voicemail app. Set the email and attachment options per extension and point the mail command at your wrapper in the voicemail admin settings.</p>
+<p>Not with this design. The wrapper only writes a file to a queue, and a separate worker transcribes later, ideally on another VM.</p>
+<p>According to recent reports, it will be sometimes, especially with names and numbers on phone audio. Label it as automatic, keep the audio attached and always show the caller ID.</p>
+<p>According to recent reports, only once delivery is proven reliable. Until then keep delete=no, so a mail failure never means a lost message.</p>
+<p>It depends on your industry and region. Treat transcripts like the audio: limit recipients, set retention, and get advice if you handle health or payment data.</p>
+<p id="sec-end-4569">Watch on YouTube: Resume Boost AI · PixelValut · Daily AI News By Ali.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="i-built-the-kanto-themed-desk-setup-my-10-year-old-self-would-hav-3724.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I built the Kanto-themed desk setup my 10-year-old self would have lost his mind over</a></li><li><a href="how-to-run-a-job-search-like-a-project-a-notion-tracker-setup-3671.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How to Run a Job Search Like a Project: A Notion Tracker Setup</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/muhammadalimughal/asterisk-voicemail-to-email-with-transcripts-a-setup-5gjp" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="workday-autofill-messed-up-your-resume-fix-it-first-4570.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4570. Workday Autofill Messed Up Your Resume? Fix It First</a></div>
+        <div><a href="your-mv3-service-worker-will-die-mid-session-persist-the-tab-cach-4568.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4568. Your MV3 service worker will die mid-session. Persist t &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="very-scary-flair-airlines-passenger-warns-others-after-receiving--3952.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3952. ‘Very scary’: Flair Airlines passenger warns others after receiving convincing scam email
+        </a>
+        
+        <a href="i-built-the-kanto-themed-desk-setup-my-10-year-old-self-would-hav-3724.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3724. I built the Kanto-themed desk setup my 10-year-old self would have lost his mind over
+        </a>
+        
+        <a href="how-to-run-a-job-search-like-a-project-a-notion-tracker-setup-3671.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3671. How to Run a Job Search Like a Project: A Notion Tracker Setup
+        </a>
+        
+        <a href="next-stop-the-famous-dutch-town-of-aptio-setup-utility-3316.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3316. Next stop – the famous Dutch town of Aptio Setup Utility
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-kelownas-policing-shake-up-sparks-concerns-about-cr-4592.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4592. Latest Update: Kelowna’s policing shake-up sparks concerns about crime-fighting gap</a></li><li style="margin-bottom:5px;"><a href="watchdog-calls-for-review-of-military-police-powers-after-failure-4591.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4591. Watchdog calls for review of military police powers after ‘failures’ in probe of CFB Edmonton fire</a></li><li style="margin-bottom:5px;"><a href="latest-update-iranian-students-protest-mass-dormitory-evictions-t-4590.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4590. Latest Update: Iranian Students Protest Mass Dormitory Evictions Triggered By Emergency Power-Saving Measures</a></li><li style="margin-bottom:5px;"><a href="latest-update-wuxi-biologics-ireland-wins-partnership-alliance-of-4589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4589. Latest Update: WuXi Biologics Ireland Wins Partnership Alliance of the Year at the 2026 Pharma Industry Awards</a></li><li style="margin-bottom:5px;"><a href="albanesecormier-expands-texas-footprint-with-acquisition-of-the-f-4588.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4588. AlbaneseCormier Expands Texas Footprint with Acquisition of The Fountains at Farah, a 595,061 Square Foot Power-Lifestyle Center in El Paso</a></li><li style="margin-bottom:5px;"><a href="up-12-why-are-megaport-shares-jumping-higher-today-4587.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4587. Up 12%: Why are Megaport shares jumping higher today?</a></li><li style="margin-bottom:5px;"><a href="what-sort-of-returns-can-you-expect-from-the-vhy-etf-next-year-4586.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4586. What sort of returns can you expect from the VHY ETF next year?</a></li><li style="margin-bottom:5px;"><a href="tech-report-googles-fresh-test-for-ai-agents-dont-take-their-word-4585.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4585. Tech Report: Google’s fresh test for AI agents: Don’t take their word for it</a></li><li style="margin-bottom:5px;"><a href="shaw-initiates-on-ariana-resources-with-1-price-target-4584.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4584. Shaw initiates on Ariana Resources with $1 price target</a></li><li style="margin-bottom:5px;"><a href="pm-carney-fined-100-over-failure-to-disclose-friendship-with-tele-4583.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4583. PM Carney fined $100 over failure to disclose friendship with Telesat CEO</a></li><li style="margin-bottom:5px;"><a href="we-were-so-exposed-woman-speaks-out-after-google-account-was-hack-4582.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4582. ‘We were so exposed’: Woman speaks out after Google account was hacked</a></li><li style="margin-bottom:5px;"><a href="porter-pilots-reach-deal-with-airline-averting-strike-4581.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4581. Porter pilots reach deal with airline, averting strike</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

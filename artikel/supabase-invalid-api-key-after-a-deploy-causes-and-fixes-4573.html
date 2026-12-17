@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supabase &quot;Invalid API key&quot; after a deploy: causes and fixes</title>
+    <meta name="description" content="According to recent reports, the app worked in the preview. You deployed, and now sign-in does nothing, lists are empty, and the browser console shows a 40">
+    <meta name="keywords" content="supabase, invalid, deploy, causes, fixes">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/supabase-invalid-api-key-after-a-deploy-causes-and-fixes-4573.html">
+    <meta property="og:title" content="Supabase &quot;Invalid API key&quot; after a deploy: causes and fixes">
+    <meta property="og:description" content="According to recent reports, the app worked in the preview. You deployed, and now sign-in does nothing, lists are empty, and the browser console shows a 40">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk5owvygeatfzrylf9nsz.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/supabase-invalid-api-key-after-a-deploy-causes-and-fixes-4573.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Supabase \"Invalid API key\" after a deploy: causes and fixes", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk5owvygeatfzrylf9nsz.png"], "datePublished": "2026-12-17T04:47:20", "dateModified": "2026-12-17T04:58:54.722883", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/supabase-invalid-api-key-after-a-deploy-causes-and-fixes-4573.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Supabase \"Invalid API key\" after a deploy: causes and fixes", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/supabase-invalid-api-key-after-a-deploy-causes-and-fixes-4573.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Supabase \"Invalid API key\" after a deploy: causes and fixes?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, the app worked in the preview. You deployed, and now sign-in does nothing, lists are empty, and the browser console shows a 401 with the message “Invalid API key”. The page itself loads fine, so an uptime monitor stays green. This is one of the most common failures in ap"}}, {"@type": "Question", "name": "What are the key details about Supabase \"Invalid API key\" after a deploy: causes and fixes?", "acceptedAnswer": {"@type": "Answer", "text": "Every request from your app to Supabase carries a project key in the apikey header. Supabase checks that key before it looks at your tables, auth settings or policies. “Invalid API key” means the key arrived, but it is not a valid key for the project the request was sent to. A related message, “No A"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T04:47:20">
+    <meta property="article:modified_time" content="2026-12-17T04:58:54.722883">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Supabase &quot;Invalid API key&quot; after a deploy: causes and fixes">
+    <meta name="twitter:description" content="According to recent reports, the app worked in the preview. You deployed, and now sign-in does nothing, lists are empty, and the browser console shows a 40">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk5owvygeatfzrylf9nsz.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Supabase "Invalid API key" after a deploy: causes and fixes</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 5 min read (962 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Supabase &quot;Invalid API key&quot; after a deploy: causes and fixes%20https://railfansday.github.io/artikelsemua1jam/artikel/supabase-invalid-api-key-after-a-deploy-causes-and-fixes-4573.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Supabase &quot;Invalid API key&quot; after a deploy: causes and fixes&url=https://railfansday.github.io/artikelsemua1jam/artikel/supabase-invalid-api-key-after-a-deploy-causes-and-fixes-4573.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, the app worked in the preview.</li><li style='margin-bottom:6px;'>Every request from your app to Supabase carries a project key in the apikey header.</li><li style='margin-bottom:6px;'>Supabase projects now have two kinds of client key: the older JWT-style anon key, and the newer publishable key that starts with sb_publishable_.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4573"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4573"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4573"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" a="" after="" alt="Supabase " and="" api="" causes="" deploy:="" fixes"="" invalid="" key"="" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk5owvygeatfzrylf9nsz.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4573">According to recent reports, the app worked in the preview. You deployed, and now sign-in does nothing, lists are empty, and the browser console shows a 401 with the message “Invalid API key”. The page itself loads fine, so an uptime monitor stays green. This is one of the most common failures in apps built with Lovable, Bolt, Replit, v0 or Cursor on top of Supabase, and it is almost always configuration rather than code.</p>
+<p>Every request from your app to Supabase carries a project key in the apikey header. Supabase checks that key before it looks at your tables, auth settings or policies. “Invalid API key” means the key arrived, but it is not a valid key for the project the request was sent to. A related message, “No API key found in request”, means the header was empty.</p>
+<p>Supabase projects now have two kinds of client key: the older JWT-style anon key, and the newer publishable key that starts with sb_publishable_. Both are meant for frontend code. The secret keys (service_role or sb_secret_) are for servers only and should never be shipped to the browser.</p>
+<p>Most Vite apps read the values like this, with names such as VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY or VITE_SUPABASE_PUBLISHABLE_KEY:.</p>
+<p>In a recent development, vite only exposes variables whose names start with VITE_, and it copies their values into the JavaScript at build time. If the variable is not set on the host that runs the build, the value is undefined in production even though your local .env file has it. Next.js works the same way with the NEXT_PUBLIC_ prefix.</p>
+<p>This is common when an app is moved from the builder’s own hosting to Vercel or Netlify, or exported to GitHub. The .env file is often not committed, so the new host never sees the values.</p>
+<p>An AI edit, or a template revision, renames VITE_SUPABASE_ANON_KEY to VITE_SUPABASE_PUBLISHABLE_KEY in the code but not in the hosting settings, or the other way round. Search the codebase for every place the client is created and compare the exact names with what the host has.</p>
+<p>Because the values are baked in at build time, adding or changing a variable in the hosting dashboard does nothing until you build and deploy again. If you fixed the variable and the error is still there, trigger a fresh deploy.</p>
+<p>Industry observers note that hosts such as Vercel and Netlify let you set variables separately for production, preview and development. A key that exists only in preview makes preview deployments work and production fail, which is especially confusing because the preview is what you tested.</p>
+<p>Sources indicate that if you have a staging and a production Supabase project, it is easy to pair the production URL with the staging key. Each key only works against its own project, so the result is “Invalid API key”. The project reference in the URL (the part before .supabase.co) should match the project you copied the key from in the dashboard.</p>
+<p>According to recent reports, if someone regenerated the project’s keys, or switched off the legacy anon and service_role keys after moving to the publishable and secret keys, every build still carrying the old key fails. Update the variable everywhere it is set, then rebuild.</p>
+<p>Industry observers note that keys pasted with surrounding quotes, a trailing space or newline, or only part of the string will be rejected. The old JWT-style keys are long and easy to truncate when copied.</p>
+<p>You can usually find the cause in a couple of minutes without touching code:.</p>
+<p id="sec-mid-4573">Sources indicate that if the requests go to undefined/auth/v1/... or a URL that is not Supabase at all, the URL variable is the one missing.</p>
+<p>Row-level security problems look similar from the outside (empty pages, saves that do nothing) but the network tab tells them apart. With RLS, the key is accepted and then:.</p>
+<p>If you see those, the keys are fine and the fix is in your policies, not your environment variables.</p>
+<p>Recent findings suggest that if you ask an AI builder to fix it, be specific: name the error, the variable names and what you already confirmed, and ask it not to change anything else. See how to write a fix prompt.</p>
+<p>It has been revealed that this error never reveals up as a server outage. It shows up as a login that silently fails, so the only reliable way to catch it is to sign in after each deploy. A short check that logs in with a test account a few minutes after every deploy finds it before your users do. See how to monitor your login flow and smoke testing after each deploy.</p>
+<p>Recent findings suggest that flowsiren’s Login works check signs in to your app with a test account and records console errors and failed requests, so a failure shows the “Invalid API key” response alongside a screenshot. Pro runs it after each deploy and writes a fix prompt for your builder. Start free.</p>
+<p>Is it safe to put the Supabase anon or publishable key in frontend code?</p>
+<p>In a recent development, yes. That key is designed to be public and only grants what your row-level security policies allow. Never put the service_role or secret key in frontend code.</p>
+<p>Why does the error appear only on the live site and not in preview?</p>
+<p>The preview and the production build often read keys from different places. A variable set for one environment, or added after the last build, will be missing from the other.</p>
+<p>Does "Invalid API key" mean my row-level security policies are wrong?</p>
+<p>No. RLS problems show up as empty results or a "violates row-level security policy" error. "Invalid API key" means Supabase rejected the key before any policy ran.</p>
+<p id="sec-end-4573">Originally published on the Flowsiren blog.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-free-investing-calculators-you-can-embed-with-one-iframe-344.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Free investing calculators you can embed with one iframe (no API key, no cookies)</a></li><li><a href="why-is-performance-max-wasting-my-budget-6-causes-and-how-to-fix--3317.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Why Is Performance Max Wasting My Budget? 6 Causes and How to Fix Each One</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/nex_zen_bc60c43a3aece3575/supabase-invalid-api-key-after-a-deploy-causes-and-fixes-2f" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-why-ai-built-apps-break-after-launch-and-how-to-catch-4574.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4574. Tech Report: Why AI-built apps break after launch, and </a></div>
+        <div><a href="breaking-how-to-monitor-your-login-flow-and-why-it-breaks-silentl-4572.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4572. Breaking: How to monitor your login flow, and why it br &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-free-investing-calculators-you-can-embed-with-one-iframe-344.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #344. Breaking: Free investing calculators you can embed with one iframe (no API key, no cookies)
+        </a>
+        
+        <a href="supabase-vs-retool-2026-which-one-wins-4284.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4284. Supabase vs Retool (2026): Which One Wins?
+        </a>
+        
+        <a href="yrd-key-deadline-rosen-a-longstanding-law-firm-encourages-yiren-d-3917.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3917. YRD KEY DEADLINE: ROSEN, A LONGSTANDING LAW FIRM, Encourages Yiren Digital Ltd. Investors to Secure Counsel Before Important December 28 Deadline in Securities Class Action First Filed by the Firm - YRD
+        </a>
+        
+        <a href="independence-realty-3-key-takeaways-for-long-term-investors-3880.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3880. Independence Realty: 3 Key Takeaways for Long-Term Investors
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-kelownas-policing-shake-up-sparks-concerns-about-cr-4592.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4592. Latest Update: Kelowna’s policing shake-up sparks concerns about crime-fighting gap</a></li><li style="margin-bottom:5px;"><a href="watchdog-calls-for-review-of-military-police-powers-after-failure-4591.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4591. Watchdog calls for review of military police powers after ‘failures’ in probe of CFB Edmonton fire</a></li><li style="margin-bottom:5px;"><a href="latest-update-iranian-students-protest-mass-dormitory-evictions-t-4590.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4590. Latest Update: Iranian Students Protest Mass Dormitory Evictions Triggered By Emergency Power-Saving Measures</a></li><li style="margin-bottom:5px;"><a href="latest-update-wuxi-biologics-ireland-wins-partnership-alliance-of-4589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4589. Latest Update: WuXi Biologics Ireland Wins Partnership Alliance of the Year at the 2026 Pharma Industry Awards</a></li><li style="margin-bottom:5px;"><a href="albanesecormier-expands-texas-footprint-with-acquisition-of-the-f-4588.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4588. AlbaneseCormier Expands Texas Footprint with Acquisition of The Fountains at Farah, a 595,061 Square Foot Power-Lifestyle Center in El Paso</a></li><li style="margin-bottom:5px;"><a href="up-12-why-are-megaport-shares-jumping-higher-today-4587.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4587. Up 12%: Why are Megaport shares jumping higher today?</a></li><li style="margin-bottom:5px;"><a href="what-sort-of-returns-can-you-expect-from-the-vhy-etf-next-year-4586.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4586. What sort of returns can you expect from the VHY ETF next year?</a></li><li style="margin-bottom:5px;"><a href="tech-report-googles-fresh-test-for-ai-agents-dont-take-their-word-4585.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4585. Tech Report: Google’s fresh test for AI agents: Don’t take their word for it</a></li><li style="margin-bottom:5px;"><a href="shaw-initiates-on-ariana-resources-with-1-price-target-4584.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4584. Shaw initiates on Ariana Resources with $1 price target</a></li><li style="margin-bottom:5px;"><a href="pm-carney-fined-100-over-failure-to-disclose-friendship-with-tele-4583.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4583. PM Carney fined $100 over failure to disclose friendship with Telesat CEO</a></li><li style="margin-bottom:5px;"><a href="we-were-so-exposed-woman-speaks-out-after-google-account-was-hack-4582.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4582. ‘We were so exposed’: Woman speaks out after Google account was hacked</a></li><li style="margin-bottom:5px;"><a href="porter-pilots-reach-deal-with-airline-averting-strike-4581.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4581. Porter pilots reach deal with airline, averting strike</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

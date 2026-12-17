@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: How to monitor your login flow, and why it breaks silently</title>
+    <meta name="description" content="Login is the most important page in most apps, and the one an uptime monitor understands least. The page that holds the form loads fine, the server answers">
+    <meta name="keywords" content="monitor, login, flow, breaks, silently">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/breaking-how-to-monitor-your-login-flow-and-why-it-breaks-silentl-4572.html">
+    <meta property="og:title" content="Breaking: How to monitor your login flow, and why it breaks silently">
+    <meta property="og:description" content="Login is the most important page in most apps, and the one an uptime monitor understands least. The page that holds the form loads fine, the server answers">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F0z37qp9vizpwajicg2ge.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/breaking-how-to-monitor-your-login-flow-and-why-it-breaks-silentl-4572.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: How to monitor your login flow, and why it breaks silently", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F0z37qp9vizpwajicg2ge.png"], "datePublished": "2026-12-17T04:47:33", "dateModified": "2026-12-17T04:58:54.563429", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/breaking-how-to-monitor-your-login-flow-and-why-it-breaks-silentl-4572.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: How to monitor your login flow, and why it breaks silently", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/breaking-how-to-monitor-your-login-flow-and-why-it-breaks-silentl-4572.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: How to monitor your login flow, and why it breaks silently?", "acceptedAnswer": {"@type": "Answer", "text": "Login is the most important page in most apps, and the one an uptime monitor understands least. The page that holds the form loads fine, the server answers with a 200, and every dashboard stays green. Meanwhile the form submits, spins, and drops the user back where they started. Nobody tells you, be"}}, {"@type": "Question", "name": "What are the key details about Breaking: How to monitor your login flow, and why it breaks silently?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that most login failures happen after the page has already loaded, which is exactly where a basic monitor stops looking. The usual causes:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T04:47:33">
+    <meta property="article:modified_time" content="2026-12-17T04:58:54.563429">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: How to monitor your login flow, and why it breaks silently">
+    <meta name="twitter:description" content="Login is the most important page in most apps, and the one an uptime monitor understands least. The page that holds the form loads fine, the server answers">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F0z37qp9vizpwajicg2ge.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: How to monitor your login flow, and why it breaks silently</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 3 min read (522 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: How to monitor your login flow, and why it breaks silently%20https://railfansday.github.io/artikelsemua1jam/artikel/breaking-how-to-monitor-your-login-flow-and-why-it-breaks-silentl-4572.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: How to monitor your login flow, and why it breaks silently&url=https://railfansday.github.io/artikelsemua1jam/artikel/breaking-how-to-monitor-your-login-flow-and-why-it-breaks-silentl-4572.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Login is the most important page in most apps, and the one an uptime monitor understands least.</li><li style='margin-bottom:6px;'>Industry observers note that most login failures happen after the page has already loaded, which is exactly where a basic monitor stops looking.</li><li style='margin-bottom:6px;'>A login check is a small script that behaves like a person: it opens a real browser, goes to the login page, types a test account’s email and password, submits, and waits for something only a signed-in user sees.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4572"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4572"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4572"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: How to monitor your login flow, and why it breaks silently" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F0z37qp9vizpwajicg2ge.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4572">Login is the most important page in most apps, and the one an uptime monitor understands least. The page that holds the form loads fine, the server answers with a 200, and every dashboard stays green. Meanwhile the form submits, spins, and drops the user back where they started. Nobody tells you, because the people who can’t sign in simply leave.</p>
+<p>Industry observers note that most login failures happen after the page has already loaded, which is exactly where a basic monitor stops looking. The usual causes:.</p>
+<p>A login check is a small script that behaves like a person: it opens a real browser, goes to the login page, types a test account’s email and password, submits, and waits for something only a signed-in user sees. That last step matters most. “The URL changed” is not enough; wait for text such as “Welcome back” or the name on the test account.</p>
+<p>A useful check records, for every run:.</p>
+<p>This kind of monitoring is called synthetic monitoring. The difference from uptime monitoring is covered in uptime monitoring vs synthetic monitoring.</p>
+<p>The check needs credentials, so give it an account that exists only for monitoring: no admin rights, no billing, no real customer data, and a password used nowhere else. Turn off two-factor sign-in for that account only, or the check can’t complete. The full setup is in setting up a test account for automated login checks.</p>
+<p>Recent findings suggest that login breaks most often right after a change, so the most valuable run is the one a few minutes after each deploy. Between deploys, pick a schedule by what an hour of broken login would cost:.</p>
+<p>Alert only after two failures in a row. A single failed run is often a slow network or a provider hiccup, and alerts that cry wolf get muted.</p>
+<p id="sec-mid-4572">A few things stop a check from signing in even when real users can. Sort them out once, when you set the check up:.</p>
+<p>Flowsiren’s Login works check does all of the above. Add the app’s URL and a test account, and it signs in once a day on the free blueprint, or as often as every 15 minutes on Pro, plus a few minutes after each deploy. When it fails twice in a row you get one alert with the failed step, a screenshot and a fix prompt for your builder. Start free with one app.</p>
+<p>How often should a login check run?</p>
+<p>For an app people pay for, every 15 minutes to every hour, plus once a few minutes after each deploy. For a side project, once a day is usually enough.</p>
+<p>Is it safe to give a monitoring tool a password?</p>
+<p>Recent findings suggest that use a test account made only for monitoring, with no admin rights and no real data. Never give it your own account or a customer's.</p>
+<p>Does a login check work with Google sign-in?</p>
+<p>Usually not. Google and other identity providers block automated sign-ins. Add an email and password test account, or a magic-link route that only the test account can use.</p>
+<p id="sec-end-4572">Originally published on the Flowsiren blog.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="8-tax-breaks-people-often-miss-some-pay-even-if-you-owe-no-tax-3930.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">8 Tax Breaks People Often Miss – Some Pay Even If You Owe No Tax</a></li><li><a href="upcoming-james-bond-director-breaks-silence-on-robert-pattinson-c-3890.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Upcoming James Bond Director Breaks Silence on Robert Pattinson Casting</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/nex_zen_bc60c43a3aece3575/how-to-monitor-your-login-flow-and-why-it-breaks-silently-18g0" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="supabase-invalid-api-key-after-a-deploy-causes-and-fixes-4573.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4573. Supabase &quot;Invalid API key&quot; after a deploy: causes and f</a></div>
+        <div><a href="on-demand-resources-early-2027-initiative-your-app-4571.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4571. On-Demand Resources early 2027: initiative your app &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="alberta-to-monitor-traffic-deaths-injuries-after-province-ditched-4535.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4535. Alberta to monitor traffic deaths, injuries after province ditched time changes
+        </a>
+        
+        <a href="breaking-asset-and-equipment-finance-in-2026-cash-flow-becomes-ki-4499.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4499. Breaking: Asset and equipment finance in 2026: Cash flow becomes king
+        </a>
+        
+        <a href="oracle-146-cloud-growth-cant-mask-a-244-billion-free-cash-flow-ho-4480.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4480. Oracle: 146% Cloud Growth Can't Mask A $24.4 Billion Free Cash Flow Hole
+        </a>
+        
+        <a href="tech-report-un-ricercatore-trova-chiavi-hdcp-in-303-modelli-di-mo-4319.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4319. Tech Report: Un ricercatore trova chiavi HDCP in 303 modelli di monitor
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="latest-update-kelownas-policing-shake-up-sparks-concerns-about-cr-4592.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4592. Latest Update: Kelowna’s policing shake-up sparks concerns about crime-fighting gap</a></li><li style="margin-bottom:5px;"><a href="watchdog-calls-for-review-of-military-police-powers-after-failure-4591.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4591. Watchdog calls for review of military police powers after ‘failures’ in probe of CFB Edmonton fire</a></li><li style="margin-bottom:5px;"><a href="latest-update-iranian-students-protest-mass-dormitory-evictions-t-4590.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4590. Latest Update: Iranian Students Protest Mass Dormitory Evictions Triggered By Emergency Power-Saving Measures</a></li><li style="margin-bottom:5px;"><a href="latest-update-wuxi-biologics-ireland-wins-partnership-alliance-of-4589.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4589. Latest Update: WuXi Biologics Ireland Wins Partnership Alliance of the Year at the 2026 Pharma Industry Awards</a></li><li style="margin-bottom:5px;"><a href="albanesecormier-expands-texas-footprint-with-acquisition-of-the-f-4588.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4588. AlbaneseCormier Expands Texas Footprint with Acquisition of The Fountains at Farah, a 595,061 Square Foot Power-Lifestyle Center in El Paso</a></li><li style="margin-bottom:5px;"><a href="up-12-why-are-megaport-shares-jumping-higher-today-4587.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4587. Up 12%: Why are Megaport shares jumping higher today?</a></li><li style="margin-bottom:5px;"><a href="what-sort-of-returns-can-you-expect-from-the-vhy-etf-next-year-4586.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4586. What sort of returns can you expect from the VHY ETF next year?</a></li><li style="margin-bottom:5px;"><a href="tech-report-googles-fresh-test-for-ai-agents-dont-take-their-word-4585.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4585. Tech Report: Google’s fresh test for AI agents: Don’t take their word for it</a></li><li style="margin-bottom:5px;"><a href="shaw-initiates-on-ariana-resources-with-1-price-target-4584.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4584. Shaw initiates on Ariana Resources with $1 price target</a></li><li style="margin-bottom:5px;"><a href="pm-carney-fined-100-over-failure-to-disclose-friendship-with-tele-4583.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4583. PM Carney fined $100 over failure to disclose friendship with Telesat CEO</a></li><li style="margin-bottom:5px;"><a href="we-were-so-exposed-woman-speaks-out-after-google-account-was-hack-4582.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4582. ‘We were so exposed’: Woman speaks out after Google account was hacked</a></li><li style="margin-bottom:5px;"><a href="porter-pilots-reach-deal-with-airline-averting-strike-4581.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4581. Porter pilots reach deal with airline, averting strike</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

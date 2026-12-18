@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagas</title>
+    <meta name="description" content="Part 4 of 5 of CQRS with effect-cqrs. November 2026. So far a member was just a string on a loan. The library has a rule about members too: a member may ha">
+    <meta name="keywords" content="sagas">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/sagas-5324.html">
+    <meta property="og:title" content="Sagas">
+    <meta property="og:description" content="Part 4 of 5 of CQRS with effect-cqrs. November 2026. So far a member was just a string on a loan. The library has a rule about members too: a member may ha">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Feffect-cqrs.dambox.ch%2Fsocial%2Fdevto%2Fsagas.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/sagas-5324.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Sagas", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Feffect-cqrs.dambox.ch%2Fsocial%2Fdevto%2Fsagas.jpg"], "datePublished": "2026-12-18T13:04:42", "dateModified": "2026-12-18T13:10:01.630301", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/sagas-5324.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Sagas", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/sagas-5324.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Sagas?", "acceptedAnswer": {"@type": "Answer", "text": "So far a member was just a string on a loan. The library has a rule about members too: a member may have at most three books at a time. Together with the book’s own rule, one member per copy, borrowing now has to satisfy two aggregates at once."}}, {"@type": "Question", "name": "What are the key details about Sagas?", "acceptedAnswer": {"@type": "Answer", "text": "Why not one aggregate that holds both? Because an aggregate is the unit that commands take turns on. A “library” aggregate with every book and every member would make every loan in the building wait for every other one, and fold the whole library’s history to decide anything. Aggregates stay small, "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T13:04:42">
+    <meta property="article:modified_time" content="2026-12-18T13:10:01.630301">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sagas">
+    <meta name="twitter:description" content="Part 4 of 5 of CQRS with effect-cqrs. November 2026. So far a member was just a string on a loan. The library has a rule about members too: a member may ha">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Feffect-cqrs.dambox.ch%2Fsocial%2Fdevto%2Fsagas.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Sagas</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 5 min read (1017 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Sagas%20https://railfansday.github.io/artikelsemua1jam/artikel/sagas-5324.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Sagas&url=https://railfansday.github.io/artikelsemua1jam/artikel/sagas-5324.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Part 4 of 5 of CQRS with effect-cqrs.</li><li style='margin-bottom:6px;'>So far a member was just a string on a loan.</li><li style='margin-bottom:6px;'>Why not one aggregate that holds both?</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5324"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5324"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5324"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Sagas" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Feffect-cqrs.dambox.ch%2Fsocial%2Fdevto%2Fsagas.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5324">Part 4 of 5 of CQRS with effect-cqrs. November 2026.</p>
+<p>So far a member was just a string on a loan. The library has a rule about members too: a member may have at most three books at a time. Together with the book’s own rule, one member per copy, borrowing now has to satisfy two aggregates at once.</p>
+<p>Why not one aggregate that holds both? Because an aggregate is the unit that commands take turns on. A “library” aggregate with every book and every member would make every loan in the building wait for every other one, and fold the whole library’s history to decide anything. Aggregates stay small, and a process that spans several of them is a saga: it reacts to an event and runs commands on other aggregates, possibly over a long time.</p>
+<p>The member is an aggregate like the book, with its own events:.</p>
+<p>PersonalData.field marks the name as personal data, so that a member can be forgotten. Everywhere in the code it is a plain string. Part 5 explains how it works.</p>
+<p>A loan goes through two steps on the member. requestLoan takes one of the three places right away, as requested. The member can’t know yet whether the book is free, so the place is held until the book answers: confirmLoan makes it active, cancelLoan gives it back. Counting requested loans against the limit means three requests in a row can’t borrow four books.</p>
+<p>The three commands at the end are the ones the saga runs, and each records nothing when there is nothing to do. Confirming a loan twice confirms it once. We’ll see why that matters below.</p>
+<p>Saga.workflow declares a workflow from effect/workflow, Effect’s durable workflow engine, with what one run is about, and idempotencyKey notes what identifies a run. Starting the saga twice for the same loan joins the first run rather than lending the book twice.</p>
+<p>In a recent development, every command in the body goes through Saga.command, which makes it an activity: a step whose outcome the engine records. If the process restarts in the middle of a run, the engine replays the body and skips the steps it already has an outcome for. The error option lists the domain errors the saga reacts to. Their outcome is recorded too, so a replay takes the same branch. Any other failure ends the run as a defect.</p>
+<p>Sources indicate that refusing to lend is part of the normal flow here, not an accident, so the saga handles it with catchTag and cancels the loan. For steps that have to be undone when a later one fails, the workflow also has withCompensation, see the sagas guide.</p>
+<p>Bringing a book back is a second, shorter process: the book records BookReturned, and the member’s loan has to be closed so the place is free again.</p>
+<p>It has been revealed that what starts the workflows is a trigger, made with Saga.make. It is a view model, the same as in part 3, whose handlers only start runs:.</p>
+<p id="sec-mid-5324">Being a view model, it follows the log from its own checkpoint, catches up after downtime, and sees every event at least once. Its checkpoint is saved every 500 events, so after a crash the trigger can handle a few hundred events again and start their sagas a second time. Saga.start returns as soon as the engine has the run, so a slow saga never holds up the trigger.</p>
+<p>In a recent development, at least once means a run can start again after a crash, and an activity cut off before its outcome was saved runs again. That is why lend, confirmLoan, cancelLoan and closeLoan record nothing when the work is already done: the commands a saga runs must be idempotent.</p>
+<p>Everything is a layer. The sagas sit on top of the command side, which sits on top of the storage:.</p>
+<p>Application is everything but the storage, which part 5 swaps for a database. WorkflowEngine.layerMemory keeps runs in memory, which pairs with in-memory checkpoints: after a restart the trigger reads the log from the start and starts every saga again, and the idempotent commands make that harmless. In production, ClusterWorkflowEngine from effect/cluster keeps runs in SQL, and pairs with durable checkpoints.</p>
+<p>Alice’s loan is confirmed. Bob’s request takes a place, the saga finds the book out, and cancels his loan, which gives the place back. Neither aggregate ever broke its own rule, and neither had to know about the other.</p>
+<p>Industry observers note that why not let the member’s command lend the book itself, and skip the saga? The saga you skipped tries that, in two ways, and shows what happens to the data when a write fails in the middle.</p>
+<p>When Alice brings the book back, the second workflow closes her loan:.</p>
+<p>It has been revealed that A saga turns one request into commands on several aggregates. effect-cqrs records how they are linked, on every event:.</p>
+<p>When you need to know why a loan was cancelled at 3 a.m., you follow the causation ids back to the request that started it. To join a request from outside, an HTTP request id for instance, wrap the command in Causation.withCausation.</p>
+<p>In a recent development, A saga can also wait. A reminder when a loan is overdue would be a run that sleeps until the due date with DurableClock.sleep, then sends a reminder unless the book came back. A durable engine keeps the clock across restarts, even for three weeks. DurableDeferred waits for a signal instead, such as a later event. The tutorial’s shop races the two, to give a customer fifteen seconds to pay.</p>
+<p>The library now has every piece of CQRS: aggregates that decide, read models that follow, and a saga that coordinates. What’s left is making sure it is right and keeping it right as it changes and grows. Part 5 covers testing, changing an event’s shape, moving to a database, and forgetting a member.</p>
+<p id="sec-end-5324">This post first appeared on the effect-cqrs blog, where new posts also go out in an RSS feed. Every snippet runs in examples/blog.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/davidnussio/sagas-3114" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="laptop-touchpads-are-bigger-than-ever-thanks-to-upcoming-laptops--5325.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5325. Laptop touchpads are bigger than ever, thanks to upcomi</a></div>
+        <div><a href="techflation-will-swallow-much-of-next-years-it-budget-increases-5323.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5323. &#x27;Techflation&#x27; will swallow much of next year&#x27;s IT budge &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="kelly-pannek-leads-minnesota-frost-to-win-over-vancouver-goldeney-5412.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5412. Kelly Pannek leads Minnesota Frost to win over Vancouver Goldeneyes
+        </a>
+        
+        <a href="brad-jacobs-stays-in-players-cup-playoff-hunt-downs-dunstone-6-4-5411.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5411. Brad Jacobs stays in Players' Cup playoff hunt, downs Dunstone 6-4
+        </a>
+        
+        <a href="sold-out-stadium-fan-march-ticket-woes-world-cup-dj-vu-for-vancou-5410.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5410. Sold-out stadium, fan march, ticket woes: World Cup déjà vu for Vancouver’s MLS final
+        </a>
+        
+        <a href="latest-update-cinemas-are-dunesday-prepping-for-what-could-be-the-5409.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5409. Latest Update: Cinemas are 'Dunesday' prepping for what could be the biggest box office weekend ever
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="kelly-pannek-leads-minnesota-frost-to-win-over-vancouver-goldeney-5412.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5412. Kelly Pannek leads Minnesota Frost to win over Vancouver Goldeneyes</a></li><li style="margin-bottom:5px;"><a href="brad-jacobs-stays-in-players-cup-playoff-hunt-downs-dunstone-6-4-5411.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5411. Brad Jacobs stays in Players&#x27; Cup playoff hunt, downs Dunstone 6-4</a></li><li style="margin-bottom:5px;"><a href="sold-out-stadium-fan-march-ticket-woes-world-cup-dj-vu-for-vancou-5410.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5410. Sold-out stadium, fan march, ticket woes: World Cup déjà vu for Vancouver’s MLS final</a></li><li style="margin-bottom:5px;"><a href="latest-update-cinemas-are-dunesday-prepping-for-what-could-be-the-5409.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5409. Latest Update: Cinemas are &#x27;Dunesday&#x27; prepping for what could be the biggest box office weekend ever</a></li><li style="margin-bottom:5px;"><a href="theranos-founder-elizabeth-holmes-seeks-prison-release-by-allegin-5408.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5408. Theranos founder Elizabeth Holmes seeks prison release by alleging jury didn’t see everything</a></li><li style="margin-bottom:5px;"><a href="breaking-canadian-mls-clubs-face-murky-future-due-to-dollar-calen-5407.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5407. Breaking: Canadian MLS clubs face murky future due to dollar, calendar changes: experts</a></li><li style="margin-bottom:5px;"><a href="industry-news-india-coal-mine-search-crews-encounter-setback-as-d-5406.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5406. Industry News: India coal mine search crews encounter setback as death toll rises to 42</a></li><li style="margin-bottom:5px;"><a href="quebec-premier-suspends-ai-minister-amid-credential-accusations-5405.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5405. Quebec premier suspends AI minister amid credential accusations</a></li><li style="margin-bottom:5px;"><a href="tech-report-every-leader-should-learn-to-fail-five-lessons-on-fai-5404.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5404. Tech Report: ​Every Leader Should Learn To Fail: Five Lessons On Failing Effectively</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-distributed-energy-is-sitting-in-the-wrong-capita-5403.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5403. Tech Report: Why Distributed Energy Is Sitting In The Wrong Capital Market</a></li><li style="margin-bottom:5px;"><a href="litigation-pr-when-reputational-exposure-exceeds-the-legal-risk-5402.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5402. Litigation PR: When Reputational Exposure Exceeds The Legal Risk</a></li><li style="margin-bottom:5px;"><a href="tech-report-before-you-give-an-ai-agent-more-access-run-a-stop-dr-5401.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5401. Tech Report: Before You Give An AI Agent More Access, Run A Stop Drill</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

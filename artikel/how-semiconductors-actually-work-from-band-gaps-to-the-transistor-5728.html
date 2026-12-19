@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Semiconductors Actually Work: From Band Gaps to the Transistor That Runs the World</title>
+    <meta name="description" content="&quot;The most important invention of the twentieth century may be the one that lets us control a single electron's willingness to move.&quot; — paraphrased from eve">
+    <meta name="keywords" content="semiconductors, actually, work, band, gaps, transistor">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/how-semiconductors-actually-work-from-band-gaps-to-the-transistor-5728.html">
+    <meta property="og:title" content="How Semiconductors Actually Work: From Band Gaps to the Transistor That Runs the World">
+    <meta property="og:description" content="&quot;The most important invention of the twentieth century may be the one that lets us control a single electron's willingness to move.&quot; — paraphrased from eve">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518770660439-4636190af475%3Fauto%3Dformat%26fit%3Dcrop%26w%3D1200%26q%3D80">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/how-semiconductors-actually-work-from-band-gaps-to-the-transistor-5728.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How Semiconductors Actually Work: From Band Gaps to the Transistor That Runs the World", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518770660439-4636190af475%3Fauto%3Dformat%26fit%3Dcrop%26w%3D1200%26q%3D80"], "datePublished": "2026-12-19T11:31:59", "dateModified": "2026-12-19T11:37:05.347968", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/how-semiconductors-actually-work-from-band-gaps-to-the-transistor-5728.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How Semiconductors Actually Work: From Band Gaps to the Transistor That Runs the World", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/how-semiconductors-actually-work-from-band-gaps-to-the-transistor-5728.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How Semiconductors Actually Work: From Band Gaps to the Transistor That Runs the?", "acceptedAnswer": {"@type": "Answer", "text": "\"The most important invention of the twentieth century may be the one that lets us control a single electron's willingness to move.\"\n— paraphrased from every device physicist, eventually."}}, {"@type": "Question", "name": "What are the key details about How Semiconductors Actually Work: From Band Gaps to the Transistor That Runs the?", "acceptedAnswer": {"@type": "Answer", "text": "Not metaphorically. The active material in every processor is purified quartz — silicon dioxide — reduced, refined, and sliced into wafers. Between that beach and this sentence sit about 10²² transistors, each one a tiny switch whose behavior comes down to one number: an energy gap of 1.12 electron-"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T11:31:59">
+    <meta property="article:modified_time" content="2026-12-19T11:37:05.347968">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How Semiconductors Actually Work: From Band Gaps to the Transistor That Runs the World">
+    <meta name="twitter:description" content="&quot;The most important invention of the twentieth century may be the one that lets us control a single electron's willingness to move.&quot; — paraphrased from eve">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518770660439-4636190af475%3Fauto%3Dformat%26fit%3Dcrop%26w%3D1200%26q%3D80">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How Semiconductors Actually Work: From Band Gaps to the Transistor That Runs the World</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 7 min read (1342 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How Semiconductors Actually Work: From Band Gaps to the Transistor That Runs the World%20https://railfansday.github.io/artikelsemua1jam/artikel/how-semiconductors-actually-work-from-band-gaps-to-the-transistor-5728.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How Semiconductors Actually Work: From Band Gaps to the Transistor That Runs the World&url=https://railfansday.github.io/artikelsemua1jam/artikel/how-semiconductors-actually-work-from-band-gaps-to-the-transistor-5728.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>"The most important invention of the twentieth century may be the one that lets us control a single electron's willingness to move."
+— paraphrased from every device physicist, eventually.</li><li style='margin-bottom:6px;'>The active material in every processor is purified quartz — silicon dioxide — reduced, refined, and sliced into wafers.</li><li style='margin-bottom:6px;'>This post walks the chain: band theory → doping → drift and diffusion → the PN junction → the field-effect transistor → the chip.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5728"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5728"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5728"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How Semiconductors Actually Work: From Band Gaps to the Transistor That Runs the World" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518770660439-4636190af475%3Fauto%3Dformat%26fit%3Dcrop%26w%3D1200%26q%3D80" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5728">"The most important invention of the twentieth century may be the one that lets us control a single electron's willingness to move."
+— paraphrased from every device physicist, eventually.</p>
+<p>You are reading this on a machine built from sand.</p>
+<p>Not metaphorically. The active material in every processor is purified quartz — silicon dioxide — reduced, refined, and sliced into wafers. Between that beach and this sentence sit about 10²² transistors, each one a tiny switch whose behavior comes down to one number: an energy gap of 1.12 electron-volts.</p>
+<p>This post walks the chain: band theory → doping → drift and diffusion → the PN junction → the field-effect transistor → the chip. No prior physics assumed.</p>
+<p>Three materials could have been the foundation of electronics, and silicon won for reasons that are only partly electrical:.</p>
+<p>Two things made silicon unbeatable:.</p>
+<p>The band gap of 1.12 eV also lands in a sweet spot: massive enough that a silicon device doesn't conduct by accident at room temperature, small enough that a few volts can flip it on.</p>
+<p>Sources indicate that solids have electrons packed into energy bands. The highest filled band is the valence band — electrons stuck in chemical bonds. Above it sits the conduction band — electrons free to move and carry current. Between them is the band gap, an energy range where no electron states exist.</p>
+<p>That last clause is the entire industry. A semiconductor is a material whose conductivity you can dial, and the dials are temperature, light, electric field, and impurities.</p>
+<p>At absolute zero, silicon's valence band is full and the conduction band is empty. Perfect insulator.</p>
+<p>According to recent reports, at room temperature, thermal energy kT ≈ 25.85 meV is enough to occasionally kick an electron across the 1120 meV gap. Each electron that escapes leaves behind a vacancy in the bond — a hole — which behaves like a positive particle that also carries current.</p>
+<p>The population is tiny but not zero. For pure silicon at 300 K:.</p>
+<p>Recent findings suggest that compare that to the density of silicon atoms: about 5 × 10²² per cm³. So roughly one mobile carrier for every five trillion atoms. Pure silicon is a terrible conductor — its resistivity is about 230,000 Ω·cm, thousands of times worse than copper.</p>
+<p>Sources indicate that and notice the exponential: n_i ∝ exp(−E_g / 2kT). Double the temperature in kelvin and the carrier count explodes. This is why early germanium transistors leaked current in warm rooms, and why thermal runaway is a real failure mode in power devices.</p>
+<p>According to recent reports, light works the same way. A photon with energy above the gap creates an electron-hole pair — that's a photodiode, a solar cell, and a camera sensor.</p>
+<p>Pure silicon is useless. The magic is adding a whisper of impurity — typically 1 atom per million to 1 per 10,000.</p>
+<p>Replace one silicon atom (4 valence electrons) with:.</p>
+<p>According to recent reports, one dopant atom per 10⁶ silicon atoms changes conductivity by orders of magnitude, because now you have ~10¹⁶ carriers per cm³ instead of 10¹⁰. That's a factor of a million, from a trace contaminant.</p>
+<p>Charge neutrality: n + N_A⁻ = p + N_D⁺.</p>
+<p>The second one is subtle and vital. If you dope n-type until n = 10¹⁷, then p = n_i²/n = 10²⁰/10¹⁷ = 10³. The minority carriers don't vanish — they collapse to a precise, calculable, negligible-but-not-zero value. Minority carrier concentration is what makes bipolar transistors, solar cells, and photodiodes possible.</p>
+<p>Industry observers note that doping also shifts the Fermi level — the energy where the probability of occupancy is 50%. Move the Fermi level toward the conduction band and you have n-type; toward the valence band, p-type. Every device design is, in the end, a discussion about where the Fermi level sits.</p>
+<p>Current in a semiconductor flows by two mechanisms, and confusing them is the classic beginner trap.</p>
+<p id="sec-mid-5728">Drift — carriers pushed by an electric field:.</p>
+<p>Diffusion — carriers spreading from high concentration to low, no field required:.</p>
+<p>They're linked by the Einstein relation, which is just the fluctuation-dissipation theorem wearing a lab coat:.</p>
+<p>Mobility numbers for silicon matter a lot in practice:.</p>
+<p>It has been revealed that electrons are about 3× more mobile than holes. This is why n-channel MOSFETs are stronger than p-channel ones, why PMOS transistors must be made physically wider to match NMOS drive, and why chip area is dominated by the pull-up network.</p>
+<p>Put p-type and n-type silicon in contact. Holes diffuse into the n-side, electrons diffuse into the p-side. They recombine and leave behind fixed, ionized dopant atoms — negative acceptors on the p-side, positive donors on the n-side.</p>
+<p>The result is a depletion region: a zone swept free of mobile carriers, containing a built-in electric field pointing from n to p, which opposes further diffusion. Equilibrium arrives when drift exactly cancels diffusion.</p>
+<p>It has been revealed that for N_A = N_D = 10¹⁶ cm⁻³, that works out to about 0.69 V — which is why a silicon diode drops roughly 0.7 V when forward biased. It's not a magic constant; it's the junction's own equilibrium voltage being partially cancelled.</p>
+<p>Let's compute it, plus the depletion width, in a dozen lines of Python:.</p>
+<p>Look at that curve. From 0.5 V to 0.7 V the current rises by a factor of 2,000. The diode is not a gentle valve; it's a cliff. That exponential is the reason digital logic uses well-defined voltage levels, and the reason a 0.1 V error in a threshold can wreck a design.</p>
+<p>Reverse bias widens the depletion region and blocks current — until you exceed breakdown, where avalanche multiplication or Zener tunneling takes over. That's a feature, not a bug: it's how voltage references and transient suppressors work.</p>
+<p>The PN junction gives you a diode. Useful, but it can't amplify and it can't switch on command. For that you need a third terminal — a gate.</p>
+<p>Apply a positive voltage to the gate. The field pulls electrons toward the surface, and once the gate voltage exceeds the threshold voltage V_th, an inversion layer — a thin sheet of mobile electrons — forms between source and drain. The channel is created by an electric field, not by a wire. Hence field effect.</p>
+<p>It has been revealed that A transistor is a solved problem. Making 10¹⁰ of them perfectly is the hard part.</p>
+<p>The process, in brutal summary:.</p>
+<p>Sources indicate that node names ("3 nm", "2 nm") have nothing to do with physical dimensions anymore. They're marketing labels for a generation of density and performance. Actual gate lengths have been stuck around 15–20 nm for years; what shrinks is spacing, and what changed the game was moving the channel from flat to 3D:.</p>
+<p>Scaling worked for fifty years because of Dennard scaling: shrink dimensions by √2, voltage drops proportionally, power density stays constant. It broke around 2005–2006. Voltage stopped dropping (you can't go below ~0.7 V and keep the transistor off), so power density began climbing. That's why clocks froze near 4 GHz and the industry pivoted to multicore.</p>
+<p>Three walls now define the frontier:.</p>
+<p>Below a few nanometers, "transistor" becomes a poor word. You're really engineering the quantum-mechanical probability distribution of a handful of electrons, and statistical variation between adjacent devices starts to dominate design margins.</p>
+<p>Every link rests on the same fact: silicon's band gap is 1.12 eV, and we learned to move the Fermi level across it with parts-per-million precision.</p>
+<p>In a recent development, that's it. That's the trick. Not a newly introduced material, not a clever geometry — just an extraordinary degree of control over where electrons are allowed to be.</p>
+<p>The next time a fan spins up, remember: somewhere in there, a hundred billion switches just flipped, each one deciding whether a few thousand electrons cross a gap narrower than a virus.</p>
+<p id="sec-end-5728">According to recent reports, what's the piece of semiconductor physics that took you longest to actually grok — Fermi levels, minority carriers, or subthreshold swing? Tell me in the comments.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="doomsday-is-here-5-sci-fi-movies-where-the-world-actually-does-en-5644.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Doomsday is here! 5 sci-fi movies where the world actually does end</a></li><li><a href="how-long-does-digital-marketing-actually-take-to-work-for-a-profe-4865.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How Long Does Digital Marketing Actually Take To Work For A Professional Services Firm?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/catstory/how-semiconductors-actually-work-from-band-gaps-to-the-transistor-that-runs-the-world-38pe" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="turn-an-ico-into-a-png-before-you-drop-it-into-the-docs-5729.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5729. Turn an ICO into a PNG before you drop it into the docs</a></div>
+        <div><a href="free-open-source-tool-revives-nvidia-gaming-laptops-stuck-at-210--5727.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5727. Free open-source tool revives Nvidia gaming laptops stu &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="doomsday-is-here-5-sci-fi-movies-where-the-world-actually-does-en-5644.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5644. Doomsday is here! 5 sci-fi movies where the world actually does end
+        </a>
+        
+        <a href="how-long-does-digital-marketing-actually-take-to-work-for-a-profe-4865.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4865. How Long Does Digital Marketing Actually Take To Work For A Professional Services Firm?
+        </a>
+        
+        <a href="your-scanned-pdf-isnt-searchable-how-ocr-text-layers-actually-wor-4765.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4765. Your scanned PDF isn't searchable: how OCR text layers actually work
+        </a>
+        
+        <a href="industry-news-accountability-groups-that-actually-work-a-practica-3771.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3771. Industry News: Accountability Groups That Actually Work: A Practical Guide
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-the-liberals-became-the-party-of-major-business-5760.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5760. How the Liberals became the party of major business</a></li><li style="margin-bottom:5px;"><a href="curry-passes-olajuwon-and-derozan-on-scorers-list-5759.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5759. Curry passes Olajuwon and DeRozan on scorers’ list</a></li><li style="margin-bottom:5px;"><a href="tech-report-conrad-black-a-country-in-lamentable-condition-5758.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5758. Tech Report: Conrad Black: A country in lamentable condition</a></li><li style="margin-bottom:5px;"><a href="rob-breakenridge-the-equalization-farce-continues-5757.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5757. Rob Breakenridge: The equalization farce continues</a></li><li style="margin-bottom:5px;"><a href="breaking-fugitive-hacker-who-fled-us-in-small-plane-and-landed-in-5756.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5756. Breaking: Fugitive hacker who fled U.S. in small plane and landed in Quebec says he is now in Russia</a></li><li style="margin-bottom:5px;"><a href="dutch-villages-to-light-candles-on-christmas-eve-for-thousands-of-5755.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5755. Dutch villages to light candles on Christmas Eve for thousands of Canada&#x27;s war dead</a></li><li style="margin-bottom:5px;"><a href="breaking-np-view-ottawa-should-step-in-and-honour-our-war-heroes-5754.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5754. Breaking: NP View: Ottawa should step in and honour our war heroes</a></li><li style="margin-bottom:5px;"><a href="3-tough-money-talks-for-baby-boomers-and-millennials-over-the-hol-5753.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5753. 3 tough money talks for baby boomers and millennials over the holidays</a></li><li style="margin-bottom:5px;"><a href="senators-target-1-million-retirement-accounts-but-1-million-only--5752.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5752. Senators Target $1 Million Retirement Accounts, But $1 Million Only Buys $40,000 A Year</a></li><li style="margin-bottom:5px;"><a href="now-theyre-slapping-trigger-warnings-on-the-snowman-5751.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5751. Now They&#x27;re Slapping Trigger Warnings On &#x27;The Snowman&#x27;</a></li><li style="margin-bottom:5px;"><a href="latest-update-best-prenatal-vitamin-options-for-the-first-trimest-5750.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5750. Latest Update: Best Prenatal Vitamin Options for the First Trimester (2026): Needed Selected for Flexible Powder and Capsule Formats by Expert Consumers</a></li><li style="margin-bottom:5px;"><a href="best-sharps-disposal-for-assisted-living-facilities-2026-sharps-a-5749.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5749. Best Sharps Disposal for Assisted Living Facilities (2026): Sharps Assure Featured as a Convenient Mail-Back Option by Consumer365</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our '30 day' API key lives between 30 and 31 days, and 'expires today' stays true until the last millisecond</title>
+    <meta name="description" content="I have written before about how CogniPrep Assess API keys are made and stored. A key is cpa_ and 40 random characters, shown once, and only its SHA-256 has">
+    <meta name="keywords" content="lives, between, days, expires, today, stays">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/our-30-day-api-key-lives-between-30-and-31-days-and-expires-today-5723.html">
+    <meta property="og:title" content="Our '30 day' API key lives between 30 and 31 days, and 'expires today' stays true until the last millisecond">
+    <meta property="og:description" content="I have written before about how CogniPrep Assess API keys are made and stored. A key is cpa_ and 40 random characters, shown once, and only its SHA-256 has">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8gt7yoekk7k68qqz4em8.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/our-30-day-api-key-lives-between-30-and-31-days-and-expires-today-5723.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Our '30 day' API key lives between 30 and 31 days, and 'expires today' stays true until the last millisecond", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8gt7yoekk7k68qqz4em8.png"], "datePublished": "2026-12-19T11:33:08", "dateModified": "2026-12-19T11:37:04.524876", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/our-30-day-api-key-lives-between-30-and-31-days-and-expires-today-5723.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Our '30 day' API key lives between 30 and 31 days, and 'expires today' stays true until the last millisecond", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/our-30-day-api-key-lives-between-30-and-31-days-and-expires-today-5723.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Our '30 day' API key lives between 30 and 31 days, and 'expires today' stays tru?", "acceptedAnswer": {"@type": "Answer", "text": "I have written before about how CogniPrep Assess API keys are made and stored. A key is cpa_ and 40 random characters, shown once, and only its SHA-256 hash is kept. This post is about the other half of a key's life: when it stops working."}}, {"@type": "Question", "name": "What are the key details about Our '30 day' API key lives between 30 and 31 days, and 'expires today' stays tru?", "acceptedAnswer": {"@type": "Answer", "text": "The latest release gave every key an expiry. The choices are 30, 90 or 365 days, or a date you pick, up to a year ahead. There is no \"never\". The key list says things like \"Expires in 12 days, on 17 Mar 2027\", and the owners are emailed 7 days before a key stops."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T11:33:08">
+    <meta property="article:modified_time" content="2026-12-19T11:37:04.524876">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Our '30 day' API key lives between 30 and 31 days, and 'expires today' stays true until the last millisecond">
+    <meta name="twitter:description" content="I have written before about how CogniPrep Assess API keys are made and stored. A key is cpa_ and 40 random characters, shown once, and only its SHA-256 has">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8gt7yoekk7k68qqz4em8.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Our '30 day' API key lives between 30 and 31 days, and 'expires today' stays true until the last millisecond</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 5 min read (993 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Our '30 day' API key lives between 30 and 31 days, and 'expires today' stays true until the last millisecond%20https://railfansday.github.io/artikelsemua1jam/artikel/our-30-day-api-key-lives-between-30-and-31-days-and-expires-today-5723.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Our '30 day' API key lives between 30 and 31 days, and 'expires today' stays true until the last millisecond&url=https://railfansday.github.io/artikelsemua1jam/artikel/our-30-day-api-key-lives-between-30-and-31-days-and-expires-today-5723.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>I have written before about how CogniPrep Assess API keys are made and stored.</li><li style='margin-bottom:6px;'>The latest release gave every key an expiry.</li><li style='margin-bottom:6px;'>Sources indicate that dates are where small bugs hide, so I ran the code instead of reading it.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5723"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5723"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5723"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Our '30 day' API key lives between 30 and 31 days, and 'expires today' stays true until the last millisecond" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8gt7yoekk7k68qqz4em8.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5723">I have written before about how CogniPrep Assess API keys are made and stored. A key is cpa_ and 40 random characters, shown once, and only its SHA-256 hash is kept. This post is about the other half of a key's life: when it stops working.</p>
+<p>The latest release gave every key an expiry. The choices are 30, 90 or 365 days, or a date you pick, up to a year ahead. There is no "never". The key list says things like "Expires in 12 days, on 17 Mar 2027", and the owners are emailed 7 days before a key stops.</p>
+<p>Sources indicate that dates are where small bugs hide, so I ran the code instead of reading it. The clock was fixed at 17 December 2026, 09:00 UTC.</p>
+<p>Recent findings suggest that I sent the date reader 27 inputs. These are the ones worth showing:.</p>
+<p>Three of those are choices I like.</p>
+<p>Recent findings suggest that A date that does not exist is refused, not moved. JavaScript's Date.UTC turns 31 February into 3 March without telling you. The reader builds the date, reads the year, month and day back out of it, and compares. If they differ, it indicates the date does not exist. Otherwise someone who types the wrong day gets a key that expires on a day they did not choose.</p>
+<p>Sources indicate that the presets are a list, not a range. "7" is refused and "030" is accepted. The text must be one to three digits and the number must be in [30, 90, 365]. The leading zero is harmless, and a number that is not on the list is not a guess we should make for the owner.</p>
+<p>Industry observers note that only one date shape. 2026-1-5 and a full timestamp are refused. The date picker in the form can only produce YYYY-MM-DD, so anything else came from a script, and a script can read the sentence.</p>
+<p>Industry observers note that the earliest date is tomorrow: 2026-12-17 is refused as "must be after today", 2026-12-18 is fine. The latest is exactly 365 days ahead, 2027-12-17. The next day is refused. The form's date picker gets its min and max from the same function, so it cannot offer a date the reader would refuse.</p>
+<p>Industry observers note that I checked the one place that looks risky, which is February. 2027 is not a leap year, so 2027-02-29 is "does not exist". 2028 is, so 2028-02-29 exists and is refused for a different reason: it is more than a year ahead. Two different sentences for two different problems.</p>
+<p id="sec-mid-5723">It has been revealed that this is the part I had not thought about. Every key expires at the end of a UTC day, 23:59:59.999. So a 30 day key is not 30 times 24 hours. I made one at four different times on the same day:.</p>
+<p>According to recent reports, the same date comes out every time, because "30 days" means "the end of the day 30 days from today". A key made at midnight lasts 744 hours, which is 31 days. One made at one second to midnight lasts exactly 720, which is 30.</p>
+<p>According to recent reports, I like that better than the alternative. The list indicates a date, "Expires in 30 days, on 16 Jan 2027", and an owner can put that date in a calendar. A key that dies at 09:00 on a day, depending on when it was made, is a key that stops at 09:00 on a day nobody wrote down.</p>
+<p>I asked the list's status function about the same 30 day key at nine moments:.</p>
+<p>The days left are counted in whole UTC days, from the day of "now" to the day of the expiry. So "Expires today" is true from midnight until one millisecond before the end of the day, and then it flips to "Expired". The key is accepted at 23:59:59.998 and refused at 23:59:59.999, because the check is expiry &lt;= now.</p>
+<p>The list's "soon" flag starts on 9 January for a key ending on 16 January. That is the first day with 7 whole days left.</p>
+<p>The warning email counts differently, and I only noticed because I ran both. It is a job that runs every 5 minutes and picks every key whose expiry is no later than "now plus 7 times 24 hours". Because the expiry is the very end of a day, that stays false all through 9 January and turns true at midnight:.</p>
+<p>Sources indicate that so the list marks a key a day before the email goes out, and the email lands with 6 whole days left, not 7. It is never late, and "within 7 days" is true of it, but the two do not start on the same day. I have not changed it. An owner who looks at the list on the 9th sees the warning first, and the email is the backstop for the one who does not. If you want them to agree, the fix is one line, comparing days instead of hours.</p>
+<p>An expired key stays in the list for 30 days, so the owner can see why a script stopped. At 35 days the line is still correct, but the row is long gone.</p>
+<p>Keys made before expiry existed have no date in the database. They get one shared date: the end of 17 March 2027, 90 days after the feature shipped. The migration writes it into those rows, and the code returns the same value for a row with null, in case a row was missed. So the list can show every key the same way and nothing is stored as "unknown".</p>
+<p id="sec-end-5723">In a recent development, all of this is checked by tests that sit next to the code. If you build against the API, the developers page has the full list of what a key can do, and security says how keys are stored.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="supabase-invalid-api-key-after-a-deploy-causes-and-fixes-4573.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Supabase &quot;Invalid API key&quot; after a deploy: causes and fixes</a></li><li><a href="if-youre-trading-prop-today-on-the-sp-500-here-are-some-useful-ke-3383.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">If you&#x27;re trading prop today on the S&amp;P 500, here are some useful key price levels to keep in mind.</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/daniel_pertu/our-30-day-api-key-lives-between-30-and-31-days-and-expires-today-stays-true-until-the-last-3ebb" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="il-bug-del-2038-quando-il-tempo-va-in-overflow-e-perch-non-serve--5724.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5724. Il bug del 2038: quando il tempo va in overflow (e perc</a></div>
+        <div><a href="tech-report-never-before-seen-cyberweapon-used-in-us-water-system-5722.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5722. Tech Report: Never-before-seen cyberweapon used in US w &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="on-this-day-in-space-dec-18-1999-nasa-debuts-terra-earth-watching-5420.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5420. On this day in space! Dec. 18, 1999: NASA debuts Terra Earth-watching satellite on a 27-year mission to study our home planet from space
+        </a>
+        
+        <a href="industry-news-you-can-see-everythings-elizabeth-holmes-files-moti-5162.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5162. Industry News: ‘You Can See Everything’s’ Elizabeth Holmes Files Motion to Vacate Conviction: ‘I Believe to This Day Our Inventions Worked’
+        </a>
+        
+        <a href="supabase-invalid-api-key-after-a-deploy-causes-and-fixes-4573.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4573. Supabase "Invalid API key" after a deploy: causes and fixes
+        </a>
+        
+        <a href="claire-dixs-into-thin-air-the-last-days-of-rabbit-hayes-set-for-2-4158.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4158. Claire Dix’s ‘Into Thin Air’ & ‘The Last Days Of Rabbit Hayes’ Set For 2027 Dublin International Film Festival
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-the-liberals-became-the-party-of-major-business-5760.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5760. How the Liberals became the party of major business</a></li><li style="margin-bottom:5px;"><a href="curry-passes-olajuwon-and-derozan-on-scorers-list-5759.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5759. Curry passes Olajuwon and DeRozan on scorers’ list</a></li><li style="margin-bottom:5px;"><a href="tech-report-conrad-black-a-country-in-lamentable-condition-5758.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5758. Tech Report: Conrad Black: A country in lamentable condition</a></li><li style="margin-bottom:5px;"><a href="rob-breakenridge-the-equalization-farce-continues-5757.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5757. Rob Breakenridge: The equalization farce continues</a></li><li style="margin-bottom:5px;"><a href="breaking-fugitive-hacker-who-fled-us-in-small-plane-and-landed-in-5756.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5756. Breaking: Fugitive hacker who fled U.S. in small plane and landed in Quebec says he is now in Russia</a></li><li style="margin-bottom:5px;"><a href="dutch-villages-to-light-candles-on-christmas-eve-for-thousands-of-5755.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5755. Dutch villages to light candles on Christmas Eve for thousands of Canada&#x27;s war dead</a></li><li style="margin-bottom:5px;"><a href="breaking-np-view-ottawa-should-step-in-and-honour-our-war-heroes-5754.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5754. Breaking: NP View: Ottawa should step in and honour our war heroes</a></li><li style="margin-bottom:5px;"><a href="3-tough-money-talks-for-baby-boomers-and-millennials-over-the-hol-5753.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5753. 3 tough money talks for baby boomers and millennials over the holidays</a></li><li style="margin-bottom:5px;"><a href="senators-target-1-million-retirement-accounts-but-1-million-only--5752.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5752. Senators Target $1 Million Retirement Accounts, But $1 Million Only Buys $40,000 A Year</a></li><li style="margin-bottom:5px;"><a href="now-theyre-slapping-trigger-warnings-on-the-snowman-5751.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5751. Now They&#x27;re Slapping Trigger Warnings On &#x27;The Snowman&#x27;</a></li><li style="margin-bottom:5px;"><a href="latest-update-best-prenatal-vitamin-options-for-the-first-trimest-5750.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5750. Latest Update: Best Prenatal Vitamin Options for the First Trimester (2026): Needed Selected for Flexible Powder and Capsule Formats by Expert Consumers</a></li><li style="margin-bottom:5px;"><a href="best-sharps-disposal-for-assisted-living-facilities-2026-sharps-a-5749.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5749. Best Sharps Disposal for Assisted Living Facilities (2026): Sharps Assure Featured as a Convenient Mail-Back Option by Consumer365</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

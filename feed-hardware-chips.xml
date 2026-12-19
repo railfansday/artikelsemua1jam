@@ -4,8 +4,14 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Sat, 19 Dec 2026 04:09:17 -0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 11:39:06 -0000</lastBuildDate>
     
+            <item>
+                <title>Free open-source tool revives Nvidia gaming laptops stuck at 210 MHz with impossible 752W power readings</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/free-open-source-tool-revives-nvidia-gaming-laptops-stuck-at-210--5727.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/free-open-source-tool-revives-nvidia-gaming-laptops-stuck-at-210--5727.html</guid>
+                <description>Recent findings suggest that A free open-source tool from developer SimphiweGithub can get certain Nvidia gaming laptops running right again, working around a bug that left their GPUs running at a paltry 210 MHz core clock. The GPUs were improperly throttling due to sensors showi...</description>
+            </item>
             <item>
                 <title>Industry News: 15-year-old AMD GPUs get a Vulkan update thanks to a lone Valve developer</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/industry-news-15-year-old-amd-gpus-get-a-vulkan-update-thanks-to--5556.html</link>
@@ -94,12 +100,6 @@ GBank Financial Holdings Inc. GBank Financial Holdings Inc. LAS VEGAS, Dec. 18, 
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/micron-forecasts-second-quarter-revenue-above-estimates-on-steady-5093.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/micron-forecasts-second-quarter-revenue-above-estimates-on-steady-5093.html</guid>
                 <description>Micron Technology MU-Q forecast second-quarter revenue above Wall Street expectations on Thursday, indicating strong demand for memory chips used in AI data centers. In a recent development, the largest U.S. memory chipmaker forecast second-quarter revenue of US$68-billion, plus ...</description>
-            </item>
-            <item>
-                <title>investingLive Americas market news wrap: Nvidia leads a monster stock market rebound</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/investinglive-americas-market-news-wrap-nvidia-leads-a-monster-st-5073.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/investinglive-americas-market-news-wrap-nvidia-leads-a-monster-st-5073.html</guid>
-                <description>Industry observers note that nvidia gained more than 11% to lead a monster rally in stock markets that was driven by the AI trade. Lots of focus was on Commerce Sec Lutnick and congress but I tend to think the bigger driver was OpenAI's Skydive release earlier in the week and a v...</description>
             </item>
 </channel>
 </rss>

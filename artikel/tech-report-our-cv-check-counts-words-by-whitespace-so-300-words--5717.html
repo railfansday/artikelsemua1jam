@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Our CV check counts words by whitespace, so 300 words joined by hyphens are 'quite short' and 600 words on 600 lines are fine</title>
+    <meta name="description" content="In a recent development, I wrote earlier about running a made-up CV through our redactor. That was the half that removes personal details. This post is abo">
+    <meta name="keywords" content="tech, check, counts, words, whitespace, joined">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-our-cv-check-counts-words-by-whitespace-so-300-words--5717.html">
+    <meta property="og:title" content="Tech Report: Our CV check counts words by whitespace, so 300 words joined by hyphens are 'quite short' and 600 words on 600 lines are fine">
+    <meta property="og:description" content="In a recent development, I wrote earlier about running a made-up CV through our redactor. That was the half that removes personal details. This post is abo">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Flw4aovfqcrxct07zl1da.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-our-cv-check-counts-words-by-whitespace-so-300-words--5717.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Our CV check counts words by whitespace, so 300 words joined by hyphens are 'quite short' and 600", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Flw4aovfqcrxct07zl1da.png"], "datePublished": "2026-12-19T11:34:57", "dateModified": "2026-12-19T11:37:03.399466", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-our-cv-check-counts-words-by-whitespace-so-300-words--5717.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Our CV check counts words by whitespace, so 300 words joined by hyphens are 'quite short' and 600", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-our-cv-check-counts-words-by-whitespace-so-300-words--5717.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Our CV check counts words by whitespace, so 300 words joined by hyp?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, I wrote earlier about running a made-up CV through our redactor. That was the half that removes personal details. This post is about a different, smaller function on the same step: the CV check on the first page of a CogniPrep Assess job application."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Our CV check counts words by whitespace, so 300 words joined by hyp?", "acceptedAnswer": {"@type": "Answer", "text": "An applicant uploads a CV. Before they send anything, a few plain notes appear. \"We could read the text in your CV.\" \"It has your contact details.\" \"2 jobs have no dates. Add when you started and finished, even just the year.\" The point is to let a person fix a problem while they can still fix it."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T11:34:57">
+    <meta property="article:modified_time" content="2026-12-19T11:37:03.399466">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Our CV check counts words by whitespace, so 300 words joined by hyphens are 'quite short' and 600 words on 600 lines are fine">
+    <meta name="twitter:description" content="In a recent development, I wrote earlier about running a made-up CV through our redactor. That was the half that removes personal details. This post is abo">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Flw4aovfqcrxct07zl1da.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Our CV check counts words by whitespace, so 300 words joined by hyphens are 'quite short' and 600 words on 600 lines are fine</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 5 min read (996 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Our CV check counts words by whitespace, so 300 words joined by hyphens are 'quite short' and 600 words on 600 lines are fine%20https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-our-cv-check-counts-words-by-whitespace-so-300-words--5717.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Our CV check counts words by whitespace, so 300 words joined by hyphens are 'quite short' and 600 words on 600 lines are fine&url=https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-our-cv-check-counts-words-by-whitespace-so-300-words--5717.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, I wrote earlier about running a made-up CV through our redactor.</li><li style='margin-bottom:6px;'>Before they send anything, a few plain notes appear.</li><li style='margin-bottom:6px;'>Recent findings suggest that the check looks at the shape of the CV and nothing else.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5717"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5717"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5717"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Our CV check counts words by whitespace, so 300 words joined by hyphens are 'quite short' and 600 words on 600 lines are fine" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Flw4aovfqcrxct07zl1da.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5717">In a recent development, I wrote earlier about running a made-up CV through our redactor. That was the half that removes personal details. This post is about a different, smaller function on the same step: the CV check on the first page of a CogniPrep Assess job application.</p>
+<p>An applicant uploads a CV. Before they send anything, a few plain notes appear. "We could read the text in your CV." "It has your contact details." "2 jobs have no dates. Add when you started and finished, even just the year." The point is to let a person fix a problem while they can still fix it.</p>
+<p>Recent findings suggest that the check looks at the shape of the CV and nothing else. It never looks at the job, and it never repeats anything from the CV back, so the notes cannot leak a name or an email. A test enforces that second part with a pattern match on the messages. The function is pure and 88 lines long, so I could run it as often as I liked.</p>
+<p>Sources indicate that there are six possible notes: the text could be read, there are contact details, there is a work history, the jobs have dates, there is education or training, and the length is sensible. Each is either good news or a thing to fix. Two numbers drive the length note: fewer than 150 words is "quite short", and more than 1,600 is "long, two pages is usually enough".</p>
+<p>I built 19 CVs as data, each with one awkward thing about it, and printed which notes came back. A ! means "fix this".</p>
+<p>The limits are where the constants say. 149 is short and 150 is not. 1,600 is fine and 1,601 is long. A boundary I can see is a boundary I can trust.</p>
+<p>The word count is text.split(/\s+/).filter(Boolean).length. That is a one-line definition with consequences, so I tried it on text that is the same length to a person:.</p>
+<p>Sources indicate that javaScript's \s includes the non-breaking space, so 300 words joined by one count as 300. PDFs are full of them, and that was the case I was most worried about, so it is good news.</p>
+<p>Recent findings suggest that A CV where every word is on its own line is also fine, because a newline is whitespace. A PDF that was read out one word per line gets the same answer as one read as paragraphs.</p>
+<p>In a recent development, the bad news is the third row. Text in a language that does not put spaces between words is a single run of characters to this function. A real CV in Chinese or Japanese would be counted as a handful of words and told "It is quite short. Add more about what you did in each job," when it is a full page. The same happens to a CV with words stuck together by a bad PDF export, like Managedateamofsixpeopleandrandailyreports. I did not measure how often real CVs look like that, so I cannot say how common it is.</p>
+<p id="sec-mid-5717">Industry observers note that I have not changed it. A fix is to count with Intl.Segmenter, which splits by word for the language of the text, and to skip the length note when the text has a high ratio of characters to spaces. Either is a small change. I am noting it here because the existing tests use Array.from(...).join(' '), so they could never have found it. Test data that is made by a helper shaped like the code will agree with the code.</p>
+<p>According to recent reports, two things decide whether a "work history" note appears and whether a job counts. A job needs a title or an organisation to count at all.</p>
+<p>A job with a start and end but no title and no employer does not count as a job, so the CV gets "We could not find your work history". That is right: a pair of dates alone is not a job.</p>
+<p>Three jobs, two with no dates, produces "2 jobs have no dates". If all of them are undated it claims "Your work history has no dates" instead of "3 jobs have no dates", which reads better, and a test pins both sentences.</p>
+<p>An empty string for a date counts as missing, because the check is !job.start &amp;&amp; !job.end. The string "0" counts as present, because a non-empty string is truthy in JavaScript, even though it is not a date anyone would write. That is harmless here and I would not add code to catch it.</p>
+<p>According to recent reports, A phone number alone is enough. An email that is an empty string is missing, which matters because a parser that fails to find an email may return "" and not undefined. Both are handled the same way.</p>
+<p>The function takes a flag, structured, for whether the CV was read in full or only for contact details. If it was only read for contact details, nothing is remarked about the work history or education, because "we could not find your work history" would be false: nobody looked.</p>
+<p>The first row is the one that matters. It returns two notes, both honest, and skips the ones it cannot judge. Saying nothing was a deliberate choice, and a test pins it: a check that guesses is a check that tells applicants to fix things that are not broken.</p>
+<p>Sources indicate that small pure functions are very cheap to probe, and the answer I got was a real finding. The probe took 19 lines of data and no mocks. Reading the code would have told me what it intends. Feeding it Chinese text told me what it does.</p>
+<p id="sec-end-5717">If you want to look at where this sits in the product, how it works walks through the steps an applicant and an employer see, and the reasonable adjustments page says what we do for people who need something different.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-ai-hackers-are-about-to-go-solo-brokers-have-a-short--4023.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: AI hackers are about to go solo - brokers have a short window to get clients ready</a></li><li><a href="tech-report-talonx-resources-lines-up-viking-gold-resource-push-4030.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Talonx Resources lines up Viking gold resource push</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/daniel_pertu/our-cv-check-counts-words-by-whitespace-so-300-words-joined-by-hyphens-are-quite-short-and-600-38il" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="our-settings-forms-have-no-save-button-so-i-counted-the-saves-40--5718.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5718. Our settings forms have no Save button, so I counted th</a></div>
+        <div><a href="aws-cloud-practitioner-clf-c02-a-wrong-answer-review-system-that--5716.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5716. AWS Cloud Practitioner (CLF-C02): A Wrong-Answer Review &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-talonx-resources-lines-up-viking-gold-resource-push-4030.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4030. Tech Report: Talonx Resources lines up Viking gold resource push
+        </a>
+        
+        <a href="tech-report-ai-hackers-are-about-to-go-solo-brokers-have-a-short--4023.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4023. Tech Report: AI hackers are about to go solo - brokers have a short window to get clients ready
+        </a>
+        
+        <a href="tech-report-warren-buffett-sold-all-of-berkshires-airline-stocks--2374.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2374. Tech Report: Warren Buffett Sold All of Berkshire's Airline Stocks in 2020. Berkshire Now Owns About $5.4 Billion of Delta Air Lines.
+        </a>
+        
+        <a href="tech-report-conrad-black-a-country-in-lamentable-condition-5758.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5758. Tech Report: Conrad Black: A country in lamentable condition
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-the-liberals-became-the-party-of-major-business-5760.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5760. How the Liberals became the party of major business</a></li><li style="margin-bottom:5px;"><a href="curry-passes-olajuwon-and-derozan-on-scorers-list-5759.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5759. Curry passes Olajuwon and DeRozan on scorers’ list</a></li><li style="margin-bottom:5px;"><a href="tech-report-conrad-black-a-country-in-lamentable-condition-5758.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5758. Tech Report: Conrad Black: A country in lamentable condition</a></li><li style="margin-bottom:5px;"><a href="rob-breakenridge-the-equalization-farce-continues-5757.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5757. Rob Breakenridge: The equalization farce continues</a></li><li style="margin-bottom:5px;"><a href="breaking-fugitive-hacker-who-fled-us-in-small-plane-and-landed-in-5756.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5756. Breaking: Fugitive hacker who fled U.S. in small plane and landed in Quebec says he is now in Russia</a></li><li style="margin-bottom:5px;"><a href="dutch-villages-to-light-candles-on-christmas-eve-for-thousands-of-5755.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5755. Dutch villages to light candles on Christmas Eve for thousands of Canada&#x27;s war dead</a></li><li style="margin-bottom:5px;"><a href="breaking-np-view-ottawa-should-step-in-and-honour-our-war-heroes-5754.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5754. Breaking: NP View: Ottawa should step in and honour our war heroes</a></li><li style="margin-bottom:5px;"><a href="3-tough-money-talks-for-baby-boomers-and-millennials-over-the-hol-5753.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5753. 3 tough money talks for baby boomers and millennials over the holidays</a></li><li style="margin-bottom:5px;"><a href="senators-target-1-million-retirement-accounts-but-1-million-only--5752.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5752. Senators Target $1 Million Retirement Accounts, But $1 Million Only Buys $40,000 A Year</a></li><li style="margin-bottom:5px;"><a href="now-theyre-slapping-trigger-warnings-on-the-snowman-5751.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5751. Now They&#x27;re Slapping Trigger Warnings On &#x27;The Snowman&#x27;</a></li><li style="margin-bottom:5px;"><a href="latest-update-best-prenatal-vitamin-options-for-the-first-trimest-5750.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5750. Latest Update: Best Prenatal Vitamin Options for the First Trimester (2026): Needed Selected for Flexible Powder and Capsule Formats by Expert Consumers</a></li><li style="margin-bottom:5px;"><a href="best-sharps-disposal-for-assisted-living-facilities-2026-sharps-a-5749.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5749. Best Sharps Disposal for Assisted Living Facilities (2026): Sharps Assure Featured as a Convenient Mail-Back Option by Consumer365</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

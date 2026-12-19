@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il bug del 2038: quando il tempo va in overflow (e perché non serve aspettare il 2038)</title>
+    <meta name="description" content="Il conteggio dei secondi in 32 bit sta per esaurirsi: cosa succede, dove si nasconde ancora oggi e quali rischi reali porta su sistemi embedded e infrastru">
+    <meta name="keywords" content="quando, tempo, overflow, serve, aspettare">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/il-bug-del-2038-quando-il-tempo-va-in-overflow-e-perch-non-serve--5724.html">
+    <meta property="og:title" content="Il bug del 2038: quando il tempo va in overflow (e perché non serve aspettare il 2038)">
+    <meta property="og:description" content="Il conteggio dei secondi in 32 bit sta per esaurirsi: cosa succede, dove si nasconde ancora oggi e quali rischi reali porta su sistemi embedded e infrastru">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm3zr39ju153jaot26d0q.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/il-bug-del-2038-quando-il-tempo-va-in-overflow-e-perch-non-serve--5724.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Il bug del 2038: quando il tempo va in overflow (e perché non serve aspettare il 2038)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm3zr39ju153jaot26d0q.png"], "datePublished": "2026-12-19T11:33:02", "dateModified": "2026-12-19T11:37:04.912824", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/il-bug-del-2038-quando-il-tempo-va-in-overflow-e-perch-non-serve--5724.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Il bug del 2038: quando il tempo va in overflow (e perché non serve aspettare il 2038)", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/il-bug-del-2038-quando-il-tempo-va-in-overflow-e-perch-non-serve--5724.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Il bug del 2038: quando il tempo va in overflow (e perché non serve aspettare il?", "acceptedAnswer": {"@type": "Answer", "text": "Il conteggio dei secondi in 32 bit sta per esaurirsi: cosa succede, dove si nasconde ancora oggi e quali rischi reali porta su sistemi embedded e infrastrutture."}}, {"@type": "Question", "name": "What are the key details about Il bug del 2038: quando il tempo va in overflow (e perché non serve aspettare il?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that il 19 gennaio 2038, alle 03:14:08 UTC, una parte non trascurabile dei computer ancora basati su timestamp a 32 bit rischia di “convincersi” che sia il 13 dicembre 1901. Non è fantascienza: è un overflow aritmetico, con effetti concreti su sistemi che gestiscono log, cert"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T11:33:02">
+    <meta property="article:modified_time" content="2026-12-19T11:37:04.912824">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Il bug del 2038: quando il tempo va in overflow (e perché non serve aspettare il 2038)">
+    <meta name="twitter:description" content="Il conteggio dei secondi in 32 bit sta per esaurirsi: cosa succede, dove si nasconde ancora oggi e quali rischi reali porta su sistemi embedded e infrastru">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm3zr39ju153jaot26d0q.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Il bug del 2038: quando il tempo va in overflow (e perché non serve aspettare il 2038)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 4 min read (758 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Il bug del 2038: quando il tempo va in overflow (e perché non serve aspettare il 2038)%20https://railfansday.github.io/artikelsemua1jam/artikel/il-bug-del-2038-quando-il-tempo-va-in-overflow-e-perch-non-serve--5724.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Il bug del 2038: quando il tempo va in overflow (e perché non serve aspettare il 2038)&url=https://railfansday.github.io/artikelsemua1jam/artikel/il-bug-del-2038-quando-il-tempo-va-in-overflow-e-perch-non-serve--5724.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Il conteggio dei secondi in 32 bit sta per esaurirsi: cosa succede, dove si nasconde ancora oggi e quali rischi reali porta su sistemi embedded e infrastrutture.</li><li style='margin-bottom:6px;'>Recent findings suggest that il 19 gennaio 2038, alle 03:14:08 UTC, una parte non trascurabile dei computer ancora basati su timestamp a 32 bit rischia di “convincersi” che sia il 13 dicembre 1901.</li><li style='margin-bottom:6px;'>Il punto più interessante, però, è che non si tratta soltanto di un appuntamento nel calendario: gli stessi meccanismi possono rompersi molto prima — o essere sfruttati intenzionalmente — appena un dispositivo si lascia imporre un orario “impossibile”.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5724"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5724"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5724"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Il bug del 2038: quando il tempo va in overflow (e perché non serve aspettare il 2038)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm3zr39ju153jaot26d0q.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5724">Il conteggio dei secondi in 32 bit sta per esaurirsi: cosa succede, dove si nasconde ancora oggi e quali rischi reali porta su sistemi embedded e infrastrutture.</p>
+<p>Recent findings suggest that il 19 gennaio 2038, alle 03:14:08 UTC, una parte non trascurabile dei computer ancora basati su timestamp a 32 bit rischia di “convincersi” che sia il 13 dicembre 1901. Non è fantascienza: è un overflow aritmetico, con effetti concreti su sistemi che gestiscono log, certificati, pianificazioni, autenticazione, transazioni e automatismi industriali.</p>
+<p>Il punto più interessante, però, è che non si tratta soltanto di un appuntamento nel calendario: gli stessi meccanismi possono rompersi molto prima — o essere sfruttati intenzionalmente — appena un dispositivo si lascia imporre un orario “impossibile”.</p>
+<p>I calendari sono pieni di eccezioni (fusi orari, anni bisestili, leap second, regole locali). Per semplificare, molti sistemi operativi e runtime rappresentano il tempo come un numero intero che cresce costantemente: il conteggio dei secondi trascorsi da una data di riferimento (l’“epoca”).</p>
+<p>Nel mondo Unix l’epoca più diffusa è:.</p>
+<p>Questo modello è estremamente pratico: confrontare date diventa un confronto tra numeri, le durate diventano sottrazioni, l’ordinamento è naturale.</p>
+<p>Molti sistemi storici (e parecchi embedded moderni economici) hanno mantenuto una rappresentazione a 32 bit con segno (signed). Un intero signed a 32 bit può contenere al massimo:.</p>
+<p>Se quel numero rappresenta secondi dall’epoca Unix, il contatore arriva al limite nel 2038. Al secondo successivo, il bit di segno “scatta” e il valore diventa negativo: di colpo la data calcolata finisce nel passato, tipicamente nel 1901.</p>
+<p>Laptop e smartphone sono passati a 64 bit da anni, ma il bug del 2038 vive ancora perché:.</p>
+<p>Il risultato è che il 2038 non è un singolo “giorno X”: è un problema che può emergere in modo frammentato su infrastrutture difficili da censire.</p>
+<p>Gli incidenti più istruttivi arrivano spesso da una scelta apparentemente innocua: usare un valore enorme per rappresentare una durata infinita.</p>
+<p>Esempio classico: impostare un timeout “infinito” come 1.000.000.000 di secondi. Funziona… finché non sommi quel valore a un timestamp già vicino al limite del tipo numerico usato. A quel punto l’addizione può fare overflow e produrre una data nel 1901, con crash a cascata.</p>
+<p>According to recent reports, morale: non serve aspettare il 2038 per vedere gli effetti. Basta:.</p>
+<p>Il bug del 2038 è solo una faccia della stessa medaglia: contare il tempo con bit finiti.</p>
+<p id="sec-mid-5724">Se un sistema usa un contatore interno (uptime, watchdog, power management) con un range limitato, l’overflow può arrivare dopo giorni o mesi, non anni. In sistemi safety-critical questo è particolarmente delicato: un overflow in un componente di alimentazione o in una logica di protezione può trasformarsi in reset continui o spegnimenti improvvisi.</p>
+<p>La lezione per chi progetta software vicino all’hardware è sempre la stessa:.</p>
+<p>In a recent development, molti dispositivi, soprattutto embedded, non hanno una fonte di tempo affidabile (RTC scarso, batteria assente, boot senza orario). Si fidano di ciò che arriva da:.</p>
+<p>Se un attaccante riesce a influenzare quella fonte o a fare spoofing, può spingere il device vicino al limite e provocare:.</p>
+<p>Non è sempre un exploit “per prendere controllo”, ma è spesso un ottimo modo per ottenere denial of service o per mandare in tilt sistemi di monitoraggio e audit.</p>
+<p>Recent findings suggest that la soluzione strutturale è chiara: usare rappresentazioni a 64 bit (tipicamente time_t a 64 bit). Questo sposta il prossimo overflow talmente lontano nel futuro (ordine di grandezza: centinaia di miliardi di anni) da renderlo irrilevante.</p>
+<p>Il problema pratico è la migrazione, soprattutto su sistemi a 32 bit:.</p>
+<p>Le grandi distribuzioni e i kernel hanno dovuto fare un lavoro chirurgico: trovare ogni punto in cui il tempo veniva rappresentato a 32 bit, aggiornare le API, e poi ricostruire migliaia di pacchetti per riallineare l’ecosistema.</p>
+<p>Può sembrare un tema da “sistemi”, ma impatta anche chi lavora su applicazioni e interfacce:.</p>
+<p>Una buona pratica semplice: quando consumi timestamp, valida range plausibili (es. non prima di una certa epoca, non oltre X anni nel futuro), e gestisci fallback sensati lato UI.</p>
+<p>Industry observers note that il bug del 2038 nasce da un compromesso storico: rappresentare il tempo come secondi in un intero signed a 32 bit. Quel compromesso è rimasto incollato a dispositivi, librerie e protocolli per decenni.</p>
+<p>L’aspetto più importante oggi non è memorizzare la data “giusta” nel 2038, ma:.</p>
+<p>Chi mette mano a sistemi che vivono a lungo (embedded, infrastrutture, industria) dovrebbe considerare il tempo come una dipendenza critica: non basta contarlo, bisogna anche assicurarsi che non finisca lo spazio per farlo.</p>
+<p id="sec-end-5724">Articolo originale: https://frontendfacile.it/blog/il-bug-del-2038-quando-il-tempo-va-in-overflow-e-perche-non-serve-aspettare-il-2.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="non-uscite-dalle-camere-venti-fino-a-130-kmh-onde-di-4-metri-e-mi-3508.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">“Non uscite dalle camere”: venti fino a 130 km/h, onde di 4 metri e migliaia di turisti evacuati, sulle Maldive si abbatte il ciclone Kaani. Non succedeva da 150 anni: l’eccezionale fenomeno del doppio ciclone all’equato</a></li><li><a href="il-presidente-del-consiglio-ue-costa-rinvia-la-discussione-sul-bi-3325.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Il presidente del Consiglio Ue Costa rinvia la discussione sul bilancio a metà gennaio: il governo spagnolo uscente non potrebbe votarlo</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/frontendfacile/il-bug-del-2038-quando-il-tempo-va-in-overflow-e-perche-non-serve-aspettare-il-2038-1gnd" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="scientists-build-edible-noodle-battery-powered-by-gastric-fluids-5725.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5725. Scientists build edible &#x27;noodle battery&#x27; powered by gas</a></div>
+        <div><a href="our-30-day-api-key-lives-between-30-and-31-days-and-expires-today-5723.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5723. Our &#x27;30 day&#x27; API key lives between 30 and 31 days, and  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="non-uscite-dalle-camere-venti-fino-a-130-kmh-onde-di-4-metri-e-mi-3508.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3508. “Non uscite dalle camere”: venti fino a 130 km/h, onde di 4 metri e migliaia di turisti evacuati, sulle Maldive si abbatte il ciclone Kaani. Non succedeva da 150 anni: l’eccezionale fenomeno del doppio ciclone all’equato
+        </a>
+        
+        <a href="il-presidente-del-consiglio-ue-costa-rinvia-la-discussione-sul-bi-3325.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3325. Il presidente del Consiglio Ue Costa rinvia la discussione sul bilancio a metà gennaio: il governo spagnolo uscente non potrebbe votarlo
+        </a>
+        
+        <a href="perch-non-pu-essere-stato-stasi-chiara-poggi-lott-prima-di-essere-1845.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1845. «Perché non può essere stato Stasi». Chiara Poggi lottò prima di essere uccisa: la reazione che smentisce i giudici. L’agonia e l’ora del delitto
+        </a>
+        
+        <a href="atreju-e-pi-libri-pi-liberi-altro-che-scontro-frontale-c-sempre-c-1337.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1337. Atreju e Più libri Più liberi, altro che scontro frontale: c’è sempre convergenza quando si parla del potere
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-the-liberals-became-the-party-of-major-business-5760.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5760. How the Liberals became the party of major business</a></li><li style="margin-bottom:5px;"><a href="curry-passes-olajuwon-and-derozan-on-scorers-list-5759.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5759. Curry passes Olajuwon and DeRozan on scorers’ list</a></li><li style="margin-bottom:5px;"><a href="tech-report-conrad-black-a-country-in-lamentable-condition-5758.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5758. Tech Report: Conrad Black: A country in lamentable condition</a></li><li style="margin-bottom:5px;"><a href="rob-breakenridge-the-equalization-farce-continues-5757.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5757. Rob Breakenridge: The equalization farce continues</a></li><li style="margin-bottom:5px;"><a href="breaking-fugitive-hacker-who-fled-us-in-small-plane-and-landed-in-5756.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5756. Breaking: Fugitive hacker who fled U.S. in small plane and landed in Quebec says he is now in Russia</a></li><li style="margin-bottom:5px;"><a href="dutch-villages-to-light-candles-on-christmas-eve-for-thousands-of-5755.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5755. Dutch villages to light candles on Christmas Eve for thousands of Canada&#x27;s war dead</a></li><li style="margin-bottom:5px;"><a href="breaking-np-view-ottawa-should-step-in-and-honour-our-war-heroes-5754.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5754. Breaking: NP View: Ottawa should step in and honour our war heroes</a></li><li style="margin-bottom:5px;"><a href="3-tough-money-talks-for-baby-boomers-and-millennials-over-the-hol-5753.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5753. 3 tough money talks for baby boomers and millennials over the holidays</a></li><li style="margin-bottom:5px;"><a href="senators-target-1-million-retirement-accounts-but-1-million-only--5752.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5752. Senators Target $1 Million Retirement Accounts, But $1 Million Only Buys $40,000 A Year</a></li><li style="margin-bottom:5px;"><a href="now-theyre-slapping-trigger-warnings-on-the-snowman-5751.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5751. Now They&#x27;re Slapping Trigger Warnings On &#x27;The Snowman&#x27;</a></li><li style="margin-bottom:5px;"><a href="latest-update-best-prenatal-vitamin-options-for-the-first-trimest-5750.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5750. Latest Update: Best Prenatal Vitamin Options for the First Trimester (2026): Needed Selected for Flexible Powder and Capsule Formats by Expert Consumers</a></li><li style="margin-bottom:5px;"><a href="best-sharps-disposal-for-assisted-living-facilities-2026-sharps-a-5749.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5749. Best Sharps Disposal for Assisted Living Facilities (2026): Sharps Assure Featured as a Convenient Mail-Back Option by Consumer365</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

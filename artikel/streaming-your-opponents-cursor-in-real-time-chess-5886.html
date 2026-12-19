@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streaming your opponent's cursor in real-time chess</title>
+    <meta name="description" content="Sources indicate that over the board you learn a lot before your opponent moves. A hand drifts toward a knight and pulls back. Someone stares at one corner">
+    <meta name="keywords" content="streaming, opponent, cursor, real, time, chess">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/streaming-your-opponents-cursor-in-real-time-chess-5886.html">
+    <meta property="og:title" content="Streaming your opponent's cursor in real-time chess">
+    <meta property="og:description" content="Sources indicate that over the board you learn a lot before your opponent moves. A hand drifts toward a knight and pulls back. Someone stares at one corner">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhf7tjf0uu0xjd1nba5y.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/streaming-your-opponents-cursor-in-real-time-chess-5886.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Streaming your opponent's cursor in real-time chess", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhf7tjf0uu0xjd1nba5y.png"], "datePublished": "2026-12-19T16:44:21", "dateModified": "2026-12-19T16:47:19.378059", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/streaming-your-opponents-cursor-in-real-time-chess-5886.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Streaming your opponent's cursor in real-time chess", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/streaming-your-opponents-cursor-in-real-time-chess-5886.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Streaming your opponent's cursor in real-time chess?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that over the board you learn a lot before your opponent moves. A hand drifts toward a knight and pulls back. Someone stares at one corner of the board for a long time. Online chess throws all of that away: you see a clock, then a move."}}, {"@type": "Question", "name": "What are the key details about Streaming your opponent's cursor in real-time chess?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, tell Chess is a free chess site built around bringing it back. During a game you see your opponent's cursor live: the square they hover, the piece they pick up and put back, the square they almost played to. They see yours too. Here is how it works under the hood, and th"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T16:44:21">
+    <meta property="article:modified_time" content="2026-12-19T16:47:19.378059">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Streaming your opponent's cursor in real-time chess">
+    <meta name="twitter:description" content="Sources indicate that over the board you learn a lot before your opponent moves. A hand drifts toward a knight and pulls back. Someone stares at one corner">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhf7tjf0uu0xjd1nba5y.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Streaming your opponent's cursor in real-time chess</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 3 min read (513 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Streaming your opponent's cursor in real-time chess%20https://railfansday.github.io/artikelsemua1jam/artikel/streaming-your-opponents-cursor-in-real-time-chess-5886.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Streaming your opponent's cursor in real-time chess&url=https://railfansday.github.io/artikelsemua1jam/artikel/streaming-your-opponents-cursor-in-real-time-chess-5886.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that over the board you learn a lot before your opponent moves.</li><li style='margin-bottom:6px;'>According to recent reports, tell Chess is a free chess site built around bringing it back.</li><li style='margin-bottom:6px;'>Each client sends a small "hand sample" over Socket.IO, at most 20 times a second (one every 50 ms):.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5886"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5886"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5886"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Streaming your opponent's cursor in real-time chess" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frhf7tjf0uu0xjd1nba5y.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5886">Sources indicate that over the board you learn a lot before your opponent moves. A hand drifts toward a knight and pulls back. Someone stares at one corner of the board for a long time. Online chess throws all of that away: you see a clock, then a move.</p>
+<p>According to recent reports, tell Chess is a free chess site built around bringing it back. During a game you see your opponent's cursor live: the square they hover, the piece they pick up and put back, the square they almost played to. They see yours too. Here is how it works under the hood, and the problems that came up.</p>
+<p>Each client sends a small "hand sample" over Socket.IO, at most 20 times a second (one every 50 ms):.</p>
+<p>Recent findings suggest that coordinates are normalized to the board, from White's point of view, not pixels. Each client converts them to its own orientation and board size, so a Black player on a phone and a White player on a 4K monitor see the same hand in the same place. Values a little outside 0..1 are kept, so you can see the cursor hovering just off the edge of the board.</p>
+<p>The server stamps each sample with its own receive time (t) and relays it to the opponent and any spectators.</p>
+<p>Recent findings suggest that 20 samples a second, drawn as they arrive, looks choppy. Worse, they don't arrive evenly: the network bunches them up and spreads them out.</p>
+<p id="sec-mid-5886">The fix is the same trick multiplayer games use for other players: play the hand back slightly in the past and interpolate. The client keeps a short buffer of samples and draws the position from 100 ms ago, blending between the two samples on either side of that moment. That turns 20 updates a second into smooth motion at the screen's frame rate, for about 100 ms of extra delay.</p>
+<p>Sources indicate that the subtle part is which time to place each sample at. If you use the time it arrived, a hand that moved at an even pace on the other side speeds up and slows down on your screen whenever the network hiccups, and it reads as shaking. So each sample is placed on the local timeline by the server's timestamp plus a clock offset:.</p>
+<p>Sources indicate that games against the computer would feel dead without a hand on the other side, so the computer has one. Getting it to look like a person was harder than expected:.</p>
+<p>According to recent reports, if you can see the other player's cursor, the obvious way to cheat is to switch tabs and check an engine. Every sample carries an away flag, and the server applies a few rules in games between people:.</p>
+<p>Seeing the other cursor turned out to change how people play:.</p>
+<p id="sec-end-5886">Recent findings suggest that you can try it free in the browser, no sign-up needed: tellchess.com. I'd love to hear from anyone who has built something similar, especially on keeping the interpolation delay low on bad connections.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="volta-medical-launches-organization-index-in-the-us-a-score-that--4718.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Volta Medical Launches Organization Index in the U.S., a Score That Tracks Cardiac Rhythm Organization in Real Time During AF Mapping and Ablation</a></li><li><a href="binance-flaw-let-strangers-watch-thousands-of-crypto-traders-move-3384.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Binance Flaw Let Strangers Watch Thousands of Crypto Traders’ Moves in Real Time</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/tell_chess/streaming-your-opponents-cursor-in-real-time-chess-4em5" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="smt-verified-contracts-for-ai-agent-tool-calls-introducing-proofg-5887.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5887. SMT-Verified Contracts for AI Agent Tool Calls: Introdu</a></div>
+        <div><a href="breaking-half-your-aws-traffic-may-already-be-quantum-safe-here-i-5885.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5885. Breaking: Half Your AWS Traffic May Already Be Quantum- &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="volta-medical-launches-organization-index-in-the-us-a-score-that--4718.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4718. Volta Medical Launches Organization Index in the U.S., a Score That Tracks Cardiac Rhythm Organization in Real Time During AF Mapping and Ablation
+        </a>
+        
+        <a href="binance-flaw-let-strangers-watch-thousands-of-crypto-traders-move-3384.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3384. Binance Flaw Let Strangers Watch Thousands of Crypto Traders’ Moves in Real Time
+        </a>
+        
+        <a href="how-airwallex-ships-real-time-ai-with-zipline-and-bigtable-2756.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2756. How Airwallex ships real-time AI with Zipline and Bigtable
+        </a>
+        
+        <a href="playing-the-fed-pivot-bitcoin-will-beat-real-estate-leon-wankum-5859.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5859. Playing the Fed Pivot: Bitcoin Will BEAT Real Estate | Leon Wankum
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="the-anime-kagurabachi-premieres-in-japan-on-april-3-2027-5914.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5914. The Anime &quot;KAGURABACHI&quot; Premieres in Japan on April 3, 2027!</a></li><li style="margin-bottom:5px;"><a href="rosen-law-firm-encourages-lkq-corporation-investors-to-inquire-ab-5913.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5913. Rosen Law Firm Encourages LKQ Corporation Investors to Inquire About Securities Class Action Investigation - LKQ</a></li><li style="margin-bottom:5px;"><a href="is-bitcoins-jump-to-47k-a-relief-bounce-or-something-bigger-analy-5912.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5912. Is Bitcoin’s Jump to $47K a Relief Bounce or Something Bigger? Analysts Weigh In</a></li><li style="margin-bottom:5px;"><a href="industry-news-bitcoin-devs-scale-back-waystone-quantum-upgrade-af-5911.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5911. Industry News: Bitcoin Devs Scale Back Waystone Quantum Upgrade After Pushback</a></li><li style="margin-bottom:5px;"><a href="more-states-including-connecticut-and-mississippi-shut-down-unemp-5910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5910. More States Including Connecticut and Mississippi Shut Down Unemployment Websites as Cyberattacks Spread Nationwide</a></li><li style="margin-bottom:5px;"><a href="il-colosso-che-ci-riempie-la-dispensa-non-vuole-pi-occuparsi-di-c-5909.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5909. Il colosso che ci riempie la dispensa non vuole più occuparsi di cibo</a></li><li style="margin-bottom:5px;"><a href="il-sassuolo-rimonta-il-parma-e-cala-il-poker-sebastiano-esposito--5908.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5908. Il Sassuolo rimonta il Parma e cala il poker: Sebastiano Esposito e Thorstvedt gol, D’Aversa batte Gilardino</a></li><li style="margin-bottom:5px;"><a href="latest-update-la-casa-di-pan-di-zenzero-lego-si-costruisce-insiem-5907.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5907. Latest Update: La casa di pan di zenzero LEGO si costruisce insieme e si apre per giocare</a></li><li style="margin-bottom:5px;"><a href="lenovo-legion-7n-il-primo-notebook-da-gaming-con-nvidia-rtx-spark-5906.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5906. Lenovo Legion 7n, il primo notebook da gaming con NVIDIA RTX Spark?</a></li><li style="margin-bottom:5px;"><a href="ford-capri-40-anni-fa-usciva-di-scena-la-storica-coup-5905.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5905. Ford Capri, 40 anni fa usciva di scena la storica coupé</a></li><li style="margin-bottom:5px;"><a href="kimi-antonelli-in-ventimila-a-imola-per-la-festa-del-campione-del-5904.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5904. Kimi Antonelli, in ventimila a Imola per la festa del campione del mondo</a></li><li style="margin-bottom:5px;"><a href="simplshot-semplifica-e-potenzia-gli-screenshot-su-mac-5903.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5903. SimplShot semplifica e potenzia gli screenshot su Mac</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

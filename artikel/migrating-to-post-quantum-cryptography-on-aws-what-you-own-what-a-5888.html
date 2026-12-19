@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migrating to Post-Quantum Cryptography on AWS: What You Own, What AWS Owns, and Where to Start</title>
+    <meta name="description" content="AWS has already done most of the server-side post-quantum work. What is left for you is updating clients, changing TLS policies and moving a few signing ke">
+    <meta name="keywords" content="migrating, post, quantum, cryptography, owns, where">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/migrating-to-post-quantum-cryptography-on-aws-what-you-own-what-a-5888.html">
+    <meta property="og:title" content="Migrating to Post-Quantum Cryptography on AWS: What You Own, What AWS Owns, and Where to Start">
+    <meta property="og:description" content="AWS has already done most of the server-side post-quantum work. What is left for you is updating clients, changing TLS policies and moving a few signing ke">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fs3.us-east-1.amazonaws.com%2Fccx.hu%2Fimages%2F17-post-quantum-cryptography-migration.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/migrating-to-post-quantum-cryptography-on-aws-what-you-own-what-a-5888.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Migrating to Post-Quantum Cryptography on AWS: What You Own, What AWS Owns, and Where to Start", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fs3.us-east-1.amazonaws.com%2Fccx.hu%2Fimages%2F17-post-quantum-cryptography-migration.png"], "datePublished": "2026-12-19T16:44:01", "dateModified": "2026-12-19T16:47:19.680229", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/migrating-to-post-quantum-cryptography-on-aws-what-you-own-what-a-5888.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Migrating to Post-Quantum Cryptography on AWS: What You Own, What AWS Owns, and Where to Start", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/migrating-to-post-quantum-cryptography-on-aws-what-you-own-what-a-5888.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Migrating to Post-Quantum Cryptography on AWS: What You Own, What AWS Owns, and ?", "acceptedAnswer": {"@type": "Answer", "text": "AWS has already done most of the server-side post-quantum work. What is left for you is updating clients, changing TLS policies and moving a few signing keys. How to scope that work, what to change first, and how to prove progress from logs AWS already writes."}}, {"@type": "Question", "name": "What are the key details about Migrating to Post-Quantum Cryptography on AWS: What You Own, What AWS Owns, and ?", "acceptedAnswer": {"@type": "Answer", "text": "Post-quantum cryptography (PQC) migration usually gets presented as a ten-year programme that starts with a full inventory of every algorithm in the company. On AWS that is the wrong place to start. AWS has spent the last two years adding hybrid post-quantum key exchange to its own service endpoints"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T16:44:01">
+    <meta property="article:modified_time" content="2026-12-19T16:47:19.680229">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Migrating to Post-Quantum Cryptography on AWS: What You Own, What AWS Owns, and Where to Start">
+    <meta name="twitter:description" content="AWS has already done most of the server-side post-quantum work. What is left for you is updating clients, changing TLS policies and moving a few signing ke">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fs3.us-east-1.amazonaws.com%2Fccx.hu%2Fimages%2F17-post-quantum-cryptography-migration.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Migrating to Post-Quantum Cryptography on AWS: What You Own, What AWS Owns, and Where to Start</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 11 min read (2248 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Migrating to Post-Quantum Cryptography on AWS: What You Own, What AWS Owns, and Where to Start%20https://railfansday.github.io/artikelsemua1jam/artikel/migrating-to-post-quantum-cryptography-on-aws-what-you-own-what-a-5888.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Migrating to Post-Quantum Cryptography on AWS: What You Own, What AWS Owns, and Where to Start&url=https://railfansday.github.io/artikelsemua1jam/artikel/migrating-to-post-quantum-cryptography-on-aws-what-you-own-what-a-5888.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>AWS has already done most of the server-side post-quantum work.</li><li style='margin-bottom:6px;'>Post-quantum cryptography (PQC) migration usually gets presented as a ten-year programme that starts with a full inventory of every algorithm in the company.</li><li style='margin-bottom:6px;'>This post covers how we scope that remaining work, what to change first, and how to show progress to a board or an auditor using logs that AWS already produces.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5888"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5888"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5888"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Migrating to Post-Quantum Cryptography on AWS: What You Own, What AWS Owns, and Where to Start" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fs3.us-east-1.amazonaws.com%2Fccx.hu%2Fimages%2F17-post-quantum-cryptography-migration.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5888">AWS has already done most of the server-side post-quantum work. What is left for you is updating clients, changing TLS policies and moving a few signing keys. How to scope that work, what to change first, and how to prove progress from logs AWS already writes.</p>
+<p>Post-quantum cryptography (PQC) migration usually gets presented as a ten-year programme that starts with a full inventory of every algorithm in the company. On AWS that is the wrong place to start. AWS has spent the last two years adding hybrid post-quantum key exchange to its own service endpoints, to CloudFront and to the load balancer policies you can select, and ML-DSA signing to KMS and Private CA. If most of your traffic ends at AWS-managed endpoints, a large share of the work is already done on the server side. What is left is mostly yours: the clients, a few TLS policies, any services you run yourself, and the keys that sign your software.</p>
+<p>This post covers how we scope that remaining work, what to change first, and how to show progress to a board or an auditor using logs that AWS already produces.</p>
+<p>A cryptographically relevant quantum computer would break the public-key algorithms behind almost all of today's key exchange and signatures: RSA, ECDH and ECDSA. It does not meaningfully weaken symmetric encryption. That gives two separate problems, and one thing you can stop worrying about:.</p>
+<p>AWS ranks the work in this order, and it is a sensible default for most organisations:.</p>
+<p>Recent findings suggest that NIST published the three standards (ML-KEM, ML-DSA and SLH-DSA) in August 2024, and most national timelines now refer to them. The dates differ by jurisdiction, but they all move the same way:.</p>
+<p>Even if none of these applies to you directly, they reach you through procurement. Regulated customers are already adding PQC readiness questions to vendor questionnaires and RFPs, and AWS's guidance expects most regions to require PQC readiness for fresh procurement from 2027. If you sell to banks, healthcare, the public sector or defence, the practical deadline is your next contract renewal, not 2035.</p>
+<p>It has been revealed that the most useful thing in AWS's migration guidance is the shared responsibility split. Every workload falls into one of three buckets, and the bucket decides who does the work.</p>
+<p>Industry observers note that the CISO's guide adds a useful refinement to the third bucket: separate the vendors who will upgrade for you (hold them to a date), the vendors who will not upgrade in time (replace them, and get that into this year's procurement and capex cycle), and the systems you own outright. That three-way classification replaces the bottom-up cryptographic inventory that stalls so many programmes. You still need an inventory, but it only has to be detailed enough to put each workload in a bucket.</p>
+<p>Sources indicate that the quickest way to shrink your share is to move work into the first two buckets. AWS claims it directly: workloads that depend mostly on managed services need the least PQC migration effort.</p>
+<p>Hybrid post-quantum key exchange only exists in TLS 1.3. If you still have TLS 1.2-only clients or endpoints, nothing else in this post will help them, so this comes first.</p>
+<p>On AWS-managed endpoints that already support ML-KEM, the client decides whether a connection is post-quantum. An updated client that offers hybrid key exchange gets it; an old one falls back to classical X25519 without any error. That makes client updates the main work for the first bucket.</p>
+<p>Browsers have largely solved themselves. Chrome 131+, Firefox 132+ and Safari 26 offer hybrid PQ key exchange by default; Edge supports it from version 120 but needs it switched on. AWS noted at re:Invent 2025 that CloudFront became one of its two largest sources of PQ-TLS traffic within three months of turning it on, almost entirely because browsers enhancement themselves. In enterprise fleets, the thing to watch is pinned browser versions.</p>
+<p>According to recent reports, AWS SDKs are less uniform. As of the re:Invent 2025 session on crypto agility:.</p>
+<p>The last row is the one that catches teams out. A Python Lambda function or a CLI-based pipeline step is only post-quantum if the runtime image ships OpenSSL 3.5 or later, so the change happens in your base images, AMIs and container builds, not in application code. Check the AWS SDK PQ-TLS guide for current versions before you plan; this table will be out of date swiftly.</p>
+<p>For Java, the change is one line on the HTTP client builder. AWS's own workshop uses it to import keys into KMS over a hybrid connection:.</p>
+<p>Three things to get right beyond the version bump:.</p>
+<p>Sources indicate that for the second bucket, the work is configuration. The main items:.</p>
+<p>Application and Network Load Balancers. Change the HTTPS or TLS listener to a PQ security policy, for example ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09. It offers X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 alongside the classical groups, so clients without PQ support still connect.</p>
+<p>Read the policy name before you apply it. The Res (restricted) variants also drop the TLS 1.2 CBC cipher suites, so a legacy client that can only use CBC will stop connecting. Check the connection logs (Step 3) for clients that would be affected, or choose the non-restricted PQ variant until they are gone.</p>
+<p>Sources indicate that API Gateway. Regional custom domains take a PQ policy such as SecurityPolicy_TLS13_1_2_PQ_2025_09. Edge-optimised APIs are served through CloudFront and get PQ on the viewer side automatically.</p>
+<p>CloudFront. Since September 2025, every security policy supports hybrid PQ key exchange for viewer connections, with nothing to configure. Connections from CloudFront to AWS origins such as S3 are on AWS's side. Connections to custom origins are not covered yet: AWS says origin-side support will be opt-in first and later the default.</p>
+<p>Recent findings suggest that transfer Family. SFTP servers can use a security policy that prefers the mlkem768x25519-sha256 SSH key exchange. Partner file transfers are a classic harvest-now target, so this should come early.</p>
+<p>Databases and VPN. Aurora MySQL, Aurora PostgreSQL and RDS for MySQL, MariaDB and PostgreSQL support hybrid PQ key exchange from specific engine versions, so the change is an engine upgrade. Site-to-Site VPN supports ML-KEM in IKEv2 through a tunnel option change. The AWS PQ readiness page lists the minimum versions per service.</p>
+<p>Industry observers note that classic Load Balancer. AWS has no PQC initiative for it. If you still run one, this is a good reason to migrate.</p>
+<p id="sec-mid-5888">Self-managed reverse proxies (NGINX, HAProxy, Envoy on EC2 or EKS) need OpenSSL 3.5+ or an equivalent library on the host for the inbound side. Then configure the proxy's outbound connections to your backends to prefer PQ as well. Follow the data path all the way to the database; securing only the first hop leaves the rest of the path classical.</p>
+<p>Sources indicate that two governance points make these changes stick. Set the policy explicitly in Terraform or CloudFormation, because the default policy may not include PQ. Then make the right choice the only one that works: AWS recommends IAM condition keys that limit create and enhancement calls to approved TLS policies. An SCP along these lines blocks non-PQ HTTPS listeners across the organisation (test it in a sandbox OU first, and check the condition key against the current ELB service authorisation reference):.</p>
+<p>Executives keep funding a multi-year programme when they can see progress, and AWS's own guidance puts TLS metric dashboards among its first three actions. You do not need a separate scanning product to start. Three data sources cover most of it.</p>
+<p>What is configured: AWS Config. An advanced query over an organisation aggregator lists every listener that has not been moved to a PQ policy:.</p>
+<p>Turn the same check into a Config rule, send NON_COMPLIANT changes through EventBridge, and you will see when a newly introduced listener goes live without PQ or someone rolls a policy back.</p>
+<p>What clients negotiate at your edge: load balancer connection logs. ALB and NLB connection logs (not access logs) record the negotiated group in tls_keyexchange. With the logs in Athena, the headline KPI is one query:.</p>
+<p>Group the same data by tls_protocol and tls_cipher to find the TLS 1.2 and CBC clients before you switch to a restricted policy.</p>
+<p>It has been revealed that what your own code negotiates with AWS: CloudTrail. CloudTrail events for KMS, ACM, Payment Cryptography and a growing list of other services include tlsDetails.keyExchange. Grouping classical connections by user agent gives you a list of the SDKs and tools to update:.</p>
+<p>That is the work list for Step 1, ordered by volume. The CISO's guide suggests a short set of KPIs to report every quarter: share of connections on TLS 1.3 with ML-KEM, PQC coverage per bucket, validated versus unconfirmed vendor timelines, and time to remediate a newly flagged dependency.</p>
+<p>Do not wait for perfect visibility before you start migrating. Run the telemetry work alongside the migration. Once it is in place it will also show the improvement from changes you made before you could measure them.</p>
+<p>Signatures can wait longer than key exchange, with one important exception: anything whose trust anchor is hard to replace. Firmware signing keys burned into devices, code-signing roots for software that will run for a decade, and device identity certificates all need planning now, because the devices will still be in the field when the deadlines arrive.</p>
+<p>AWS's building blocks are in place:.</p>
+<p>What is not ready yet is the public web PKI. Browser-trusted ML-DSA TLS certificates are waiting on the CA/Browser Forum and the browser root programmes, so your public ALB and CloudFront certificates stay RSA or ECDSA for now. That is acceptable: the ML-KEM key exchange already protects confidentiality, and a certificate only has to resist forgery while it is valid.</p>
+<p>Strategy for the size difference. An ML-DSA-65 signature is 3,309 bytes and its public key 1,952 bytes, compared with 256 and 272 bytes for RSA-2048. On servers this hardly matters. On constrained devices, in long certificate chains and in protocols with tight message limits it can, so test those first.</p>
+<p>It has been revealed that for hardware that cannot be updated in place, the CISO's guide recommends an annual review as part of capex planning. Some devices will last their full life; others will need replacing early. Reviewing every year means early replacement is a budgeted decision rather than an emergency.</p>
+<p>Sources indicate that less than most teams expect. AWS's workshop benchmarks on an m7i.large instance show ML-KEM-768 running faster than ECDH P-384 at the same security level, with every ML-KEM operation under a millisecond. The cost is mostly bandwidth: a full TLS handshake to KMS grew from 6,464 to 8,949 bytes with hybrid X25519 plus ML-KEM-768. The extra work happens once per handshake, so reused connections pay nothing, and AWS measured the first request on a upcoming connection at roughly 300 microseconds slower to first byte.</p>
+<p>The places to test are the ones that are already sensitive to handshake size: high connection churn without keep-alive, middleboxes that mishandle a ClientHello spanning two TCP segments, and constrained networks.</p>
+<p>It has been revealed that 1Password's case study is a useful benchmark because it covers both sides. On the server side, they moved from TLS 1.2 to 1.3, replaced OpenSSL with AWS-LC, and selected a PQ TLS policy on their ALBs. CloudFront needed no changes because AWS had already upgraded it. On the client side, they replaced a mix of Rust crates with aws-lc-rs and Rustls. The server-side migration to hybrid key exchange took three months, needed no cryptographic code changes, and demonstrated no performance regressions after staggered rollouts and soak testing across client hardware and operating systems. In the words of their engineering manager, Daryl Martin, "we deployed our post-quantum protection without any cryptographic code changes.".</p>
+<p>According to recent reports, the lesson is not that it was easy. It is that the work went into release engineering (staged rollout, soak tests, client coverage) rather than cryptography, because the cryptography was in a managed library and a managed endpoint.</p>
+<p>Sources indicate that today's "PQ-TLS" means hybrid ML-KEM. AWS expects a move to pure post-quantum TLS after 2030, more algorithms are still being standardised, and post-quantum certificates will arrive in several waves. The real goal is to make changing cryptography routine. That depends on four capabilities, and most organisations need them anyway:.</p>
+<p>The same capabilities also help with ordinary vulnerability response, where the time between disclosure and exploitation keeps getting shorter.</p>
+<p>According to recent reports, at the end of that you have a measurable PQ share for your traffic, guardrails that stop it slipping back, a vendor list with dates, and a funded initiative for the signing keys. That will satisfy a board and most procurement questionnaires.</p>
+<p>Post-quantum readiness is part of our Cloud Security Posture Review: we classify your workloads into the three buckets, run the Config, connection log and CloudTrail queries across your organisation to measure where you are, and give your team a prioritised list of client updates, policy changes and guardrails in Terraform. For most AWS-heavy estates the first measurable result comes within weeks, not years.</p>
+<p>If a customer questionnaire has started asking about post-quantum readiness and you do not have an answer yet, book a 30-minute scoping call.</p>
+<p>Sources indicate that service support, SDK versions and security policy names reflect AWS documentation as of December 2026 and change frequently. Check the AWS post-quantum readiness pages before planning changes. Regulatory dates are summarised for engineering planning, not legal advice.</p>
+<p id="sec-end-5888">Originally published at ccx.hu.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-half-your-aws-traffic-may-already-be-quantum-safe-here-i-5885.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Half Your AWS Traffic May Already Be Quantum-Safe. Here Is What Still Isn&#x27;t.</a></li><li><a href="tech-report-commvault-says-post-quantum-fixes-cant-save-traffic-a-5679.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Commvault says post-quantum fixes can’t save traffic already intercepted</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/marklaszlo9/migrating-to-post-quantum-cryptography-on-aws-what-you-own-what-aws-owns-and-where-to-start-3j1c" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="local-first-pdf-tools-what-changes-when-the-file-never-leaves-the-5889.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5889. Local-first PDF tools: what changes when the file never</a></div>
+        <div><a href="smt-verified-contracts-for-ai-agent-tool-calls-introducing-proofg-5887.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5887. SMT-Verified Contracts for AI Agent Tool Calls: Introdu &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-half-your-aws-traffic-may-already-be-quantum-safe-here-i-5885.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5885. Breaking: Half Your AWS Traffic May Already Be Quantum-Safe. Here Is What Still Isn't.
+        </a>
+        
+        <a href="tech-report-commvault-says-post-quantum-fixes-cant-save-traffic-a-5679.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5679. Tech Report: Commvault says post-quantum fixes can’t save traffic already intercepted
+        </a>
+        
+        <a href="wisesatspace-plans-new-post-quantum-hardened-satellite-launches-i-5280.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5280. WISeSat.Space Plans New Post-Quantum Hardened Satellite Launches in 2027 to Accelerate the Deployment of the Quantum Spatial Orbital Cloud (QSOC)
+        </a>
+        
+        <a href="breaking-post-quantum-jwt-and-http-headers-4283.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4283. Breaking: Post-quantum JWT and HTTP headers
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="the-anime-kagurabachi-premieres-in-japan-on-april-3-2027-5914.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5914. The Anime &quot;KAGURABACHI&quot; Premieres in Japan on April 3, 2027!</a></li><li style="margin-bottom:5px;"><a href="rosen-law-firm-encourages-lkq-corporation-investors-to-inquire-ab-5913.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5913. Rosen Law Firm Encourages LKQ Corporation Investors to Inquire About Securities Class Action Investigation - LKQ</a></li><li style="margin-bottom:5px;"><a href="is-bitcoins-jump-to-47k-a-relief-bounce-or-something-bigger-analy-5912.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5912. Is Bitcoin’s Jump to $47K a Relief Bounce or Something Bigger? Analysts Weigh In</a></li><li style="margin-bottom:5px;"><a href="industry-news-bitcoin-devs-scale-back-waystone-quantum-upgrade-af-5911.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5911. Industry News: Bitcoin Devs Scale Back Waystone Quantum Upgrade After Pushback</a></li><li style="margin-bottom:5px;"><a href="more-states-including-connecticut-and-mississippi-shut-down-unemp-5910.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5910. More States Including Connecticut and Mississippi Shut Down Unemployment Websites as Cyberattacks Spread Nationwide</a></li><li style="margin-bottom:5px;"><a href="il-colosso-che-ci-riempie-la-dispensa-non-vuole-pi-occuparsi-di-c-5909.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5909. Il colosso che ci riempie la dispensa non vuole più occuparsi di cibo</a></li><li style="margin-bottom:5px;"><a href="il-sassuolo-rimonta-il-parma-e-cala-il-poker-sebastiano-esposito--5908.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5908. Il Sassuolo rimonta il Parma e cala il poker: Sebastiano Esposito e Thorstvedt gol, D’Aversa batte Gilardino</a></li><li style="margin-bottom:5px;"><a href="latest-update-la-casa-di-pan-di-zenzero-lego-si-costruisce-insiem-5907.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5907. Latest Update: La casa di pan di zenzero LEGO si costruisce insieme e si apre per giocare</a></li><li style="margin-bottom:5px;"><a href="lenovo-legion-7n-il-primo-notebook-da-gaming-con-nvidia-rtx-spark-5906.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5906. Lenovo Legion 7n, il primo notebook da gaming con NVIDIA RTX Spark?</a></li><li style="margin-bottom:5px;"><a href="ford-capri-40-anni-fa-usciva-di-scena-la-storica-coup-5905.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5905. Ford Capri, 40 anni fa usciva di scena la storica coupé</a></li><li style="margin-bottom:5px;"><a href="kimi-antonelli-in-ventimila-a-imola-per-la-festa-del-campione-del-5904.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5904. Kimi Antonelli, in ventimila a Imola per la festa del campione del mondo</a></li><li style="margin-bottom:5px;"><a href="simplshot-semplifica-e-potenzia-gli-screenshot-su-mac-5903.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5903. SimplShot semplifica e potenzia gli screenshot su Mac</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

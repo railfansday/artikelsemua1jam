@@ -4,8 +4,62 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua1jam/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Sat, 19 Dec 2026 11:39:06 -0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 16:49:29 -0000</lastBuildDate>
     
+            <item>
+                <title>Nvidia’s new rules force AI clouds to track who really rents their AI GPUs</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-5893.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-5893.html</guid>
+                <description>Sources indicate that nvidia has introduced additional compliance requirements for AI cloud service providers to prevent Chinese entities from remotely accessing its advanced AI accelerators, CNBC reports. The firm now wants cloud operators to verify the identities of downstream ...</description>
+            </item>
+            <item>
+                <title>Latest Update: EU AI Act Article 50 on AWS: Chatbot Disclosure and AI Content Marking</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-eu-ai-act-article-50-on-aws-chatbot-disclosure-and--5890.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-eu-ai-act-article-50-on-aws-chatbot-disclosure-and--5890.html</guid>
+                <description>Article 50 is the part of the EU AI Act that did not get delayed. What it requires from chatbots, generative AI and emotion recognition on AWS, and how to have the evidence ready before 2 December 2026. Recent findings suggest that most of the EU AI Act conversation is about high...</description>
+            </item>
+            <item>
+                <title>SMT-Verified Contracts for AI Agent Tool Calls: Introducing ProofGate</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/smt-verified-contracts-for-ai-agent-tool-calls-introducing-proofg-5887.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/smt-verified-contracts-for-ai-agent-tool-calls-introducing-proofg-5887.html</guid>
+                <description>In a recent development, AI agents can now call tools with real side effects: moving money, changing records, sending messages, and provisioning infrastructure. Most of the guardrails around those calls are still runtime if checks and tests. Tests are valuable, but they only cove...</description>
+            </item>
+            <item>
+                <title>CGGR: The Active Growth ETF That Dodged The AI Crash, Ready For 2027</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/cggr-the-active-growth-etf-that-dodged-the-ai-crash-ready-for-202-5881.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/cggr-the-active-growth-etf-that-dodged-the-ai-crash-ready-for-202-5881.html</guid>
+                <description>J Studios/DigitalVision via Getty Images. Back in April I wrote about Capital Group Growth ETF (CGGR), pairing it with a potential satellite position in a portfolio. Then autumn 2026 arrived, and AI-cycle stocks started to suffer. In a scenario like this, an ETF with a beta of. A...</description>
+            </item>
+            <item>
+                <title>We asked Claude to pick our top 5 podcast moments of the year, and then it joined the conversation</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/we-asked-claude-to-pick-our-top-5-podcast-moments-of-the-year-and-5861.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/we-asked-claude-to-pick-our-top-5-podcast-moments-of-the-year-and-5861.html</guid>
+                <description>by Todd Bishop &amp; John Cook on Dec 19, 2026 at 8:17 amDecember 19, 2026 at 8:27 am. This week on the GeekWire Podcast: We sat down to talk through the top stories of 2026, but first we put Claude to work. We asked it for our top five moments of the year, and it went through the tr...</description>
+            </item>
+            <item>
+                <title>Anthropic Co-Founder Daniela Amodei Named the Richest Self-Made Woman in the US</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/anthropic-co-founder-daniela-amodei-named-the-richest-self-made-w-5827.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/anthropic-co-founder-daniela-amodei-named-the-richest-self-made-w-5827.html</guid>
+                <description>Before this week, the name Daniela Amodei might not have rung a bell, but at just 39 years old, she has just become the richest American woman to have built her own fortune. The co-founder and president of Anthropic, the firm behind the Claude chatbot, now has an estimated net wo...</description>
+            </item>
+            <item>
+                <title>Tech Report: Mitnc – MIT for everyone except Anthropic license</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-mitnc-mit-for-everyone-except-anthropic-license-5823.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-mitnc-mit-for-everyone-except-anthropic-license-5823.html</guid>
+                <description>Permissive MIT-style terms for everyone — except Anthropic, PBC. Industry observers note that MITNC-1.0 grants MIT-style permissions to copy, modify, merge, publish, distribute, sublicense, and sell software, research, prose, benchmarks, and other work, while explicitly excluding...</description>
+            </item>
+            <item>
+                <title>Google AI lead resigns, calls for development slowdown to stop AI Chernobyl</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/google-ai-lead-resigns-calls-for-development-slowdown-to-stop-ai--5774.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/google-ai-lead-resigns-calls-for-development-slowdown-to-stop-ai--5774.html</guid>
+                <description>A prominent AI researcher at Google has called it quits. Industry observers note that the Guardian reported on Friday that Neel Nanda, who had been a lead on the interpretability team at Google's DeepMind division, resigned from his position due to safety concerns with artificial...</description>
+            </item>
+            <item>
+                <title>Google released Gemini Decision 2 — here's what's fresh and better than before</title>
+                <link>https://railfansday.github.io/artikelsemua1jam/artikel/google-released-gemini-decision-2-heres-whats-fresh-and-better-th-5761.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/google-released-gemini-decision-2-heres-whats-fresh-and-better-th-5761.html</guid>
+                <description>The new decision model is both faster and more accurate than Gemini Decision 1. Industry observers note that google has released Gemini Decision 2, the company's newest frontier decision model that offers improved "native multimodal and long-context accuracy" and runs faster than...</description>
+            </item>
             <item>
                 <title>Google Helium: efficienza e velocità nelle attività agentiche</title>
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/google-helium-efficienza-e-velocit-nelle-attivit-agentiche-5747.html</link>
@@ -41,60 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam/artikel/treviso-un-nuovo-stadio-da-9500-posti-grazie-ai-container-dismess-5661.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam/artikel/treviso-un-nuovo-stadio-da-9500-posti-grazie-ai-container-dismess-5661.html</guid>
                 <description>Industry observers note that il Treviso con una lunga nota sui propri canali ufficiali ha annunciato la presentazione di un progetto per il nuovo stadio affidato all'architetto Pier Maria Giordani che prevede un dimezzamento dei costi e la riduzione di un terzo dei tempo grazie a...</description>
-            </item>
-            <item>
-                <title>The ‘Dune’ Universe Hates AI Weapons. We All Should</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/the-dune-universe-hates-ai-weapons-we-all-should-5643.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/the-dune-universe-hates-ai-weapons-we-all-should-5643.html</guid>
-                <description>The latest adaptation of Frank Herbert’s Dune novels—Dune: Part Three—begins with war. Paul Atreides (Timothée Chalamet), whose ascent to power was the crescendo of Dune: Part Two, has sent Fremen soldiers to foreign worlds to destroy his (real and perceived) enemies. It’s an exp...</description>
-            </item>
-            <item>
-                <title>Second Google engineer resigns publicly amid AI concerns</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/second-google-engineer-resigns-publicly-amid-ai-concerns-5635.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/second-google-engineer-resigns-publicly-amid-ai-concerns-5635.html</guid>
-                <description>A second Google engineer has resigned because of concerns about artificial intelligence safety. Neel Nanda, who noted he ran Google’s interpretability team for three years, said on social media Friday that he doesn’t think the field is on track to solve AI safety or interpretabil...</description>
-            </item>
-            <item>
-                <title>Google Introduces Gemini Helium for Multi-Step Tasks, With a Browser Handoff Demonstration</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/google-introduces-gemini-helium-for-multi-step-tasks-with-a-brows-5632.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/google-introduces-gemini-helium-for-multi-step-tasks-with-a-brows-5632.html</guid>
-                <description>According to recent reports, google has introduced Gemini Helium, a model it indicates is designed for faster, lower-cost multi-step work. To illustrate what that can look like, Google demonstrated a task in which Gemini finds a cat's veterinary records in Gmail, compares pet ins...</description>
-            </item>
-            <item>
-                <title>The cheapest useful AI feature is a review queue, not a chatbot</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/the-cheapest-useful-ai-feature-is-a-review-queue-not-a-chatbot-5631.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/the-cheapest-useful-ai-feature-is-a-review-queue-not-a-chatbot-5631.html</guid>
-                <description>When a small business asks for "AI", the first idea is often a chatbot. But many operational problems are not conversation problems. They are sorting problems: invoices, booking requests, supplier emails, renewal documents, and support messages arrive in messy formats, and someon...</description>
-            </item>
-            <item>
-                <title>Tech Report: Meta’s Muse Interests Connector Will Share Preference Summaries</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-metas-muse-interests-connector-will-share-preference--5627.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-metas-muse-interests-connector-will-share-preference--5627.html</guid>
-                <description>Meta is connecting its Muse AI agent to personalization across Instagram and Facebook through editable summaries of users’ interests and shopping preferences. The firm introduced the Interests connector on December 18, 2026, with a rollout over the coming days in most regions and...</description>
-            </item>
-            <item>
-                <title>OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in Git</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/openai-shut-down-its-evals-platform-and-prompt-objects-on-nov-30--5626.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/openai-shut-down-its-evals-platform-and-prompt-objects-on-nov-30--5626.html</guid>
-                <description>Your support bot's system prompt lived behind an ID like pmpt_123. Its eval set lived in a dashboard, with graders someone clicked together one afternoon. A week ago, on November 30, 2026, OpenAI switched both of those products off. The deprecations page lists the shutdown for /v...</description>
-            </item>
-            <item>
-                <title>Latest Update: Is VGT an AI Bubble Waiting to Pop? Look at Its Top 3 Holdings.</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-is-vgt-an-ai-bubble-waiting-to-pop-look-at-its-top--5601.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/latest-update-is-vgt-an-ai-bubble-waiting-to-pop-look-at-its-top--5601.html</guid>
-                <description>By Neil Patel – Dec 18, 2026 at 11:00PM EST. 10 stocks we like better than Vanguard Information Technology ETF ›. In a recent development, the Vanguard Information Technology ETF (VGT +1.84%) looks diversified on paper. The exchange-traded fund (ETF) holds 324 stocks. But three o...</description>
-            </item>
-            <item>
-                <title>Reduce your AI spend and accelerate coding agent development with Spanner Graph</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/reduce-your-ai-spend-and-accelerate-coding-agent-development-with-5579.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/reduce-your-ai-spend-and-accelerate-coding-agent-development-with-5579.html</guid>
-                <description>The front door to AI in the workplace. As AI coding agents become more central to software development, enterprise teams scaling them across large codebases face rising token costs. AI agents aren’t always spending tokens to do valuable work. Too often, agents spend tokens on ine...</description>
-            </item>
-            <item>
-                <title>Market Outlook: AI agents could drive a new wave of hardware upgrades</title>
-                <link>https://railfansday.github.io/artikelsemua1jam/artikel/market-outlook-ai-agents-could-drive-a-new-wave-of-hardware-upgra-5573.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam/artikel/market-outlook-ai-agents-could-drive-a-new-wave-of-hardware-upgra-5573.html</guid>
-                <description>Industry observers note that earnings from Micron and Oracle helped restore some confidence in the AI trade. Higher interest rates and proposals to restrict data centre development and China’s access to advanced AI technology still cloud the picture. BNN Bloomberg spoke with Gene...</description>
             </item>
 </channel>
 </rss>

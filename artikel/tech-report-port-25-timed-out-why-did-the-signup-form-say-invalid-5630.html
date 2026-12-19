@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?</title>
+    <meta name="description" content="According to recent reports, suppose you move a signup service to a new host. The first person to try it gets “Enter a valid email address.” You try your o">
+    <meta name="keywords" content="tech, port, timed, signup, form, invalid">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-port-25-timed-out-why-did-the-signup-form-say-invalid-5630.html">
+    <meta property="og:title" content="Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?">
+    <meta property="og:description" content="According to recent reports, suppose you move a signup service to a new host. The first person to try it gets “Enter a valid email address.” You try your o">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F27o5ol8hjcn38eiznzk0.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-port-25-timed-out-why-did-the-signup-form-say-invalid-5630.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F27o5ol8hjcn38eiznzk0.png"], "datePublished": "2026-12-19T04:00:46", "dateModified": "2026-12-19T04:07:36.857176", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-port-25-timed-out-why-did-the-signup-form-say-invalid-5630.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-port-25-timed-out-why-did-the-signup-form-say-invalid-5630.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Port 25 timed out. Why did the signup form say “invalid email”??", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, suppose you move a signup service to a new host. The first person to try it gets “Enter a valid email address.” You try your own address and get the same message."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Port 25 timed out. Why did the signup form say “invalid email”??", "acceptedAnswer": {"@type": "Answer", "text": "Before touching the validation rules, find out whether the mail server ever answered."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T04:00:46">
+    <meta property="article:modified_time" content="2026-12-19T04:07:36.857176">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?">
+    <meta name="twitter:description" content="According to recent reports, suppose you move a signup service to a new host. The first person to try it gets “Enter a valid email address.” You try your o">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F27o5ol8hjcn38eiznzk0.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 2 min read (464 words, 📖 Standard, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?%20https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-port-25-timed-out-why-did-the-signup-form-say-invalid-5630.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?&url=https://railfansday.github.io/artikelsemua1jam/artikel/tech-report-port-25-timed-out-why-did-the-signup-form-say-invalid-5630.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, suppose you move a signup service to a new host.</li><li style='margin-bottom:6px;'>Before touching the validation rules, find out whether the mail server ever answered.</li><li style='margin-bottom:6px;'>Recent findings suggest that if the TCP connection timed out before the SMTP conversation started, you never got an answer about the address.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5630"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5630"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5630"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F27o5ol8hjcn38eiznzk0.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5630">According to recent reports, suppose you move a signup service to a new host. The first person to try it gets “Enter a valid email address.” You try your own address and get the same message.</p>
+<p>Before touching the validation rules, find out whether the mail server ever answered.</p>
+<p>Recent findings suggest that if the TCP connection timed out before the SMTP conversation started, you never got an answer about the address. Asking the user to retype it won't help.</p>
+<p>It has been revealed that for one failed request, record the last step that finished. Leave the address out of the log. A request ID, a stage name, an elapsed time and a result code are enough to start.</p>
+<p>One easy mistake is treating an empty MX answer like 0 .. Under SMTP's routing rules, a sender may fall back to the host's address records when there's no MX. Null MX is a deliberate opt-out.</p>
+<p>It has been revealed that that distinction came up in a DNS check we ran at FindEmailAPI. We sampled 1,000 website domains from active B2B entries in a public startup dataset. We found 967 with a non-null MX target, 23 with an empty MX answer, three with a nonexistent domain response, one with a root exchange and six unresolved queries. We sent no mail. Calling those remaining 33 domains “invalid” would have thrown away the most useful part of the result.</p>
+<p id="sec-mid-5630">Industry observers note that send a short-lived, single-use link through your existing transactional email service. You can submit that message over HTTPS without opening outbound port 25 on the app server. Give the user a way to correct a typo or resend the link.</p>
+<p>Industry observers note that switching the destination port to 587 won't help you probe a recipient's mail server. That's a submission port for handing mail to a service you're authorized to use.</p>
+<p>Recent findings suggest that an import has a different problem. You may have thousands of opted-in contacts and no user waiting at a keyboard. Keep uncertain rows available for review.</p>
+<p>Industry observers note that here's the smallest version of that rule I'd put under test. The field names match our verification endpoint. You can run the tests without an account.</p>
+<p>Sources indicate that reserve None for a transient failure such as a timeout. If the API rejects your credentials, stop the job and fix the credentials. Retrying the next 999 rows won't fix them.</p>
+<p>Recent findings suggest that before shipping, make the verifier time out for every row in a test import. Count how many contacts the job marks invalid. The answer should be zero.</p>
+<p id="sec-end-5630">FindEmailAPI team · Written with AI assistance. The DNS figures are from our own sample. The Python tests run locally without sending email.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-opposition-parties-say-they-cannot-support-scottish-965.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Opposition parties say they cannot support Scottish budget in current form</a></li><li><a href="tech-report-video-andoni-iraola-will-appreciate-what-jacquet-did--1889.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: (Video) Andoni Iraola will appreciate what Jacquet did immediately after red card for Barcola</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/findemailapi/port-25-timed-out-why-did-the-signup-form-say-invalid-email-hpg" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="the-cheapest-useful-ai-feature-is-a-review-queue-not-a-chatbot-5631.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5631. The cheapest useful AI feature is a review queue, not a</a></div>
+        <div><a href="rendering-fr-elise-sheet-music-in-the-browser-38-pickup-bars-enha-5629.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5629. Rendering Für Elise Sheet Music in the Browser: 3/8 Pic &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-5-killed-hostages-taken-at-canadian-tech-giant-gold-1995.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1995. Latest Update: 5 killed, hostages taken at Canadian tech giant gold mine in Pakistan, officials say
+        </a>
+        
+        <a href="tech-report-video-andoni-iraola-will-appreciate-what-jacquet-did--1889.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1889. Tech Report: (Video) Andoni Iraola will appreciate what Jacquet did immediately after red card for Barcola
+        </a>
+        
+        <a href="tech-report-nvidia-ceo-huang-remarked-he-did-not-know-or-could-no-1801.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1801. Tech Report: Nvidia CEO Huang remarked he did not know or could not recall more than 200 times in private interview
+        </a>
+        
+        <a href="latest-update-opposition-parties-say-they-cannot-support-scottish-965.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #965. Latest Update: Opposition parties say they cannot support Scottish budget in current form
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="major-league-baseball-to-bar-ballclubs-from-wearing-pride-night-h-5640.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5640. Major League Baseball to bar ballclubs from wearing Pride Night hats, uniforms</a></li><li style="margin-bottom:5px;"><a href="2027-will-be-a-demarcation-line-for-humanity-5639.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5639. 2027 Will Be A Demarcation Line For Humanity</a></li><li style="margin-bottom:5px;"><a href="industry-news-charlottes-sheriff-allegedly-told-black-staff-they--5638.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5638. Industry News: Charlotte&#x27;s Sheriff Allegedly Told Black Staff They Weren&#x27;t &quot;Black Enough&quot; To Question Him</a></li><li style="margin-bottom:5px;"><a href="latest-update-gwm-prices-jolion-max-as-australias-most-affordable-5637.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5637. Latest Update: GWM prices Jolion Max as Australia’s “most affordable fully electric SUV”, from $39,990 driveaway</a></li><li style="margin-bottom:5px;"><a href="tesla-releases-fsd-supervised-v14-lite-for-tens-of-thousands-of-o-5636.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5636. Tesla releases FSD Supervised v14 Lite for tens of thousands of older Tesla EVs in Australia</a></li><li style="margin-bottom:5px;"><a href="second-google-engineer-resigns-publicly-amid-ai-concerns-5635.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5635. Second Google engineer resigns publicly amid AI concerns</a></li><li style="margin-bottom:5px;"><a href="latest-update-media-governo-eisenkot-quattro-mesi-ad-hamas-per-il-5634.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5634. Latest Update: Media, governo Eisenkot: &quot;Quattro mesi ad Hamas per il disarmo o nuova offensiva&quot;</a></li><li style="margin-bottom:5px;"><a href="preventing-redis-cache-stampedes-per-key-mutex-locks-stale-fallba-5633.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5633. Preventing Redis Cache Stampedes: Per-Key Mutex Locks, Stale Fallbacks, and TTL Jitter in Python</a></li><li style="margin-bottom:5px;"><a href="google-introduces-gemini-helium-for-multi-step-tasks-with-a-brows-5632.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5632. Google Introduces Gemini Helium for Multi-Step Tasks, With a Browser Handoff Demonstration</a></li><li style="margin-bottom:5px;"><a href="the-cheapest-useful-ai-feature-is-a-review-queue-not-a-chatbot-5631.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5631. The cheapest useful AI feature is a review queue, not a chatbot</a></li><li style="margin-bottom:5px;"><a href="tech-report-port-25-timed-out-why-did-the-signup-form-say-invalid-5630.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5630. Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?</a></li><li style="margin-bottom:5px;"><a href="rendering-fr-elise-sheet-music-in-the-browser-38-pickup-bars-enha-5629.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5629. Rendering Für Elise Sheet Music in the Browser: 3/8 Pickup Bars, Enharmonic Spelling, and Jianpu IR in TypeScript</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

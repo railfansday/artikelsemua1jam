@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in Git</title>
+    <meta name="description" content="Your support bot's system prompt lived behind an ID like pmpt_123. Its eval set lived in a dashboard, with graders someone clicked together one afternoon. ">
+    <meta name="keywords" content="openai, shut, down, evals, platform, prompt">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/openai-shut-down-its-evals-platform-and-prompt-objects-on-nov-30--5626.html">
+    <meta property="og:title" content="OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in Git">
+    <meta property="og:description" content="Your support bot's system prompt lived behind an ID like pmpt_123. Its eval set lived in a dashboard, with graders someone clicked together one afternoon. ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1n19w67v6olkravjc9y8.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/openai-shut-down-its-evals-platform-and-prompt-objects-on-nov-30--5626.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in Git", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1n19w67v6olkravjc9y8.jpg"], "datePublished": "2026-12-19T04:01:23", "dateModified": "2026-12-19T04:07:36.124349", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/openai-shut-down-its-evals-platform-and-prompt-objects-on-nov-30--5626.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in Git", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/openai-shut-down-its-evals-platform-and-prompt-objects-on-nov-30--5626.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in G?", "acceptedAnswer": {"@type": "Answer", "text": "Your support bot's system prompt lived behind an ID like pmpt_123. Its eval set lived in a dashboard, with graders someone clicked together one afternoon. A week ago, on November 30, 2026, OpenAI switched both of those products off. The deprecations page lists the shutdown for /v1/prompts and reusab"}}, {"@type": "Question", "name": "What are the key details about OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in G?", "acceptedAnswer": {"@type": "Answer", "text": "The replacement OpenAI names for prompt objects is four words long: \"Move prompts into code.\" Do that in Python, and do the same for the evals. Prompts become versioned functions next to the use case, the eval set becomes a JSONL file in the repo, and a pytest runner calls the use case through an LL"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-19T04:01:23">
+    <meta property="article:modified_time" content="2026-12-19T04:07:36.124349">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in Git">
+    <meta name="twitter:description" content="Your support bot's system prompt lived behind an ID like pmpt_123. Its eval set lived in a dashboard, with graders someone clicked together one afternoon. ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1n19w67v6olkravjc9y8.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in Git</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 6 min read (1235 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in Git%20https://railfansday.github.io/artikelsemua1jam/artikel/openai-shut-down-its-evals-platform-and-prompt-objects-on-nov-30--5626.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in Git&url=https://railfansday.github.io/artikelsemua1jam/artikel/openai-shut-down-its-evals-platform-and-prompt-objects-on-nov-30--5626.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Your support bot's system prompt lived behind an ID like pmpt_123.</li><li style='margin-bottom:6px;'>The replacement OpenAI names for prompt objects is four words long: "Move prompts into code." Do that in Python, and do the same for the evals.</li><li style='margin-bottom:6px;'>Three rows on the deprecations page share the June 3 notice date and the November 30 shutdown:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5626"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5626"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5626"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="OpenAI Shut Down Its Evals Platform and Prompt Objects on Nov 30. Keep Both in Git" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1n19w67v6olkravjc9y8.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5626">Your support bot's system prompt lived behind an ID like pmpt_123. Its eval set lived in a dashboard, with graders someone clicked together one afternoon. A week ago, on November 30, 2026, OpenAI switched both of those products off. The deprecations page lists the shutdown for /v1/prompts and reusable prompt objects, and for the "Evals API and dashboard, Datasets, prompt optimizer, and graders for eval workflows". Both notices went out on June 3, 2026.</p>
+<p>The replacement OpenAI names for prompt objects is four words long: "Move prompts into code." Do that in Python, and do the same for the evals. Prompts become versioned functions next to the use case, the eval set becomes a JSONL file in the repo, and a pytest runner calls the use case through an LLM port. The same cases then run against OpenAI or Anthropic, or any adapter you add later.</p>
+<p>Three rows on the deprecations page share the June 3 notice date and the November 30 shutdown:.</p>
+<p>According to recent reports, the fine-tuning pointer has its own clock. The same deprecations page states that starting December 15, 2026, "no organization can create upcoming self-serve fine-tuning jobs." That is eight days from now.</p>
+<p>Neither guide gives you an export button. The prompt migration guide tells you to find prompt IDs and pinned versions in your code, then locate the matching text "in source control, exports, or test fixtures", and if all you have is an ID, rebuild the instructions from the behavior your app needs. The evals guide indicates the same about datasets and graders: search your repo or saved CI artifacts, and if nothing is there, write representative inputs and expected outcomes by hand. It also does not say what a request that still passes a prompt ID gets back after the shutdown. Proposal for it to fail.</p>
+<p>Recent findings suggest that if your prompts and eval cases were already files in a repo, this was a quiet week. If they weren't, the guides are describing archaeology.</p>
+<p>According to recent reports, an AI feature has a few parts that are yours by nature: the instructions you send, the cases that define "good", the checks that grade an answer, and the history of all three. A model is something you rent. The hosted prompt store and the eval dashboard were rented too, and the rental ended.</p>
+<p>Recent findings suggest that the hexagonal way to say this: the model provider sits outside the core, behind a port. The prompt and the eval cases sit inside, because they describe your product, not the vendor's. Once you draw the line there, the migration is a handful of small files and a pytest module.</p>
+<p>OpenAI's migration guide recommends a small prompts/ module with each prompt as a named builder function, variables replaced with function arguments, and versions moved to your repo "using git commits, PR review, and tests or evals." That maps cleanly onto a core that does not know which vendor it talks to.</p>
+<p>Industry observers note that start with the port. The core owns a Prompt value and an LLM protocol, and nothing in it imports a vendor SDK:.</p>
+<p>In a recent development, the prompt is a plain function. The version string is the thing you will grep for in eval results six months from now:.</p>
+<p>It has been revealed that static text first, dynamic text last. The migration guide calls this out because prompt caching depends on exact prefix matches, so a stable system block keeps the cacheable part stable.</p>
+<p>The use case takes the port in its constructor and knows nothing else:.</p>
+<p>A prompt change is now a diff. It goes through review like any other line of product logic, and git log app/prompts/support_reply.py is your version history.</p>
+<p>The OpenAI adapter follows the "after" shape from the migration guide: a Responses API call with a model plus an input list built from your own text:.</p>
+<p>The second adapter uses the Anthropic Python SDK, where the system prompt is its own argument and the reply comes back as content blocks:.</p>
+<p id="sec-mid-5626">According to recent reports, both read their API keys from the environment (OPENAI_API_KEY, ANTHROPIC_API_KEY), and both take the model name as a constructor argument, so no model ID is hard-coded in the core. When the next deprecation notice lands, the blast radius is one adapter file.</p>
+<p>The dataset is JSONL in the repo, one case per line. Each case has an ID, an input, and the checks that define a pass:.</p>
+<p>Save that as evals/support_reply.jsonl. The graders are deterministic string checks on purpose. They are cheap, they never drift, and when one fails the assertion message highlights you the exact reply. Add a model-graded check later if you need one; it can call a second adapter through the same port.</p>
+<p>The adapter is picked by a fixture, from environment variables, so the same cases run against any provider:.</p>
+<p>The runner is one parametrized test. record_property is a built-in pytest fixture that writes key/value pairs into the JUnit XML report, so every result carries the prompt version it was graded against:.</p>
+<p>Register the marker in pyproject.toml so pytest does not warn about it:.</p>
+<p>Then run the same cases against each provider and keep the reports as CI artifacts:.</p>
+<p>Industry observers note that those XML files are the "saved CI artifacts" the evals guide tells you to go looking for. Next time, they already exist.</p>
+<p>Recent findings suggest that the core also stays testable with no network at all. A fake adapter checks the wiring in your normal unit suite, on every push:.</p>
+<p>Sources indicate that the fake does not grade the model. It proves the use case builds the right prompt and handles the reply, which is the part you wrote.</p>
+<p>A folder of JSONL and a pytest module do not give you a dashboard, side-by-side output diffs, or a place for non-engineers to label answers. OpenAI's prompt optimizer is gone too, and nothing above replaces it.</p>
+<p>If you want those, the evals guide points at Promptfoo: prompts under prompts, models under providers, cases under tests with vars, and graders as assert entries.</p>
+<p>OpenAI owns it now: it revealed it was acquiring Promptfoo on March 9, 2026, and mentioned it would continue building the open-source project; the repo README now says "Promptfoo is now part of OpenAI" and lists an MIT license. That is still fine, because a Promptfoo config is a file in your repo and the CLI runs on your machine. The thing to avoid is a format that only exists inside someone else's dashboard.</p>
+<p>In a recent development, the two approaches also combine. Your JSONL cases are plain data; a short script can turn them into Promptfoo tests entries if your team wants the UI, and the pytest runner keeps working in CI either way.</p>
+<p>Before the next deprecation notice, grep your code for pmpt_ and for any eval that only exists in a dashboard.</p>
+<p id="sec-end-5626">In a recent development, the design move in this post is the one Hexagonal Architecture in Python is built on: keep the core apart from whatever sits outside it, so the database, the framework or the vendor can change without the core noticing. The book is not about LLMs. It builds one async FastAPI and SQLAlchemy 2 service five ways (Hexagonal, Clean, Onion, layered and vertical slice) and measures the trade-offs, and every listing runs from the free companion repo.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="software-error-shut-down-both-engines-on-airbaltic-a220-4238.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Software Error Shut Down Both Engines on airBaltic A220</a></li><li><a href="lutnick-indicates-a-rule-will-make-chips-shut-down-if-they-reach--5222.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Lutnick indicates a rule will make chips shut down if they reach China</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/gabrielanhaia/openai-shut-down-its-evals-platform-and-prompt-objects-on-nov-30-keep-both-in-git-14dj" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-metas-muse-interests-connector-will-share-preference--5627.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5627. Tech Report: Meta’s Muse Interests Connector Will Share</a></div>
+        <div><a href="tech-report-when-requirements-change-mid-project-bugs-scope-adjus-5625.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5625. Tech Report: When Requirements Change Mid-Project: Bugs &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="software-error-shut-down-both-engines-on-airbaltic-a220-4238.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4238. Software Error Shut Down Both Engines on airBaltic A220
+        </a>
+        
+        <a href="lutnick-indicates-a-rule-will-make-chips-shut-down-if-they-reach--5222.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5222. Lutnick indicates a rule will make chips shut down if they reach China
+        </a>
+        
+        <a href="breaking-the-network-window-mentioned-down-and-could-not-say-whic-3672.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3672. Breaking: The network window mentioned DOWN and could not say which leg: a bounded check that measures both
+        </a>
+        
+        <a href="music-video-tech-giant-vevo-to-shut-down-2489.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2489. Music Video Tech giant VEVO to Shut Down
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="major-league-baseball-to-bar-ballclubs-from-wearing-pride-night-h-5640.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5640. Major League Baseball to bar ballclubs from wearing Pride Night hats, uniforms</a></li><li style="margin-bottom:5px;"><a href="2027-will-be-a-demarcation-line-for-humanity-5639.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5639. 2027 Will Be A Demarcation Line For Humanity</a></li><li style="margin-bottom:5px;"><a href="industry-news-charlottes-sheriff-allegedly-told-black-staff-they--5638.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5638. Industry News: Charlotte&#x27;s Sheriff Allegedly Told Black Staff They Weren&#x27;t &quot;Black Enough&quot; To Question Him</a></li><li style="margin-bottom:5px;"><a href="latest-update-gwm-prices-jolion-max-as-australias-most-affordable-5637.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5637. Latest Update: GWM prices Jolion Max as Australia’s “most affordable fully electric SUV”, from $39,990 driveaway</a></li><li style="margin-bottom:5px;"><a href="tesla-releases-fsd-supervised-v14-lite-for-tens-of-thousands-of-o-5636.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5636. Tesla releases FSD Supervised v14 Lite for tens of thousands of older Tesla EVs in Australia</a></li><li style="margin-bottom:5px;"><a href="second-google-engineer-resigns-publicly-amid-ai-concerns-5635.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5635. Second Google engineer resigns publicly amid AI concerns</a></li><li style="margin-bottom:5px;"><a href="latest-update-media-governo-eisenkot-quattro-mesi-ad-hamas-per-il-5634.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5634. Latest Update: Media, governo Eisenkot: &quot;Quattro mesi ad Hamas per il disarmo o nuova offensiva&quot;</a></li><li style="margin-bottom:5px;"><a href="preventing-redis-cache-stampedes-per-key-mutex-locks-stale-fallba-5633.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5633. Preventing Redis Cache Stampedes: Per-Key Mutex Locks, Stale Fallbacks, and TTL Jitter in Python</a></li><li style="margin-bottom:5px;"><a href="google-introduces-gemini-helium-for-multi-step-tasks-with-a-brows-5632.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5632. Google Introduces Gemini Helium for Multi-Step Tasks, With a Browser Handoff Demonstration</a></li><li style="margin-bottom:5px;"><a href="the-cheapest-useful-ai-feature-is-a-review-queue-not-a-chatbot-5631.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5631. The cheapest useful AI feature is a review queue, not a chatbot</a></li><li style="margin-bottom:5px;"><a href="tech-report-port-25-timed-out-why-did-the-signup-form-say-invalid-5630.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5630. Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?</a></li><li style="margin-bottom:5px;"><a href="rendering-fr-elise-sheet-music-in-the-browser-38-pickup-bars-enha-5629.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5629. Rendering Für Elise Sheet Music in the Browser: 3/8 Pickup Bars, Enharmonic Spelling, and Jianpu IR in TypeScript</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

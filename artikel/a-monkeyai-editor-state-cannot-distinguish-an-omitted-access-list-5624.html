@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A MonkeyAI Editor State Cannot Distinguish an Omitted Access List</title>
+    <meta name="description" content="A team reviews a model's access and sees memberIds: [] in the MonkeyAI model editor. The tempting conclusion is that no member IDs are authorized. That con">
+    <meta name="keywords" content="monkeyai, editor, state, cannot, distinguish, omitted">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam/artikel/a-monkeyai-editor-state-cannot-distinguish-an-omitted-access-list-5624.html">
+    <meta property="og:title" content="A MonkeyAI Editor State Cannot Distinguish an Omitted Access List">
+    <meta property="og:description" content="A team reviews a model's access and sees memberIds: [] in the MonkeyAI model editor. The tempting conclusion is that no member IDs are authorized. That con">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcw3krnpv43mzmtxq443p.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam/artikel/a-monkeyai-editor-state-cannot-distinguish-an-omitted-access-list-5624.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A MonkeyAI Editor State Cannot Distinguish an Omitted Access List", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcw3krnpv43mzmtxq443p.png"], "datePublished": "2026-12-19T04:02:57", "dateModified": "2026-12-19T04:07:35.345160", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam/artikel/a-monkeyai-editor-state-cannot-distinguish-an-omitted-access-list-5624.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "A MonkeyAI Editor State Cannot Distinguish an Omitted Access List", "item": "https://railfansday.github.io/artikelsemua1jam/artikel/a-monkeyai-editor-state-cannot-distinguish-an-omitted-access-list-5624.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding A MonkeyAI Editor State Cannot Distinguish an Omitted Access List?", "acceptedAnswer": {"@type": "Answer", "text": "A team reviews a model's access and sees memberIds: [] in the MonkeyAI model editor. The tempting conclusion is that no member IDs are authorized. That conclusion is not supported by the editor state alone: the editor maps authorization.user_ids to memberIds, uses [] when the list is missing, reads "}}, {"@type": "Question", "name": "What are the key details about A MonkeyAI Editor State Cannot Distinguish an Omitted Access List?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, the relevant source behavior is narrow. In the model editor, authorization.group_ids maps to groupIds, authorization.user_ids maps to memberIds, and either missing list becomes []. The enabled flag is read separately. The same source states that these fields describe edi"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T04:02:57">
+    <meta property="article:modified_time" content="2026-12-19T04:07:35.345160">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A MonkeyAI Editor State Cannot Distinguish an Omitted Access List">
+    <meta name="twitter:description" content="A team reviews a model's access and sees memberIds: [] in the MonkeyAI model editor. The tempting conclusion is that no member IDs are authorized. That con">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcw3krnpv43mzmtxq443p.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>A MonkeyAI Editor State Cannot Distinguish an Omitted Access List</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 2 min read (472 words, 📖 Standard, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=A MonkeyAI Editor State Cannot Distinguish an Omitted Access List%20https://railfansday.github.io/artikelsemua1jam/artikel/a-monkeyai-editor-state-cannot-distinguish-an-omitted-access-list-5624.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=A MonkeyAI Editor State Cannot Distinguish an Omitted Access List&url=https://railfansday.github.io/artikelsemua1jam/artikel/a-monkeyai-editor-state-cannot-distinguish-an-omitted-access-list-5624.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A team reviews a model's access and sees memberIds: [] in the MonkeyAI model editor.</li><li style='margin-bottom:6px;'>According to recent reports, the relevant source behavior is narrow.</li><li style='margin-bottom:6px;'>For hand calculation, use this hypothetical display rule, which restates only the cited mapping and is not a server authorization algorithm:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5624"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5624"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5624"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="A MonkeyAI Editor State Cannot Distinguish an Omitted Access List" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcw3krnpv43mzmtxq443p.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5624">A team reviews a model's access and sees memberIds: [] in the MonkeyAI model editor. The tempting conclusion is that no member IDs are authorized. That conclusion is not supported by the editor state alone: the editor maps authorization.user_ids to memberIds, uses [] when the list is missing, reads enabled separately, and the source says these fields describe editor state, not the server's access-control decision (models-page.tsx L319–L325). The takeaway: use the editor to see what it displays, then request the raw record or a server-side decision before treating an empty list as an access fact.</p>
+<p>According to recent reports, the relevant source behavior is narrow. In the model editor, authorization.group_ids maps to groupIds, authorization.user_ids maps to memberIds, and either missing list becomes []. The enabled flag is read separately. The same source states that these fields describe editor state, not the server's access-control decision (link). That means an editor view can collapse two different inputs into the same display.</p>
+<p>For hand calculation, use this hypothetical display rule, which restates only the cited mapping and is not a server authorization algorithm:.</p>
+<p>The records below are invented for this example. The outputs are calculated from the display rule above; they are not observations from a running MonkeyAI instance. Lists use bracket notation, for example [grp-ops].</p>
+<p>Recent findings suggest that record A: id: model-17, enabled: true, authorization.group_ids: [grp-ops], authorization.user_ids absent. By the rule, groupIds is [grp-ops], memberIds is [] because user_ids is missing, and enabled is true.</p>
+<p id="sec-mid-5624">According to recent reports, record B: id: model-17, enabled: true, authorization.group_ids: [grp-ops], authorization.user_ids: []. By the same rule, groupIds is [grp-ops], memberIds is [] because the explicit empty list is kept, and enabled is true. A and B produce the same editor state for memberIds.</p>
+<p>Counterexample: change only user_ids to [usr-42], keeping the other inputs fixed. Record C is id: model-17, enabled: true, authorization.group_ids: [grp-ops], authorization.user_ids: [usr-42]. The rule now yields memberIds: [usr-42], so the editor display differs. This demonstrates the boundary: the editor can distinguish a non-empty list, but it cannot distinguish omitted from explicit empty.</p>
+<p>To check a real review packet, use these steps:.</p>
+<p>Sources indicate that this method applies when the question is what the editor displays or whether the raw record contained an explicit empty list. It does not apply when the question is who can use this model or whether a grant is active. Those require server-side evidence. The source also does not define how the server computes access from missing versus empty lists; an additional observation of the server's decision or documentation would be needed to settle that.</p>
+<p id="sec-end-5624">Recent findings suggest that AI disclosure: This article was drafted with AI assistance. The team preparing material on this project commissioned this article. A human should verify the cited source, the hypothetical calculations, and the current DEV policy before publishing.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="monkeyai-model-editor-omitted-and-empty-recipient-lists-look-alik-5046.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">MonkeyAI Model Editor: Omitted and Empty Recipient Lists Look Alike</a></li><li><a href="tech-report-before-you-give-an-ai-agent-more-access-run-a-stop-dr-5401.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Before You Give An AI Agent More Access, Run A Stop Drill</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/jamesbennett154/a-monkeyai-editor-state-cannot-distinguish-an-omitted-access-list-51el" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-when-requirements-change-mid-project-bugs-scope-adjus-5625.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5625. Tech Report: When Requirements Change Mid-Project: Bugs</a></div>
+        <div><a href="sec-staffs-fresh-crypto-lending-position-puts-aave-and-morphos-co-5623.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5623. SEC staff’s fresh crypto lending position puts Aave and &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="monkeyai-model-editor-omitted-and-empty-recipient-lists-look-alik-5046.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5046. MonkeyAI Model Editor: Omitted and Empty Recipient Lists Look Alike
+        </a>
+        
+        <a href="list-a-background-work-queue-in-a-worker-workflow-choose-replayab-5557.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5557. List a Background Work Queue in a Worker Workflow — Choose Replayable Drains
+        </a>
+        
+        <a href="latest-update-how-editor-joe-walker-wrangled-the-massive-dune-par-5481.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5481. Latest Update: How Editor Joe Walker Wrangled the Massive ‘Dune: Part Three’ Into Submission
+        </a>
+        
+        <a href="state-department-takes-systems-offline-amid-cybersecurity-investi-5417.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5417. State Department takes systems offline amid cybersecurity investigation
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="major-league-baseball-to-bar-ballclubs-from-wearing-pride-night-h-5640.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5640. Major League Baseball to bar ballclubs from wearing Pride Night hats, uniforms</a></li><li style="margin-bottom:5px;"><a href="2027-will-be-a-demarcation-line-for-humanity-5639.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5639. 2027 Will Be A Demarcation Line For Humanity</a></li><li style="margin-bottom:5px;"><a href="industry-news-charlottes-sheriff-allegedly-told-black-staff-they--5638.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5638. Industry News: Charlotte&#x27;s Sheriff Allegedly Told Black Staff They Weren&#x27;t &quot;Black Enough&quot; To Question Him</a></li><li style="margin-bottom:5px;"><a href="latest-update-gwm-prices-jolion-max-as-australias-most-affordable-5637.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5637. Latest Update: GWM prices Jolion Max as Australia’s “most affordable fully electric SUV”, from $39,990 driveaway</a></li><li style="margin-bottom:5px;"><a href="tesla-releases-fsd-supervised-v14-lite-for-tens-of-thousands-of-o-5636.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5636. Tesla releases FSD Supervised v14 Lite for tens of thousands of older Tesla EVs in Australia</a></li><li style="margin-bottom:5px;"><a href="second-google-engineer-resigns-publicly-amid-ai-concerns-5635.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5635. Second Google engineer resigns publicly amid AI concerns</a></li><li style="margin-bottom:5px;"><a href="latest-update-media-governo-eisenkot-quattro-mesi-ad-hamas-per-il-5634.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5634. Latest Update: Media, governo Eisenkot: &quot;Quattro mesi ad Hamas per il disarmo o nuova offensiva&quot;</a></li><li style="margin-bottom:5px;"><a href="preventing-redis-cache-stampedes-per-key-mutex-locks-stale-fallba-5633.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5633. Preventing Redis Cache Stampedes: Per-Key Mutex Locks, Stale Fallbacks, and TTL Jitter in Python</a></li><li style="margin-bottom:5px;"><a href="google-introduces-gemini-helium-for-multi-step-tasks-with-a-brows-5632.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5632. Google Introduces Gemini Helium for Multi-Step Tasks, With a Browser Handoff Demonstration</a></li><li style="margin-bottom:5px;"><a href="the-cheapest-useful-ai-feature-is-a-review-queue-not-a-chatbot-5631.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5631. The cheapest useful AI feature is a review queue, not a chatbot</a></li><li style="margin-bottom:5px;"><a href="tech-report-port-25-timed-out-why-did-the-signup-form-say-invalid-5630.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5630. Tech Report: Port 25 timed out. Why did the signup form say “invalid email”?</a></li><li style="margin-bottom:5px;"><a href="rendering-fr-elise-sheet-music-in-the-browser-38-pickup-bars-enha-5629.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5629. Rendering Für Elise Sheet Music in the Browser: 3/8 Pickup Bars, Enharmonic Spelling, and Jianpu IR in TypeScript</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
